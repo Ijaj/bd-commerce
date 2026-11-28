@@ -21,3 +21,9 @@
 - `components/ProductCard` (same props; discount shown as image badge, price without "-N%"), `ProductGrid` (+ new `list` prop for one-column horizontal cards), `Breadcrumb`, `States`, `Img` keep their old import paths.
 - CSS notes: keyframes are defined inside each module (CSS modules rename animation names, so global `@keyframes` in base.css would not match; base.css only keeps the reduced-motion block). Dark theme = `:root[data-theme="dark"]`. v1 alias block at end of `tokens.css` + v1 compat classes (`.btn`, `.page`, `.wrap`, `.input`, ...) at end of `base.css` stay until wave 3 ends.
 - LATER: card flash "claimed" stock bar (no qty data on the card API), card brand line (no brand on card data), Add-to-cart button on cards (cards stay link-only), ProductCard `.bdc-mini` compact variant.
+
+## Lead: wave 2 notes
+- Keyframes must live in the module that uses them (CSS Modules rename animation names). base.css has none.
+- S: mount `ToastProvider` (from ~/components/ui) in the layout shell; H/P may call `useToast()` after that.
+- Kit is frozen for wave 2: need a kit change? Write it here; the lead decides. Local variants go in your feature CSS.
+- Do not run `next build` (lead does); typecheck + test + biome only.
