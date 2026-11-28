@@ -1,12 +1,12 @@
 'use client';
-import Link from 'next/link';
 import { type FormEvent, useState } from 'react';
+import { Button, Icon, TextField } from '~/components/ui';
 import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import s from './account.module.css';
+import { AuthNotice, AuthPassword, OtpBoxes } from './AuthFields';
 import { customerApi } from './api';
-import { Field, Notice, PasswordField } from './Field';
-import { cleanCode, errorMessage, normalizePhone } from './lib';
+import s from './auth.module.css';
+import { errorMessage, normalizePhone } from './lib';
 import { ResendRow } from './ResendRow';
 
 type Errs = Partial<Record<'phone' | 'password' | 'code', string>>;
@@ -64,10 +64,10 @@ export function ResetForm({ lang }: { lang: Lang }) {
   if (done) {
     return (
       <div className={s.form}>
-        <Notice kind="ok">{d.resetDone}</Notice>
-        <Link className="btn btn-primary" href={href(lang, '/login')}>
+        <AuthNotice kind="ok">{d.resetDone}</AuthNotice>
+        <Button href={href(lang, '/login')} variant="primary" size="lg" block>
           {d.backToLogin}
-        </Link>
+        </Button>
       </div>
     );
   }
@@ -75,21 +75,29 @@ export function ResetForm({ lang }: { lang: Lang }) {
   if (sent) {
     return (
       <form className={s.form} method="post" onSubmit={setNew} noValidate>
+        <button
+          type="button"
+          className={`${s.linkBtn} ${s.back}`}
+          onClick={() => {
+            setSent(null);
+            setCode('');
+            setError(null);
+          }}
+        >
+          <Icon name="chevL" size={16} />
+          {d.changeNumber}
+        </button>
         <p className={s.intro}>{fmt(d.resetCodeIntro, { phone: sent.sentTo })}</p>
-        {error ? <Notice kind="error">{error}</Notice> : null}
-        <Field
+        {error ? <AuthNotice kind="error">{error}</AuthNotice> : null}
+        <OtpBoxes
+          lang={lang}
           label={d.code}
-          className={s.code}
-          error={errs.code}
           value={code}
-          onChange={(e) => setCode(cleanCode(e.target.value))}
-          name="code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={12}
+          onChange={setCode}
+          error={errs.code}
           autoFocus
         />
-        <PasswordField
+        <AuthPassword
           lang={lang}
           label={d.newPassword}
           hint={d.passwordHint}
@@ -99,22 +107,9 @@ export function ResetForm({ lang }: { lang: Lang }) {
           name="password"
           autoComplete="new-password"
         />
-        <div className={s.row}>
-          <button type="submit" className="btn btn-primary" disabled={busy}>
-            {busy ? d.working : d.resetButton}
-          </button>
-          <button
-            type="button"
-            className={s.linkBtn}
-            onClick={() => {
-              setSent(null);
-              setCode('');
-              setError(null);
-            }}
-          >
-            {d.changeNumber}
-          </button>
-        </div>
+        <Button type="submit" variant="primary" size="lg" block loading={busy}>
+          {busy ? d.working : d.resetButton}
+        </Button>
         <ResendRow
           lang={lang}
           phone={sent.phone}
@@ -128,8 +123,8 @@ export function ResetForm({ lang }: { lang: Lang }) {
   return (
     <form className={s.form} method="post" onSubmit={sendCode} noValidate>
       <p className={s.intro}>{d.resetIntro}</p>
-      {error ? <Notice kind="error">{error}</Notice> : null}
-      <Field
+      {error ? <AuthNotice kind="error">{error}</AuthNotice> : null}
+      <TextField
         label={d.phone}
         hint={d.phoneHint}
         error={errs.phone}
@@ -140,9 +135,9 @@ export function ResetForm({ lang }: { lang: Lang }) {
         inputMode="tel"
         autoComplete="tel"
       />
-      <button type="submit" className="btn btn-primary" disabled={busy}>
+      <Button type="submit" variant="primary" size="lg" block loading={busy}>
         {busy ? d.working : d.sendCode}
-      </button>
+      </Button>
     </form>
   );
 }

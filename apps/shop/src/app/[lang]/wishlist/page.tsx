@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
+import { PageHead } from '~/components/ui';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { WishlistGrid } from '~/features/account/WishlistGrid';
+import s from '~/features/account/wishlist.module.css';
 import { dict } from '~/i18n';
 import { alternatesFor } from '~/i18n/routing';
 import { ApiHttpError, serverApi } from '~/lib/api';
@@ -25,9 +27,9 @@ export default async function Page({ params }: LangProps) {
   const items: ProductCard[] = r.data.items;
 
   return (
-    <div className="wrap page">
+    <div className={`wrap ${s.page}`}>
       <SessionSeed me={me} />
-      <h1 className="page-title">{dict(lang).account.wishlistTitle}</h1>
+      <PageHead title={dict(lang).account.wishlistTitle} />
       <WishlistGrid lang={lang} items={items} />
     </div>
   );

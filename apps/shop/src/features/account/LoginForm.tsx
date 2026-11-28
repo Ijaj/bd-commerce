@@ -2,11 +2,12 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
+import { Button, TextField } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import s from './account.module.css';
+import { AuthNotice, AuthPassword } from './AuthFields';
 import { customerApi } from './api';
-import { Field, Notice, PasswordField } from './Field';
+import s from './auth.module.css';
 import { errorMessage, normalizePhone } from './lib';
 import { setSessionMe } from './session';
 import { resetWishlist } from './wishlist-store';
@@ -47,8 +48,8 @@ export function LoginForm({ lang, next }: { lang: Lang; next: string }) {
 
   return (
     <form className={s.form} method="post" onSubmit={submit} noValidate>
-      {error ? <Notice kind="error">{error}</Notice> : null}
-      <Field
+      {error ? <AuthNotice kind="error">{error}</AuthNotice> : null}
+      <TextField
         label={d.loginId}
         hint={d.loginIdHint}
         error={errs.login}
@@ -60,7 +61,7 @@ export function LoginForm({ lang, next }: { lang: Lang; next: string }) {
         autoCapitalize="none"
         spellCheck={false}
       />
-      <PasswordField
+      <AuthPassword
         lang={lang}
         label={d.password}
         error={errs.password}
@@ -69,14 +70,12 @@ export function LoginForm({ lang, next }: { lang: Lang; next: string }) {
         name="password"
         autoComplete="current-password"
       />
-      <div className={s.row}>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
-          {busy ? d.working : d.loginButton}
-        </button>
-        <Link className="link" href={href(lang, '/reset')}>
-          {d.forgot}
-        </Link>
-      </div>
+      <Link className={s.link} href={href(lang, '/reset')}>
+        {d.forgot}
+      </Link>
+      <Button type="submit" variant="primary" size="lg" block loading={busy}>
+        {busy ? d.working : d.loginButton}
+      </Button>
     </form>
   );
 }

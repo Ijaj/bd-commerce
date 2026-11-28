@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import s from '~/features/account/account.module.css';
+import { AuthShell } from '~/features/account/AuthShell';
 import { LoginForm } from '~/features/account/LoginForm';
 import { safeNext } from '~/features/account/lib';
 import { getCustomer } from '~/features/account/server';
@@ -29,18 +28,8 @@ export default async function Page({
 
   const qs = next === href(lang, '/account') ? '' : `?next=${encodeURIComponent(next)}`;
   return (
-    <div className="wrap page">
-      <div className={s.card}>
-        <h1>{d.loginTitle}</h1>
-        <p className={s.intro}>{d.loginIntro}</p>
-        <LoginForm lang={lang} next={next} />
-        <p className={s.foot}>
-          {d.noAccount}{' '}
-          <Link className="link" href={`${href(lang, '/signup')}${qs}`}>
-            {d.signupLink}
-          </Link>
-        </p>
-      </div>
-    </div>
+    <AuthShell lang={lang} tab="login" qs={qs} title={d.loginTitle} intro={d.loginIntro}>
+      <LoginForm lang={lang} next={next} />
+    </AuthShell>
   );
 }

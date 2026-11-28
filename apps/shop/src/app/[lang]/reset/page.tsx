@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import s from '~/features/account/account.module.css';
+import { AuthShell } from '~/features/account/AuthShell';
+import s from '~/features/account/auth.module.css';
 import { ResetForm } from '~/features/account/ResetForm';
 import { dict } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
@@ -19,16 +20,16 @@ export default async function Page({ params }: LangProps) {
   const { lang } = await routeParams(params);
   const d = dict(lang).account;
   return (
-    <div className="wrap page">
-      <div className={s.card}>
-        <h1>{d.resetTitle}</h1>
-        <ResetForm lang={lang} />
-        <p className={s.foot}>
-          <Link className="link" href={href(lang, '/login')}>
-            {d.backToLogin}
-          </Link>
-        </p>
-      </div>
-    </div>
+    <AuthShell
+      lang={lang}
+      title={d.resetTitle}
+      foot={
+        <Link className={s.link} href={href(lang, '/login')}>
+          {d.backToLogin}
+        </Link>
+      }
+    >
+      <ResetForm lang={lang} />
+    </AuthShell>
   );
 }

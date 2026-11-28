@@ -1,7 +1,14 @@
 import type { PromosDict } from './strings.en';
 
 export const promosBn: PromosDict = {
-  countdown: { day: 'দিন', endsIn: 'শেষ হবে {t} পরে', startsIn: 'শুরু হবে {t} পরে' },
+  countdown: {
+    day: 'দিন',
+    endsIn: 'শেষ হবে {t} পরে',
+    startsIn: 'শুরু হবে {t} পরে',
+    // BN-REVIEW
+    endsLabel: 'শেষ হতে বাকি',
+    startsLabel: 'শুরু হতে বাকি',
+  },
   flash: {
     badge: 'ফ্ল্যাশ সেল',
     short: 'ফ্ল্যাশ',
@@ -44,6 +51,12 @@ export const promosBn: PromosDict = {
     couponsEmpty: 'এখন কোনো পাবলিক কুপন নেই।',
     loadError: 'অফার লোড করা যায়নি।',
     leftOf: '{n}টি বাকি',
+    // BN-REVIEW
+    eyebrow: 'অফার',
+    heroTitle: 'কুপন ও ফ্ল্যাশ ডিল এক জায়গায়',
+    heroBody:
+      'কোড কপি করে চেকআউটে বসান, অথবা কার্ট থেকে প্রয়োগ করুন। উল্লেখ না থাকলে কুপন ফ্ল্যাশ দামের সাথেও চলে।',
+    couponsSub: 'কপি করতে কোডে ট্যাপ করুন',
   },
   wallet: {
     title: 'আমার কুপন',

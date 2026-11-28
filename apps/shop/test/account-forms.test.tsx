@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
@@ -26,6 +27,7 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+import { OtpBoxes } from '~/features/account/AuthFields';
 import { LoginForm } from '~/features/account/LoginForm';
 import { SignupForm } from '~/features/account/SignupForm';
 import { resetSession } from '~/features/account/session';
@@ -107,16 +109,19 @@ describe('SignupForm', () => {
     fireEvent.change(screen.getByLabelText(a.password), { target: { value: 'secret123' } });
     fireEvent.click(screen.getByRole('button', { name: a.sendCode }));
 
-    const code = await screen.findByLabelText(a.code);
-    expect(code).toHaveAttribute('autocomplete', 'one-time-code');
-    expect(code).toHaveAttribute('inputmode', 'numeric');
+    const group = await screen.findByRole('group', { name: a.code });
+    const boxes = within(group).getAllByRole('textbox');
+    expect(boxes).toHaveLength(6);
+    expect(boxes[0]).toHaveAttribute('autocomplete', 'one-time-code');
+    expect(boxes[0]).toHaveAttribute('inputmode', 'numeric');
     expect(h.POST).toHaveBeenCalledWith('/v1/customer/auth/otp', {
       body: { phone: '01712345678', purpose: 'signup' },
     });
     expect(screen.getByRole('button', { name: /Resend code in/ })).toBeDisabled();
 
-    fireEvent.change(code, { target: { value: '১২৩৪৫৬' } });
-    expect(code).toHaveValue('123456');
+    // a multi-digit change (SMS autofill / paste, here with Bangla digits) spreads over the boxes
+    fireEvent.change(boxes[0] as HTMLElement, { target: { value: '১২৩৪৫৬' } });
+    expect(boxes.map((b) => (b as HTMLInputElement).value).join('')).toBe('123456');
     fireEvent.click(screen.getByRole('button', { name: a.createButton }));
     await waitFor(() => expect(h.replace).toHaveBeenCalledWith('/account'));
     expect(h.POST).toHaveBeenLastCalledWith('/v1/customer/auth/signup', {
@@ -149,7 +154,26 @@ describe('SignupForm', () => {
     fireEvent.change(screen.getByLabelText(a.password), { target: { value: 'secret123' } });
     fireEvent.click(screen.getByRole('button', { name: a.sendCode }));
     expect(await screen.findByRole('alert')).toHaveTextContent(a.errors.PHONE_TAKEN);
-    expect(screen.queryByLabelText(a.code)).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: a.code })).not.toBeInTheDocument();
+  });
+});
+
+function OtpHost() {
+  const [v, setV] = useState('');
+  return <OtpBoxes lang="en" label={a.code} value={v} onChange={setV} />;
+}
+
+describe('OtpBoxes', () => {
+  it('types digit by digit and steps back on backspace', async () => {
+    render(<OtpHost />);
+    const boxes = screen.getAllByRole('textbox') as HTMLInputElement[];
+    fireEvent.change(boxes[0] as HTMLElement, { target: { value: '4' } });
+    fireEvent.change(boxes[1] as HTMLElement, { target: { value: '8' } });
+    expect(boxes.map((b) => b.value).join('')).toBe('48');
+    expect(boxes[2]).toHaveFocus();
+    fireEvent.keyDown(boxes[2] as HTMLElement, { key: 'Backspace' });
+    expect(boxes.map((b) => b.value).join('')).toBe('4');
+    expect(boxes[1]).toHaveFocus();
   });
 });
 

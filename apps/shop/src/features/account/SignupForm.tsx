@@ -1,11 +1,12 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
+import { Button, Icon, TextField } from '~/components/ui';
 import { dict, fmt, type Lang } from '~/i18n';
-import s from './account.module.css';
+import { AuthNotice, AuthPassword, OtpBoxes } from './AuthFields';
 import { customerApi } from './api';
-import { Field, Notice, PasswordField } from './Field';
-import { cleanCode, errorMessage, isEmail, normalizePhone } from './lib';
+import s from './auth.module.css';
+import { errorMessage, isEmail, normalizePhone } from './lib';
 import { ResendRow } from './ResendRow';
 import { setSessionMe } from './session';
 import { resetWishlist } from './wishlist-store';
@@ -99,38 +100,32 @@ export function SignupForm({
   if (sent) {
     return (
       <form className={s.form} method="post" onSubmit={confirm} noValidate>
+        <button
+          type="button"
+          className={`${s.linkBtn} ${s.back}`}
+          onClick={() => {
+            setSent(null);
+            setCode('');
+            setError(null);
+          }}
+        >
+          <Icon name="chevL" size={16} />
+          {d.changeNumber}
+        </button>
         <h2 className="sr-only">{d.codeTitle}</h2>
         <p className={s.intro}>{fmt(d.codeSent, { phone: sent.sentTo })}</p>
-        {error ? <Notice kind="error">{error}</Notice> : null}
-        <Field
+        {error ? <AuthNotice kind="error">{error}</AuthNotice> : null}
+        <OtpBoxes
+          lang={lang}
           label={d.code}
-          className={s.code}
-          error={errs.code}
           value={code}
-          onChange={(e) => setCode(cleanCode(e.target.value))}
-          name="code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={12}
-          // the code box is the only thing on this step; focusing it saves a tap
+          onChange={setCode}
+          error={errs.code}
           autoFocus
         />
-        <div className={s.row}>
-          <button type="submit" className="btn btn-primary" disabled={busy}>
-            {busy ? d.working : d.createButton}
-          </button>
-          <button
-            type="button"
-            className={s.linkBtn}
-            onClick={() => {
-              setSent(null);
-              setCode('');
-              setError(null);
-            }}
-          >
-            {d.changeNumber}
-          </button>
-        </div>
+        <Button type="submit" variant="primary" size="lg" block loading={busy}>
+          {busy ? d.working : d.createButton}
+        </Button>
         <ResendRow
           lang={lang}
           phone={sent.phone}
@@ -143,8 +138,8 @@ export function SignupForm({
 
   return (
     <form className={s.form} method="post" onSubmit={sendCode} noValidate>
-      {error ? <Notice kind="error">{error}</Notice> : null}
-      <Field
+      {error ? <AuthNotice kind="error">{error}</AuthNotice> : null}
+      <TextField
         label={d.name}
         error={errs.name}
         value={name}
@@ -152,7 +147,7 @@ export function SignupForm({
         name="name"
         autoComplete="name"
       />
-      <Field
+      <TextField
         label={d.phone}
         hint={d.phoneHint}
         error={errs.phone}
@@ -163,7 +158,7 @@ export function SignupForm({
         inputMode="tel"
         autoComplete="tel"
       />
-      <Field
+      <TextField
         label={d.email}
         error={errs.email}
         value={email}
@@ -174,7 +169,7 @@ export function SignupForm({
         autoComplete="email"
         autoCapitalize="none"
       />
-      <PasswordField
+      <AuthPassword
         lang={lang}
         label={d.password}
         hint={d.passwordHint}
@@ -184,9 +179,16 @@ export function SignupForm({
         name="password"
         autoComplete="new-password"
       />
-      <button type="submit" className="btn btn-primary" disabled={busy}>
+      <Button
+        type="submit"
+        variant="primary"
+        size="lg"
+        block
+        loading={busy}
+        iconRight={otpRequired && !busy ? <Icon name="arrowR" size={16} /> : undefined}
+      >
         {busy ? d.working : otpRequired ? d.sendCode : d.createButton}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -1,85 +1,48 @@
+/* Shared by the coupon cards (public + wallet), the text countdown and the discount list. */
 .countdown {
   display: inline-block;
-  font-size: 12px;
-  color: var(--sale);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-sale-ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   min-height: 1.5em;
 }
-.flashLow {
-  margin: 0;
-  font-size: 12px;
-  color: var(--sale);
-}
 .facts {
   margin: 0;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
 }
 .terms {
   margin: 0;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
   overflow-wrap: anywhere;
 }
 .note {
   margin: 0;
   min-height: 1.2em;
-  font-size: 12px;
-  color: var(--muted);
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
 }
 .note:empty {
   display: none;
 }
 
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s3);
-  margin-top: var(--sec-gap);
-}
-.sectionTitle {
-  margin: 0;
-  font-size: 18px;
-}
-.saleHead {
-  display: flex;
-  align-items: baseline;
-  gap: var(--s3);
-  flex-wrap: wrap;
-}
-.cards {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap);
-}
-@media (min-width: 640px) {
-  .cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  .cards {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
 .coupons {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--s3);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bdc-space-3);
 }
 @media (min-width: 640px) {
   .coupons {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .coupons {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -88,25 +51,32 @@
   display: grid;
   grid-template-columns: 96px minmax(0, 1fr);
   align-content: start;
+  gap: 6px 0;
   overflow: hidden;
-  background: var(--surface);
-  border: var(--card-bd);
-  border-radius: var(--r);
-  box-shadow: var(--sh-1);
   min-width: 0;
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
+  transition:
+    transform var(--bdc-dur-3) var(--bdc-ease-out),
+    box-shadow var(--bdc-dur-3) var(--bdc-ease-out);
+}
+.coupon:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--bdc-shadow-md);
 }
 .coupon > * {
   grid-column: 2;
-  padding-inline: var(--s3);
+  padding-inline: var(--bdc-space-4);
 }
 .coupon > :nth-child(2) {
-  padding-top: var(--s3);
+  padding-top: var(--bdc-space-4);
 }
 .coupon > :last-child {
-  padding-bottom: var(--s3);
+  padding-bottom: var(--bdc-space-4);
 }
 .couponOff {
-  opacity: 0.6;
+  opacity: 0.65;
 }
 .couponHead {
   display: contents;
@@ -116,79 +86,99 @@
   grid-row: 1 / span 6;
   display: grid;
   place-items: center;
-  padding: var(--s3);
-  background: var(--primary);
-  color: var(--on-primary);
-  border-right: 2px dashed var(--bg);
+  padding: var(--bdc-space-3);
+  background: var(--bdc-primary-soft);
+  color: var(--bdc-primary-ink);
+  border-inline-end: 2px dashed var(--bdc-line-strong);
   text-align: center;
-  font-size: 15px;
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-black);
+  font-size: var(--bdc-fs-base);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 .couponOff .couponValue {
-  background: var(--muted);
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink-3);
 }
 .couponName {
   grid-column: 2;
   margin: 0;
-  padding: var(--s3) var(--s3) 0;
-  font-size: 15px;
+  padding: var(--bdc-space-4) var(--bdc-space-4) 0;
+  font-weight: var(--bdc-w-semibold);
+  font-size: var(--bdc-fs-base);
   overflow-wrap: anywhere;
 }
 .couponAct {
   display: flex;
   align-items: center;
-  gap: var(--s3);
+  gap: var(--bdc-space-3);
   flex-wrap: wrap;
   margin-top: auto;
 }
 .codeBtn {
   display: inline-flex;
   align-items: center;
-  gap: var(--s2);
-  padding: 6px 10px;
-  min-height: 36px;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  background: var(--surface-2);
-  color: var(--text);
+  gap: var(--bdc-space-2);
+  padding: 6px 12px;
+  min-height: var(--bdc-tap);
+  border: 1px dashed var(--bdc-line-strong);
+  border-radius: var(--bdc-r-md);
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink);
   font: inherit;
+  font-size: var(--bdc-fs-sm);
   cursor: pointer;
+  transition:
+    border-color var(--bdc-dur-2),
+    background var(--bdc-dur-2);
 }
 .codeBtn:hover {
-  border-color: var(--primary);
+  border-color: var(--bdc-primary);
+  background: var(--bdc-primary-soft);
+}
+.codeBtn:focus-visible {
+  outline: 2px solid var(--bdc-focus-ring);
+  outline-offset: 2px;
 }
 .code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  letter-spacing: 0.04em;
+  font-weight: var(--bdc-w-bold);
+  letter-spacing: 0.06em;
+  color: var(--bdc-primary-ink);
   overflow-wrap: anywhere;
 }
 .collected {
-  color: var(--success);
-  font-size: 14px;
+  color: var(--bdc-accent-ink);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
 }
 .state {
-  font-size: 12px;
-  color: var(--muted);
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
 }
 .stateOn {
-  color: var(--success);
+  color: var(--bdc-accent-ink);
 }
 .walletEmpty {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--s3);
-  padding: var(--s5) 0;
+  gap: var(--bdc-space-3);
+  padding: var(--bdc-space-5) 0;
 }
 
 .discounts {
   display: flex;
   flex-direction: column;
-  gap: var(--s2);
+  gap: var(--bdc-space-2);
   text-align: start;
 }
 .discountsTitle {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-bold);
 }
 .discountList {
   list-style: none;
@@ -196,15 +186,25 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--s2);
+  gap: var(--bdc-space-2);
 }
 .discountRow {
   display: flex;
   justify-content: space-between;
-  gap: var(--s3);
-  font-size: 14px;
+  gap: var(--bdc-space-3);
+  font-size: var(--bdc-fs-sm);
 }
 .saved {
-  color: var(--success);
+  color: var(--bdc-accent-ink);
+  font-weight: var(--bdc-w-semibold);
   white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .coupon,
+  .codeBtn {
+    transition: none;
+  }
+  .coupon:hover {
+    transform: none;
+  }
 }

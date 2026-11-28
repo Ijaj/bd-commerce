@@ -1,10 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { SectionHead } from '~/components/ui';
+import { cx } from '~/components/ui/cx';
 import { call } from '~/features/account/lib';
 import { ensureSession, useSession } from '~/features/account/session';
 import type { Lang } from '~/i18n';
 import { browserApi } from '~/lib/api-browser';
 import { CouponCard } from './CouponCard';
+import o from './Offers.module.css';
 import s from './promotions.module.css';
 import type { PublicCoupon } from './types';
 
@@ -19,6 +22,7 @@ export function CouponsSection({
   initial,
   nextPath,
   heading,
+  sub,
   empty,
   className,
 }: {
@@ -27,6 +31,7 @@ export function CouponsSection({
   initial?: PublicCoupon[];
   nextPath: string;
   heading: string;
+  sub?: string;
   /** Shown when there is nothing; omit to render nothing at all. */
   empty?: string;
   className?: string;
@@ -57,19 +62,15 @@ export function CouponsSection({
   if (items.length === 0) {
     if (!empty) return null;
     return (
-      <section className={`${s.section} ${className ?? ''}`} aria-label={heading}>
-        <div className="sec-head">
-          <h2>{heading}</h2>
-        </div>
-        <p className={s.facts}>{empty}</p>
+      <section className={cx(o.sec, className)} aria-label={heading}>
+        <SectionHead title={heading} sub={sub} />
+        <p className={o.muted}>{empty}</p>
       </section>
     );
   }
   return (
-    <section className={`${s.section} ${className ?? ''}`} aria-label={heading}>
-      <div className="sec-head">
-        <h2>{heading}</h2>
-      </div>
+    <section className={cx(o.sec, className)} aria-label={heading}>
+      <SectionHead title={heading} sub={sub} />
       <ul className={s.coupons}>
         {items.map((c) => (
           <CouponCard key={c.id} coupon={c} lang={lang} nextPath={nextPath} />

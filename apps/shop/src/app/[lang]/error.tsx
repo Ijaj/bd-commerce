@@ -1,7 +1,8 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
-import { ErrorState } from '~/components/States';
+import { Button } from '~/components/ui';
+import { ErrorView } from '~/features/pages/StateViews';
 import { dict } from '~/i18n';
 import { langFromPathname } from '~/i18n/routing';
 
@@ -17,15 +18,13 @@ export default function ErrorBoundary({
     console.error(error);
   }, [error]);
   return (
-    <div className="wrap page">
-      <ErrorState
-        lang={lang}
-        action={
-          <button className="btn btn-primary" type="button" onClick={reset}>
-            {dict(lang).common.retry}
-          </button>
-        }
-      />
-    </div>
+    <ErrorView
+      lang={lang}
+      action={
+        <Button variant="primary" onClick={reset}>
+          {dict(lang).common.retry}
+        </Button>
+      }
+    />
   );
 }

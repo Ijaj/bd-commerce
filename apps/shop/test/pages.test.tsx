@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const mocks = vi.hoisted(() => ({ apiGet: vi.fn() }));
+const mocks = vi.hoisted(() => ({ apiGet: vi.fn(), getSite: vi.fn() }));
 
-vi.mock('~/lib/api', () => ({ apiGet: mocks.apiGet }));
+vi.mock('~/lib/api', () => ({ apiGet: mocks.apiGet, getSite: mocks.getSite }));
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
@@ -23,7 +23,8 @@ vi.mock('next/navigation', () => ({
 import PageRoute, { generateMetadata } from '~/app/[lang]/pages/[slug]/page';
 import { Footer } from '~/components/shell/Footer';
 import { fetchFooterPages } from '~/features/pages/data';
-import { pageBody, pageTitle } from '~/features/pages/logic';
+import { pageBody, pageTitle, withToc } from '~/features/pages/logic';
+import { NotFoundView } from '~/features/pages/StateViews';
 import { dict } from '~/i18n';
 
 const page = (over: Record<string, unknown> = {}) => ({
@@ -42,6 +43,8 @@ const params = (lang: string, slug = 'about') => ({ params: Promise.resolve({ la
 // braces: a function returned from beforeEach would be run by vitest as a teardown hook
 beforeEach(() => {
   mocks.apiGet.mockReset();
+  mocks.getSite.mockReset();
+  mocks.getSite.mockResolvedValue(null);
 });
 
 describe('page language helpers', () => {
@@ -57,6 +60,26 @@ describe('page language helpers', () => {
   });
 });
 
+describe('withToc', () => {
+  it('numbers the h2 headings and lists them', () => {
+    const r = withToc('<p>a</p><h2 class="x">One <b>1</b></h2><h2>Two</h2>');
+    expect(r.toc).toEqual([
+      { id: 's0', text: 'One 1' },
+      { id: 's1', text: 'Two' },
+    ]);
+    expect(r.html).toContain('<h2 id="s1">Two</h2>');
+    expect(r.html).not.toContain('class="x"');
+  });
+});
+
+describe('NotFoundView', () => {
+  it('offers a search box that goes to /search and a way home', () => {
+    render(<NotFoundView lang="bn" />);
+    expect(screen.getByRole('search')).toHaveAttribute('action', '/bn/search');
+    expect(screen.getByText('404')).toBeInTheDocument();
+  });
+});
+
 describe('/pages/[slug]', () => {
   it('renders the title and body', async () => {
     mocks.apiGet.mockResolvedValue(page());
@@ -64,6 +87,20 @@ describe('/pages/[slug]', () => {
     expect(mocks.apiGet.mock.calls[0]?.[0]).toBe('/v1/public/pages/about');
     expect(screen.getByRole('heading', { level: 1, name: 'About us' })).toBeInTheDocument();
     expect(screen.getByText('English body')).toBeInTheDocument();
+  });
+
+  it('adds a table of contents and a help box when there are headings and contact info', async () => {
+    mocks.apiGet.mockResolvedValue(
+      page({ bodyHtmlEn: '<h2>Who</h2><p>x</p><h2>How</h2><p>y</p>' }),
+    );
+    mocks.getSite.mockResolvedValue({ contact: { hotline: '09612 345678', email: 'help@x.bd' } });
+    render(await PageRoute(params('en')));
+    expect(screen.getByRole('navigation', { name: 'On this page' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'How' })).toHaveAttribute('href', '#s1');
+    expect(screen.getByRole('link', { name: /Call us/ })).toHaveAttribute(
+      'href',
+      'tel:09612345678',
+    );
   });
 
   it('renders Bangla and falls back to English when the Bangla body is empty', async () => {

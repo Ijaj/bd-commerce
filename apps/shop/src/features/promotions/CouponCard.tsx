@@ -1,6 +1,6 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
+import { Button, Icon } from '~/components/ui';
 import { call } from '~/features/account/lib';
 import { useSession } from '~/features/account/session';
 import { dict, type Lang, pick } from '~/i18n';
@@ -74,6 +74,7 @@ export function CouponCard({
               <button type="button" className={s.codeBtn} onClick={copy}>
                 <span className="sr-only">{t.copy}: </span>
                 <span className={s.code}>{c.code}</span>
+                <Icon name="tag" size={14} />
                 <span aria-hidden="true">{t.copy}</span>
               </button>
             ) : null}
@@ -81,21 +82,23 @@ export function CouponCard({
               isCollected ? (
                 <span className={s.collected}>{t.collected}</span>
               ) : ready && !me ? (
-                <Link
-                  className="btn btn-ghost"
+                <Button
+                  variant="outline"
+                  size="sm"
                   href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, nextPath))}`}
                 >
                   {t.loginToCollect}
-                </Link>
+                </Button>
               ) : (
-                <button
-                  type="button"
-                  className="btn btn-ghost"
+                <Button
+                  variant="outline"
+                  size="sm"
                   disabled={busy || !ready}
+                  loading={busy}
                   onClick={collect}
                 >
                   {busy ? t.collecting : t.collect}
-                </button>
+                </Button>
               )
             ) : null}
           </>

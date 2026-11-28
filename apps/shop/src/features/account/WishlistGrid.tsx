@@ -1,13 +1,11 @@
 'use client';
-import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Icon } from '~/components/Icon';
 import { ProductGrid } from '~/components/ProductGrid';
-import { EmptyState } from '~/components/States';
+import { Button, EmptyPanel, Icon } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import type { ProductCard } from '~/lib/types';
-import s from './account.module.css';
+import s from './wishlist.module.css';
 import { seedWishlist, setWishlisted } from './wishlist-store';
 
 /** The saved products with a remove button per card; removing updates the list at once. */
@@ -28,14 +26,14 @@ export function WishlistGrid({ lang, items }: { lang: Lang; items: ProductCard[]
 
   if (list.length === 0) {
     return (
-      <EmptyState
-        lang={lang}
+      <EmptyPanel
+        icon="heart"
         title={d.wishlistEmpty}
         body={d.wishlistEmptyBody}
         action={
-          <Link className="btn btn-primary" href={href(lang, '/')}>
+          <Button variant="primary" href={href(lang, '/')}>
             {d.keepShopping}
-          </Link>
+          </Button>
         }
       />
     );
