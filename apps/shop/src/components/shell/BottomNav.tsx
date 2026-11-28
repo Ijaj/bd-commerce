@@ -5,7 +5,8 @@ import { useSession } from '~/features/account/session';
 import { CartCount } from '~/features/cart/CartCount';
 import { dict, type Lang } from '~/i18n';
 import { href, stripLang } from '~/i18n/routing';
-import { Icon, type IconName } from '../Icon';
+import { cx } from '../ui/cx';
+import { Icon, type IconName } from '../ui/Icon';
 import s from './BottomNav.module.css';
 
 const ITEMS: {
@@ -26,24 +27,28 @@ const ITEMS: {
   },
 ];
 
-/** Mobile bottom nav (Q11). Hidden above 640px. */
+/** Phone/tablet bottom nav (glass, 5 tabs, cart badge). Hidden from 1100px. */
 export function BottomNav({ lang }: { lang: Lang }) {
   const path = stripLang(usePathname());
   const d = dict(lang);
   const { me } = useSession();
   return (
-    <nav className={s.bnav} aria-label={d.shell.mainNav}>
-      {ITEMS.map((it) => (
-        <Link
-          key={it.key}
-          href={href(lang, it.path)}
-          aria-current={it.match.test(path) ? 'page' : undefined}
-        >
-          <Icon name={it.icon} size={22} />
-          <span>{it.key === 'account' && !me ? d.shell.login : d.nav[it.key]}</span>
-          {it.key === 'cart' ? <CartCount lang={lang} className={s.badge} /> : null}
-        </Link>
-      ))}
+    <nav className={`${s.bnav} mob`} aria-label={d.shell.mainNav}>
+      {ITEMS.map((it) => {
+        const on = it.match.test(path);
+        return (
+          <Link
+            key={it.key}
+            href={href(lang, it.path)}
+            className={cx(on && s.isOn)}
+            aria-current={on ? 'page' : undefined}
+          >
+            <Icon name={it.icon} size={22} />
+            <span>{it.key === 'account' && !me ? d.shell.login : d.nav[it.key]}</span>
+            {it.key === 'cart' ? <CartCount lang={lang} className={s.badge} /> : null}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

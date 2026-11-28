@@ -39,6 +39,18 @@ export const bn: Dict = {
     utility: 'ইউটিলিটি',
     mainNav: 'প্রধান নেভিগেশন',
     breadcrumb: 'ব্রেডক্রাম্ব',
+    // BN-REVIEW: new storefront v2 shell strings
+    menu: 'মেনু',
+    dismissAnnouncement: 'ঘোষণা বন্ধ করুন',
+    announcement: 'ঘোষণা',
+    allCategories: 'সব ক্যাটাগরি',
+    categoriesNav: 'ক্যাটাগরি',
+    offers: 'অফার',
+    flashSale: 'ফ্ল্যাশ সেল',
+    darkMode: 'ডার্ক মোড',
+    shopByCategory: 'ক্যাটাগরি অনুযায়ী কিনুন',
+    helpOrders: 'সাহায্য ও অর্ডার',
+    expand: '{name}-এর সাব-ক্যাটাগরি দেখান',
   },
   nav: { home: 'হোম', categories: 'ক্যাটাগরি', offers: 'অফার', cart: 'কার্ট', account: 'অ্যাকাউন্ট' },
   footer: {
@@ -51,6 +63,10 @@ export const bn: Dict = {
     email: 'ইমেইল',
     weAccept: 'আমরা গ্রহণ করি',
     copyright: '© ২০২৬ ShopName। সর্বস্বত্ব সংরক্ষিত।',
+    // BN-REVIEW
+    cod: 'ক্যাশ অন ডেলিভারি',
+    madeFor: 'বাংলাদেশের জন্য তৈরি',
+    home: 'ShopName হোম',
   },
   maintenance: {
     title: 'আমরা শীঘ্রই ফিরে আসছি',

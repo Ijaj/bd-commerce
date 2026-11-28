@@ -1,6 +1,9 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { Button } from '~/components/ui/Button';
+import { cx } from '~/components/ui/cx';
+import { Icon } from '~/components/ui/Icon';
 import { type Lang, pick } from '~/i18n';
 import { formatPrice } from '~/lib/format';
 import s from './SearchBox.module.css';
@@ -24,23 +27,18 @@ const DEBOUNCE_MS = 200;
 
 /**
  * Header search with autocomplete (combobox pattern). Works as a plain GET form without JS.
- * `className` is the header's form class; children (the submit button / icon) render inside the form.
+ * `button` adds the submit button (desktop only, shown from 1100px by the CSS).
  */
 export function SearchBox({
   lang,
   labels,
   className,
-  inputClassName,
-  before,
-  children,
+  button,
 }: {
   lang: Lang;
   labels: Labels;
   className?: string;
-  inputClassName?: string;
-  /** Rendered before the input (mobile search icon). */
-  before?: ReactNode;
-  children?: ReactNode;
+  button?: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -169,30 +167,36 @@ export function SearchBox({
   return (
     <form
       ref={wrap}
-      className={`${className ?? ''} ${s.form}`}
+      className={cx(s.search, expanded && s.isOpen, className)}
       role="search"
       action={`${base}/search`}
       method="get"
     >
-      {before}
-      <input
-        className={inputClassName}
-        type="search"
-        name="q"
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        onKeyDown={onKey}
-        onFocus={() => data && setOpen(true)}
-        placeholder={labels.placeholder}
-        aria-label={labels.search}
-        autoComplete="off"
-        role="combobox"
-        aria-expanded={expanded}
-        aria-controls={listId}
-        aria-autocomplete="list"
-        aria-activedescendant={expanded && active >= 0 ? `${id}-o${active}` : undefined}
-      />
-      {children}
+      <div className={s.box}>
+        <Icon name="search" size={20} />
+        <input
+          className={s.input}
+          type="search"
+          name="q"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={onKey}
+          onFocus={() => data && setOpen(true)}
+          placeholder={labels.placeholder}
+          aria-label={labels.search}
+          autoComplete="off"
+          role="combobox"
+          aria-expanded={expanded}
+          aria-controls={listId}
+          aria-autocomplete="list"
+          aria-activedescendant={expanded && active >= 0 ? `${id}-o${active}` : undefined}
+        />
+        {button ? (
+          <Button type="submit" size="sm" className={s.btn}>
+            {labels.search}
+          </Button>
+        ) : null}
+      </div>
       {expanded ? (
         <div className={s.panel}>
           <div id={listId} role="listbox" aria-label={labels.suggestions}>
@@ -213,7 +217,7 @@ export function SearchBox({
                         role="option"
                         tabIndex={-1}
                         aria-selected={idx === active}
-                        className={`${s.opt} ${idx === active ? s.on : ''}`}
+                        className={cx(s.opt, idx === active && s.on)}
                       >
                         <a href={r.href} onClick={() => setOpen(false)} tabIndex={-1}>
                           {r.node}
@@ -229,7 +233,7 @@ export function SearchBox({
               role="option"
               tabIndex={-1}
               aria-selected={active === rows.length}
-              className={`${s.opt} ${active === rows.length ? s.on : ''}`}
+              className={cx(s.opt, active === rows.length && s.on)}
             >
               <a href={allRow.href} onClick={() => setOpen(false)} tabIndex={-1}>
                 {allRow.node}

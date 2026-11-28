@@ -1,46 +1,36 @@
+/* language segmented control (design .bdc-lang) */
 .seg {
   display: inline-flex;
-  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
-  border-radius: 999px;
-  overflow: hidden;
+  padding: 3px;
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-surface-2);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-bold);
 }
 .seg a {
-  padding: 2px 11px;
-  min-height: 24px;
-  min-width: 28px;
-  font-size: 12px;
-  line-height: 1.7;
-  text-align: center;
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--bdc-r-pill);
+  color: var(--bdc-ink-2);
+  transition:
+    background var(--bdc-dur-2),
+    color var(--bdc-dur-2);
 }
 .seg a[aria-current="true"] {
-  background: color-mix(in srgb, currentColor 24%, transparent);
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  box-shadow: var(--bdc-shadow-xs);
 }
-.iconBtn {
-  position: relative;
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  flex: none;
-  border-radius: 50%;
-  border: 0;
-  background: none;
-  color: inherit;
-  transition: background 0.15s;
+.deep {
+  background: rgb(255 255 255 / 0.1);
 }
-.iconBtn:hover {
-  background: color-mix(in srgb, currentColor 16%, transparent);
+.deep a {
+  color: var(--bdc-on-deep-2);
 }
-:global(:root[data-theme="dark"]) .sun,
-:global(:root:not([data-theme="dark"])) .moon {
-  display: none;
-}
-@media (max-width: 640px) {
-  .seg a {
-    padding-inline: 8px;
-  }
-  .iconBtn {
-    width: 36px;
-    height: 36px;
-  }
+.deep a[aria-current="true"] {
+  background: rgb(255 255 255 / 0.95);
+  color: var(--bdc-deep);
 }

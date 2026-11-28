@@ -7,6 +7,7 @@ import { Footer } from '~/components/shell/Footer';
 import { Header } from '~/components/shell/Header';
 import { Maintenance } from '~/components/shell/Maintenance';
 import { UtilityBar } from '~/components/shell/UtilityBar';
+import { ToastProvider } from '~/components/ui';
 import { ServiceWorkerRegister } from '~/features/account/ServiceWorkerRegister';
 import { RefCapture } from '~/features/affiliate/RefCapture';
 import { dict } from '~/i18n';
@@ -104,19 +105,19 @@ export default async function RootLayout({
         {site?.maintenance.enabled ? (
           <Maintenance lang={lang} site={site} />
         ) : (
-          <>
+          <ToastProvider>
             <a className="skip" href="#main">
               {d.skip}
             </a>
             <AnnouncementBar lang={lang} site={site} />
             <UtilityBar lang={lang} hotline={site?.contact?.hotline} />
-            <Header lang={lang} />
+            <Header lang={lang} hotline={site?.contact?.hotline} />
             <main id="main">{children}</main>
             <Footer lang={lang} contact={site?.contact} />
             <BottomNav lang={lang} />
             <ServiceWorkerRegister />
             <RefCapture />
-          </>
+          </ToastProvider>
         )}
       </body>
     </html>

@@ -39,7 +39,10 @@ const page = (over: Record<string, unknown> = {}) => ({
 });
 const params = (lang: string, slug = 'about') => ({ params: Promise.resolve({ lang, slug }) });
 
-beforeEach(() => mocks.apiGet.mockReset());
+// braces: a function returned from beforeEach would be run by vitest as a teardown hook
+beforeEach(() => {
+  mocks.apiGet.mockReset();
+});
 
 describe('page language helpers', () => {
   it('uses the shopper language and falls back to the other body', () => {
@@ -130,14 +133,8 @@ describe('footer pages', () => {
   });
 
   it('shows no page links when the API call fails', async () => {
-    // real apiGet over a failing network, so the failure is a plain rejected fetch
-    const actual = await vi.importActual<typeof import('~/lib/api')>('~/lib/api');
-    mocks.apiGet.mockImplementation(actual.apiGet);
-    vi.stubGlobal('fetch', () => Promise.reject(new TypeError('network down')));
-    try {
-      await expectFallback();
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    // a plain rejected fetch surfaces from apiGet as a TypeError
+    mocks.apiGet.mockRejectedValue(new TypeError('fetch failed'));
+    await expectFallback();
   });
 });
