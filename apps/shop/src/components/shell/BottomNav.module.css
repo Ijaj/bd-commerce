@@ -16,7 +16,7 @@
   justify-items: center;
   align-content: center;
   gap: 2px;
-  min-height: 58px;
+  min-height: calc(var(--bdc-bnav-h) - 1px);
   font-size: var(--bdc-fs-2xs);
   font-weight: var(--bdc-w-semibold);
   color: var(--bdc-ink-3);

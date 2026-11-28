@@ -1,6 +1,7 @@
 /* Storefront v2 tokens (shop-v2/bdc.css sections 1, 1b, 1c). Theme = [data-theme="dark"] on <html>. */
 :root {
   color-scheme: light;
+  --bdc-bnav-h: 59px; /* phone bottom nav: 58px row + 1px border; buy bar sits above it */
 
   /* surfaces + ink */
   --bdc-bg: #f6f5fb;
