@@ -1,10 +1,9 @@
 import { connection } from 'next/server';
 import { ProductGrid } from '~/components/ProductGrid';
-import { EmptyState } from '~/components/States';
+import { EmptyState, GridSkeleton } from '~/components/States';
 import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { dict, type Lang } from '~/i18n';
 import { getFeedPage } from './data';
-import s from './Feed.module.css';
 import { FeedMore } from './FeedMore';
 import { chunk, FEED_LIMIT, rowKind } from './logic';
 import { SpecialRow } from './SpecialRow';
@@ -68,8 +67,9 @@ export async function Feed({ lang, every }: { lang: Lang; every: number }) {
 /** Shown while the feed streams in. */
 export function FeedSkeleton({ lang }: { lang: Lang }) {
   return (
-    <div className={s.more} role="status">
+    <div role="status">
       <span className="sr-only">{dict(lang).common.loading}</span>
+      <GridSkeleton count={6} />
     </div>
   );
 }

@@ -3,28 +3,28 @@
   overflow: hidden;
   min-width: 0;
   /* fixed shape: every slide image is scaled to fit inside, never shown at its own size */
-  aspect-ratio: 3 / 1;
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--bdc-r-lg);
+  background: var(--bdc-deep);
+  isolation: isolate;
 }
 .track {
   display: flex;
   height: 100%;
-  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  touch-action: pan-y;
+  transition: transform var(--bdc-dur-4) var(--bdc-ease-in-out);
 }
 .slide {
+  position: relative;
   flex: 0 0 100%;
   min-width: 0;
   height: 100%;
+  overflow: hidden;
 }
 .link {
   display: block;
   height: 100%;
   position: relative;
-}
-.slide {
-  position: relative;
-  overflow: hidden;
 }
 .slide picture {
   position: absolute;
@@ -47,107 +47,124 @@
   height: 100%;
   object-fit: contain;
 }
-.btn {
+
+/* progress bars + pause */
+.bars {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.88);
-  color: #1b1b1f;
-  box-shadow: var(--sh-1);
-  transition:
-    background 0.15s,
-    transform 0.15s;
-}
-.btn:hover {
-  background: #fff;
-  transform: translateY(-50%) scale(1.06);
-}
-.prev {
-  left: 14px;
-}
-.next {
-  right: 14px;
-}
-.pp {
-  position: absolute;
-  left: 12px;
-  bottom: 6px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-}
-.pp:hover {
-  background: rgba(0, 0, 0, 0.7);
-}
-.dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
+  inset-inline-start: var(--bdc-space-3);
+  bottom: 4px;
+  z-index: 2;
   display: flex;
-  justify-content: center;
-  pointer-events: none;
+  align-items: center;
 }
-.dot {
+.bar {
   position: relative;
-  width: 24px;
-  height: 24px;
+  width: var(--bdc-tap);
+  height: 32px;
   padding: 0;
   border: 0;
   background: none;
-  pointer-events: auto;
-  transition: width 0.25s;
 }
-.dot::before {
+.bar::before,
+.bar i {
   content: "";
   position: absolute;
-  inset: 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
-  transition: background 0.25s;
+  inset-inline: 6px;
+  top: 50%;
+  height: 3px;
+  border-radius: 3px;
 }
-.dot[aria-current="true"] {
-  width: 38px;
+.bar::before {
+  background: rgb(255 255 255 / 0.4);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.18);
 }
-.dot[aria-current="true"]::before {
-  inset: 7px 6px;
+.bar i {
   background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.isDone i {
+  transform: scaleX(1);
+}
+.isActive i {
+  animation: fill var(--bdc-dur-slide) linear forwards;
+}
+.isActive i.isPaused {
+  animation-play-state: paused;
+}
+.pp {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-start: var(--bdc-space-1);
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.pp:hover {
+  background: rgb(0 0 0 / 0.7);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .track,
-  .dot,
-  .btn {
-    transition: none;
+/* arrows: desktop only */
+.arrows {
+  position: absolute;
+  inset-inline-end: var(--bdc-space-4);
+  bottom: var(--bdc-space-4);
+  z-index: 2;
+  display: none;
+  gap: var(--bdc-space-2);
+}
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--bdc-tap);
+  height: var(--bdc-tap);
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  background: rgb(0 0 0 / 0.35);
+  color: #fff;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background var(--bdc-dur-2);
+}
+.arrow:hover {
+  background: rgb(0 0 0 / 0.55);
+}
+.car :focus-visible {
+  outline: 2px solid var(--bdc-focus-ring);
+  outline-offset: 2px;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
-@media (max-width: 640px) {
+
+@media (min-width: 768px) {
   .car {
-    /* edge to edge on phones: cancel the .wrap gutter */
-    margin-inline: calc(var(--s3) * -1);
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
+    aspect-ratio: 3 / 1;
   }
-  .btn {
-    display: none;
+  .arrows {
+    display: flex;
   }
-  .dots {
-    bottom: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
   }
-  .pp {
-    left: 8px;
-    bottom: 4px;
+  .isActive i {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .arrow {
+    transition: none;
   }
 }

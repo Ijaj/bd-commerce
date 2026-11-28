@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { ProductCard } from '~/components/ProductCard';
+import { Rail, Reveal, SectionHead } from '~/components/ui';
 import type { Lang } from '~/i18n';
 import type { ProductCard as ProductCardData } from '~/lib/types';
 import type { RowKind } from './logic';
@@ -35,18 +36,14 @@ function RecentRow({ lang, title }: { lang: Lang; title: string }) {
   }, []);
   if (items.length === 0) return null;
   return (
-    <section className={s.band} aria-label={title}>
-      <div className="sec-head">
-        <h2>{title}</h2>
-      </div>
-      <ul className={s.scroll}>
+    <Reveal as="section" className={s.band}>
+      <SectionHead title={title} />
+      <Rail label={title} itemWidth="168px" lang={lang}>
         {items.map((p) => (
-          <li key={p.id}>
-            <ProductCard product={p} lang={lang} sizes="136px" />
-          </li>
+          <ProductCard key={p.id} product={p} lang={lang} sizes="168px" />
         ))}
-      </ul>
-    </section>
+      </Rail>
+    </Reveal>
   );
 }
 

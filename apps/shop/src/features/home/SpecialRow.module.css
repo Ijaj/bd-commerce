@@ -1,29 +1,4 @@
 .band {
-  margin: var(--sec-gap) 0;
+  margin: var(--bdc-section-gap) 0;
   min-width: 0;
-}
-.scroll {
-  display: flex;
-  gap: var(--gap);
-  overflow-x: auto;
-  padding: 4px 2px var(--s3);
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-}
-.scroll > li {
-  flex: 0 0 136px;
-  width: 136px;
-  min-width: 0;
-  display: flex;
-  scroll-snap-align: start;
-}
-.scroll > li > * {
-  flex: 1;
-  min-width: 0;
-}
-@media (max-width: 640px) {
-  .scroll > li {
-    flex-basis: 112px;
-    width: 112px;
-  }
 }

@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { Reveal, SectionHead } from '~/components/ui';
 import { Carousel } from '~/features/home/Carousel';
-import { CategoryMenu } from '~/features/home/CategoryMenu';
-import { getCategoryTree, getHome } from '~/features/home/data';
+import { getHome } from '~/features/home/data';
+import { FeaturedCategories } from '~/features/home/FeaturedCategories';
 import { Feed, FeedSkeleton } from '~/features/home/Feed';
-import s from '~/features/home/Feed.module.css';
-import h from '~/features/home/Hero.module.css';
+import s from '~/features/home/Home.module.css';
 import { DEFAULT_ROW_EVERY, jsonLd } from '~/features/home/logic';
+import { Picks } from '~/features/home/Picks';
 import { HomeFlashStrip } from '~/features/promotions/HomeFlashStrip';
 import { dict } from '~/i18n';
 import { absoluteUrl, alternatesFor, href } from '~/i18n/routing';
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: LangProps): Promise<Metadata>
 export default async function Page({ params }: LangProps) {
   const { lang } = await routeParams(params);
   const d = dict(lang).home;
-  const [home, tree] = await Promise.all([getHome(lang), getCategoryTree()]);
+  const home = await getHome(lang);
   const slides = home?.slides ?? [];
   const every = home?.feedRowEvery ?? DEFAULT_ROW_EVERY;
 
@@ -62,33 +63,34 @@ export default async function Page({ params }: LangProps) {
       {/* biome-ignore lint/security/noDangerouslySetInnerHtml: JSON.stringify output with "<" escaped */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
       <h1 className="sr-only">{d.h1}</h1>
-      {slides.length > 0 ? (
-        <section className={`wrap ${h.hero}`} aria-label={d.featured}>
-          <CategoryMenu tree={tree} lang={lang} />
-          <Carousel
-            slides={slides}
-            lang={lang}
-            labels={{
-              region: d.promo,
-              prev: d.prev,
-              next: d.next,
-              pause: d.pause,
-              play: d.play,
-              goTo: d.goTo,
-              slideOf: d.slideOf,
-            }}
-          />
-        </section>
-      ) : null}
-      <HomeFlashStrip lang={lang} />
-      <section className={`wrap ${s.feed}`} aria-labelledby="h-feed">
-        <div className="sec-head">
-          <h2 id="h-feed">{d.justForYou}</h2>
-        </div>
-        <Suspense fallback={<FeedSkeleton lang={lang} />}>
-          <Feed lang={lang} every={every} />
-        </Suspense>
-      </section>
+      <div className={s.page}>
+        {slides.length > 0 ? (
+          <section className={`wrap ${s.hero}`} aria-label={d.featured}>
+            <Carousel
+              slides={slides}
+              lang={lang}
+              labels={{
+                region: d.promo,
+                prev: d.prev,
+                next: d.next,
+                pause: d.pause,
+                play: d.play,
+                goTo: d.goTo,
+                slideOf: d.slideOf,
+              }}
+            />
+          </section>
+        ) : null}
+        <FeaturedCategories items={home?.featuredCategories ?? []} lang={lang} />
+        <HomeFlashStrip lang={lang} />
+        <Picks lang={lang} />
+        <Reveal as="section" className={`wrap ${s.feed}`} aria-labelledby="h-feed">
+          <SectionHead title={d.justForYou} />
+          <Suspense fallback={<FeedSkeleton lang={lang} />}>
+            <Feed lang={lang} every={every} />
+          </Suspense>
+        </Reveal>
+      </div>
     </>
   );
 }

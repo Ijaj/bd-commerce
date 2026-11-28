@@ -1,0 +1,25 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bdc-space-3) var(--bdc-space-4);
+  margin-bottom: var(--bdc-space-4);
+}
+.title {
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-bold);
+  font-size: var(--bdc-fs-xl);
+  line-height: var(--bdc-lh-tight);
+  letter-spacing: var(--bdc-track-display);
+}
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--bdc-fs-2xl);
+  }
+}
+@media (min-width: 1100px) {
+  .title {
+    font-size: var(--bdc-fs-3xl);
+  }
+}

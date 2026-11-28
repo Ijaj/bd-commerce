@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { type ReactNode, type TouchEvent, useEffect, useRef, useState } from 'react';
-import { Icon } from '~/components/Icon';
+import { cx, Icon } from '~/components/ui';
 import { fmt, type Lang } from '~/i18n';
 import type { ImageSet } from '~/lib/types';
 import s from './Carousel.module.css';
@@ -20,7 +20,8 @@ export type CarouselLabels = {
   slideOf: string;
 };
 
-const INTERVAL_MS = 5000;
+/** Matches --bdc-dur-slide: the progress bar fills in exactly this time. */
+const INTERVAL_MS = 6000;
 const SWIPE_PX = 40;
 
 const set = (i: ImageSet) => `${i.url320} 320w, ${i.url640} 640w, ${i.url1200} 1200w`;
@@ -58,7 +59,7 @@ function Slide({ slide, first }: { slide: HomeSlide; first: boolean }) {
 }
 
 /**
- * Home carousel (doc 02 "Carousel"): auto-rotates, pauses on hover, focus and touch, swipe on touch,
+ * Home carousel (doc 02 "Carousel"): auto-rotates every 6 s with progress bars, pauses on hover, focus and touch, swipe on touch,
  * arrows + dots + a pause button (WCAG 2.2.2). Starts paused when the visitor prefers reduced motion.
  * Slides come from the API already time-window filtered. First slide is the LCP image.
  */
@@ -109,7 +110,7 @@ export function Carousel({
 
   return (
     <section
-      className={`${s.car} on-dark`}
+      className={s.car}
       aria-roledescription="carousel"
       aria-label={labels.region}
       onMouseEnter={() => setHover(true)}
@@ -167,47 +168,61 @@ export function Carousel({
       </div>
       {n > 1 ? (
         <>
-          <button
-            type="button"
-            className={`${s.btn} ${s.prev}`}
-            aria-label={labels.prev}
-            onClick={() => go(idx - 1)}
-          >
-            <Icon name="chevL" size={20} />
-          </button>
-          <button
-            type="button"
-            className={`${s.btn} ${s.next}`}
-            aria-label={labels.next}
-            onClick={() => go(idx + 1)}
-          >
-            <Icon name="chevR" size={20} />
-          </button>
-          <button
-            type="button"
-            className={s.pp}
-            aria-label={userPaused ? labels.play : labels.pause}
-            onClick={() => setUserPaused((v) => !v)}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              {userPaused ? (
-                <path d="M7 4.5v15l13-7.5z" />
-              ) : (
-                <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
-              )}
-            </svg>
-          </button>
-          <div className={s.dots}>
+          <div className={s.bars}>
             {slides.map((sl, i) => (
               <button
                 key={sl.id}
                 type="button"
-                className={s.dot}
+                className={cx(s.bar, i < idx && s.isDone, i === idx && s.isActive)}
                 aria-label={fmt(labels.goTo, { n: i + 1 })}
                 aria-current={i === idx}
                 onClick={() => go(i)}
-              />
+              >
+                {/* remounted on pause/resume so the fill and the 6 s timer restart together */}
+                <i
+                  key={i === idx ? `${idx}-${running}` : 'x'}
+                  className={cx(!running && s.isPaused)}
+                />
+              </button>
             ))}
+            <button
+              type="button"
+              className={s.pp}
+              aria-label={userPaused ? labels.play : labels.pause}
+              onClick={() => setUserPaused((v) => !v)}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                {userPaused ? (
+                  <path d="M7 4.5v15l13-7.5z" />
+                ) : (
+                  <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                )}
+              </svg>
+            </button>
+          </div>
+          <div className={s.arrows}>
+            <button
+              type="button"
+              className={s.arrow}
+              aria-label={labels.prev}
+              onClick={() => go(idx - 1)}
+            >
+              <Icon name="chevL" size={20} />
+            </button>
+            <button
+              type="button"
+              className={s.arrow}
+              aria-label={labels.next}
+              onClick={() => go(idx + 1)}
+            >
+              <Icon name="chevR" size={20} />
+            </button>
           </div>
         </>
       ) : null}

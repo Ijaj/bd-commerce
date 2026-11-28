@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ProductGrid } from '~/components/ProductGrid';
+import { Button, Icon } from '~/components/ui';
 import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { fmt, type Lang } from '~/i18n';
 import { formatNumber } from '~/lib/format';
@@ -53,7 +54,7 @@ export function FeedMore({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const busyRef = useRef(false);
-  const btn = useRef<HTMLButtonElement>(null);
+  const btn = useRef<HTMLDivElement>(null);
   const done = cursor === null;
 
   const load = useCallback(async () => {
@@ -111,9 +112,16 @@ export function FeedMore({
       ))}
       <div className={s.more}>
         {done ? null : (
-          <button type="button" ref={btn} className="btn btn-ghost" onClick={load} disabled={busy}>
-            {busy ? labels.loading : labels.loadMore}
-          </button>
+          <div ref={btn}>
+            <Button
+              variant="soft"
+              onClick={load}
+              disabled={busy}
+              iconRight={<Icon name="chevD" size={16} />}
+            >
+              {busy ? labels.loading : labels.loadMore}
+            </Button>
+          </div>
         )}
         {failed ? (
           <p className={s.err} role="alert">

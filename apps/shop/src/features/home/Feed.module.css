@@ -1,24 +1,15 @@
-.feed {
-  margin-top: var(--sec-gap);
-  margin-bottom: var(--sec-gap);
-}
 .more {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s3);
-  margin-top: var(--s6);
-}
-.more :global(.btn) {
-  min-width: 220px;
-  padding-block: 12px;
+  gap: var(--bdc-space-3);
+  margin-top: var(--bdc-space-6);
 }
 .count,
 .err {
-  color: var(--muted);
+  color: var(--bdc-ink-3);
+  font-size: var(--bdc-fs-sm);
 }
 .err {
-  color: var(--danger);
-}
-@media (max-width: 640px) {
+  color: var(--bdc-sale-ink);
 }

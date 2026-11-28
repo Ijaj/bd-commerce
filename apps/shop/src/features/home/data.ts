@@ -1,6 +1,6 @@
 import type { Lang } from '~/i18n';
 import { API_URL, apiGet } from '~/lib/api';
-import type { CategoryNode } from '~/lib/types';
+import type { CategoryNode, ProductCard } from '~/lib/types';
 import type { FeedPage, HomeData } from './types';
 
 /** Slides + featured categories. Cached 60 s; fails soft so the feed can still render. */
@@ -39,5 +39,22 @@ export async function getFeedPage(
     return res.ok ? ((await res.json()) as FeedPage) : null;
   } catch {
     return null;
+  }
+}
+
+/** "New arrivals" / "Popular" rails. Fails soft: the home page never breaks for a rail. */
+export async function getSortedProducts(
+  sort: 'newest' | 'popular',
+  limit = 12,
+): Promise<ProductCard[]> {
+  try {
+    const r = await apiGet<{ items: ProductCard[] }>(
+      '/v1/public/products',
+      { sort, limit, page: 1 },
+      { revalidate: 60 },
+    );
+    return r?.items ?? [];
+  } catch {
+    return [];
   }
 }

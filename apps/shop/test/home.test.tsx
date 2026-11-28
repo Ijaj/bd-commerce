@@ -2,8 +2,10 @@ import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Carousel } from '~/features/home/Carousel';
 import { CategoryMenu } from '~/features/home/CategoryMenu';
+import { FeaturedCategories } from '~/features/home/FeaturedCategories';
 import { FeedMore } from '~/features/home/FeedMore';
 import { chunk, parseRecent, readableOn, rowKind, slideLink } from '~/features/home/logic';
+import { PicksTabs } from '~/features/home/PicksTabs';
 import { SpecialRow } from '~/features/home/SpecialRow';
 import type { HomeSlide } from '~/features/home/types';
 import { dict } from '~/i18n';
@@ -102,7 +104,7 @@ describe('Carousel', () => {
     render(<Carousel slides={[slide(1), slide(2), slide(3)]} lang="en" labels={labels} />);
     const dot = (i: number) => screen.getByRole('button', { name: `Go to ${i}` });
     expect(dot(1)).toHaveAttribute('aria-current', 'true');
-    act(() => void vi.advanceTimersByTime(5100));
+    act(() => void vi.advanceTimersByTime(6100));
     expect(dot(2)).toHaveAttribute('aria-current', 'true');
 
     const region = screen.getByRole('region', { name: 'Promotions' });
@@ -242,5 +244,48 @@ describe('SpecialRow', () => {
     expect(screen.getAllByRole('article')).toHaveLength(2);
     localStorage.clear();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('PicksTabs', () => {
+  const tabs = [
+    { id: 'new', label: 'New arrivals', panel: <p>new panel</p> },
+    { id: 'popular', label: 'Popular', panel: <p>popular panel</p> },
+  ];
+  it('shows the first panel and switches on click', () => {
+    render(<PicksTabs title="Picked for you" tabsLabel="Lists" tabs={tabs} />);
+    expect(screen.getByRole('heading', { name: 'Picked for you' })).toBeInTheDocument();
+    expect(screen.getByText('new panel')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Popular' }));
+    expect(screen.getByText('popular panel')).toBeInTheDocument();
+    expect(screen.queryByText('new panel')).toBeNull();
+  });
+  it('hides the switch with a single tab', () => {
+    render(<PicksTabs title="Picked" tabsLabel="Lists" tabs={tabs.slice(0, 1)} />);
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.getByText('new panel')).toBeInTheDocument();
+  });
+});
+
+describe('FeaturedCategories', () => {
+  const cat = (id: string, image: ImageSet | null): CategoryNode => ({
+    id,
+    slug: id,
+    nameEn: `Name ${id}`,
+    nameBn: null,
+    level: 1,
+    chipColor: '#112233',
+    image,
+    icon: null,
+    children: [],
+  });
+  it('links each category with the language prefix and falls back to the first letter', () => {
+    render(<FeaturedCategories items={[cat('a', img()), cat('b', null)]} lang="bn" />);
+    expect(screen.getByRole('link', { name: 'Name a' })).toHaveAttribute('href', '/bn/c/a');
+    expect(screen.getByRole('link', { name: /Name b/ })).toHaveTextContent('N');
+  });
+  it('renders nothing without categories', () => {
+    const { container } = render(<FeaturedCategories items={[]} lang="en" />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

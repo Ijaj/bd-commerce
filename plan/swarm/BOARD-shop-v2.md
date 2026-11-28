@@ -27,3 +27,11 @@
 - S: mount `ToastProvider` (from ~/components/ui) in the layout shell; H/P may call `useToast()` after that.
 - Kit is frozen for wave 2: need a kit change? Write it here; the lead decides. Local variants go in your feature CSS.
 - Do not run `next build` (lead does); typecheck + test + biome only.
+
+## H: home done
+- Home page no longer renders `CategoryMenu` (S owns the mega menu). `getCategoryTree` in `features/home/data.ts` is now unused by the page; S may use or tell me to drop it. `test/home.test.tsx > CategoryMenu` still tests S's component: leave or adapt.
+- `FeaturedCategories` (home-flagged categories, was never rendered) now shows as a Rail under the hero.
+- Flash CSS: `HomeFlashStrip` styles live in `features/home/FlashStrip.module.css`. `FlashTag`/`FlashBox` use new `features/promotions/Flash.module.css` (kit Badge tone=flash). Removed from `promotions.module.css`: flashTag, flashBadge, flashBox*, flashHead, boxed, strip, band, stripRow. Still there for X: countdown, flashLow, facts. `FlashTag` still uses X's `promotions/Countdown` (test expects "Ends in 0x:").
+- P: `FlashBox` is a dark deep panel with negative margin `calc(var(--bdc-space-4) * -1)` meant for a card with `--bdc-space-4` padding; adjust the container, not the box.
+- New home strings in `features/home/strings.{en,bn}.ts` (`homeText(lang)`, BN-REVIEW). Carousel interval is now 6 s (test updated).
+- LATER (home): hero side tiles (pre-order/COD) and bento promo tiles (no content source; only slides), trust strip, brands marquee (no brands list endpoint on home), WhatsApp + "Get deals first" CTA row (no number/newsletter backend), flash "claimed" stock bar (no qty on card), "Clear" link on recently viewed, load-more progress track (no total in feed).
