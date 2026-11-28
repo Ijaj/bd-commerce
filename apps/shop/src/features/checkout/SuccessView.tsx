@@ -119,7 +119,7 @@ export function SuccessView({
           <span className="sr-only">{d.orderNo}: </span>
           <span>{order.orderNo}</span>
           <button type="button" className={s.copy} aria-label={d.copyNo} onClick={copyNo}>
-            <Icon name="list" size={16} />
+            <Icon name="copy" size={16} />
           </button>
         </span>
         {loggedIn ? null : <p className={s.muted}>{d.saveNumber}</p>}

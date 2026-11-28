@@ -47,6 +47,10 @@
   --bdc-deep-2: #251e5e;
   --bdc-on-deep: #f5f3ff;
   --bdc-on-deep-2: #c9c4ef;
+  /* teal accent that reads on the deep (always dark) footer/panels, both themes */
+  --bdc-deep-accent: rgb(153 246 228);
+  --bdc-deep-accent-bg: rgb(45 212 191 / 0.16);
+  --bdc-deep-accent-line: rgb(45 212 191 / 0.4);
   --bdc-deep-line: rgb(255 255 255 / 0.12);
 
   --bdc-focus-ring: #3d2fd0;

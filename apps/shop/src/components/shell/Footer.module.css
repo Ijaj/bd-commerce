@@ -78,9 +78,9 @@
   height: 36px;
   padding: 0 var(--bdc-space-3);
   border-radius: var(--bdc-r-sm);
-  background: rgb(45 212 191 / 0.16);
-  border: 1px solid rgb(45 212 191 / 0.4);
-  color: var(--bdc-tint-teal-fg);
+  background: var(--bdc-deep-accent-bg);
+  border: 1px solid var(--bdc-deep-accent-line);
+  color: var(--bdc-deep-accent);
   font-size: var(--bdc-fs-xs);
   font-weight: var(--bdc-w-bold);
 }

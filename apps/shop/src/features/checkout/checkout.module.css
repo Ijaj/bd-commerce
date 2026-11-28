@@ -112,6 +112,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--bdc-space-3);
+  align-items: start;
 }
 .full {
   grid-column: 1 / -1;
