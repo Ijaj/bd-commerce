@@ -100,5 +100,32 @@ export const browseEn = {
   cartFailed: 'Could not add to cart. Please try again.',
   cartLimit: 'Only {n} available for this item.',
   wishlistSlot: 'Wishlist',
+  // v2
+  deliveryReturns: 'Delivery & returns',
+  deliveryTitle: 'Delivery',
+  insideDhaka: 'Inside Dhaka',
+  outsideDhaka: 'Outside Dhaka',
+  etaInside: 'Delivery in 1–2 days',
+  etaOutside: 'Delivery in 2–5 days',
+  feeAtCheckout: 'The delivery fee is shown at checkout.',
+  assureCod: 'Cash on Delivery',
+  assureCodBody: 'Pay at your door',
+  assureReturns: 'Easy returns',
+  assureReturnsBody: 'Request a return from your account',
+  assureDelivery: 'Fast delivery',
+  assureDeliveryBody: 'Inside Dhaka 1–2 days, outside 2–5 days',
+  assureWarranty: 'Warranty',
+  assureNoWarranty: 'Not listed',
+  deliveryPanel:
+    'Inside Dhaka: 1–2 days. Outside Dhaka: 2–5 days. You pay the rider in cash when the parcel arrives; check the item before you pay.',
+  returnsPanel:
+    'Changed your mind or got the wrong item? Request a return from your account. The conditions are on the returns policy page.',
+  details: 'Product details',
+  addedShort: 'Added',
+  viewMode: 'View',
+  gridView: 'Grid view',
+  listView: 'List view',
+  allSub: 'All',
+  clearFilters: 'Clear',
 };
 export type BrowseDict = typeof browseEn;

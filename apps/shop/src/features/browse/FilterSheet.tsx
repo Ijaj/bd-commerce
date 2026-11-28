@@ -1,91 +1,110 @@
 'use client';
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
-import { Icon } from '~/components/Icon';
-import { FilterIcon } from './icons';
+import { type ReactNode, useState } from 'react';
+import { BottomSheet, Button, Icon, Segmented } from '~/components/ui';
+import type { Lang } from '~/i18n';
 import s from './Listing.module.css';
 
 /**
- * Layout shell of a listing page: filter sidebar (desktop) or bottom sheet (<= 1023px) next to the
- * results. The filters are a plain GET form rendered on the server (works without JS); this client
- * part only toggles the sheet and auto-submits on desktop when a control changes.
+ * Layout shell of a listing page: filter sidebar (>= 1100px) or bottom sheet (phones/tablets) next to the
+ * results, plus the grid/list switch (CSS only: it sets `data-view` on the results). The filters are plain GET
+ * forms rendered on the server (they work without JS); this client part opens the sheet and makes the sidebar
+ * apply on change.
  */
 export function FilterSheet({
-  filters,
-  bar,
+  aside,
+  sheet,
+  count,
+  sort,
   children,
   activeCount,
+  clearHref,
+  lang,
   labels,
 }: {
-  filters: ReactNode;
-  bar: ReactNode;
+  aside: ReactNode;
+  sheet: ReactNode;
+  count: ReactNode;
+  sort: ReactNode;
   children: ReactNode;
   activeCount: number;
-  labels: { filter: string; filters: string; close: string };
+  clearHref: string | null;
+  lang: Lang;
+  labels: {
+    filter: string;
+    filters: string;
+    clear: string;
+    show: string;
+    view: string;
+    grid: string;
+    list: string;
+  };
 }) {
   const [open, setOpen] = useState(false);
-  const asideRef = useRef<HTMLElement>(null);
-  const openerRef = useRef<HTMLButtonElement>(null);
-
-  const close = useCallback(() => {
-    setOpen(false);
-    openerRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    document.body.style.overflow = 'hidden';
-    asideRef.current?.querySelector<HTMLElement>('button, input, a')?.focus();
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-    };
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = '';
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open, close]);
+  const [view, setView] = useState<'grid' | 'list'>('grid');
 
   return (
     <div className={s.layout}>
-      <div className={`${s.back} ${open ? s.backOpen : ''}`} onClick={close} aria-hidden="true" />
       <aside
-        ref={asideRef}
-        className={`${s.filters} ${open ? s.sheetOpen : ''}`}
+        className={s.filters}
         aria-label={labels.filters}
-        {...(open ? { role: 'dialog', 'aria-modal': true } : {})}
-        onChange={(e) => {
-          // desktop: apply on change; the sheet waits for its "Show results" button
-          if (window.matchMedia('(min-width: 1024px)').matches) {
-            (e.target as HTMLElement).closest('form')?.requestSubmit();
-          }
-        }}
+        onChange={(e) => (e.target as HTMLElement).closest('form')?.requestSubmit()}
       >
-        <div className={s.sheetHead}>
-          <h2>{labels.filters}</h2>
-          <button type="button" className={s.iconBtn} onClick={close} aria-label={labels.close}>
-            <Icon name="close" size={20} />
-          </button>
-        </div>
-        {filters}
+        {aside}
       </aside>
       <section className={s.main}>
         <div className={s.bar}>
-          <button
-            ref={openerRef}
-            type="button"
-            className={`btn btn-ghost ${s.filterBtn}`}
+          <Button
+            variant="outline"
+            size="sm"
+            className={s.filterBtn}
             aria-haspopup="dialog"
             aria-expanded={open}
+            iconLeft={<Icon name="filter" size={16} />}
             onClick={() => setOpen(true)}
           >
-            <FilterIcon />
-            <span>{labels.filter}</span>
+            {labels.filter}
             {activeCount > 0 ? <span className={s.fc}>{activeCount}</span> : null}
-          </button>
-          {bar}
+          </Button>
+          {count}
+          <span className={s.spacer} />
+          {sort}
+          <Segmented
+            label={labels.view}
+            value={view}
+            onChange={(id) => setView(id === 'list' ? 'list' : 'grid')}
+            options={[
+              { id: 'grid', label: <Icon name="grid" size={18} />, ariaLabel: labels.grid },
+              { id: 'list', label: <Icon name="list" size={18} />, ariaLabel: labels.list },
+            ]}
+          />
         </div>
-        {children}
+        <div className={s.results} data-view={view}>
+          {children}
+        </div>
       </section>
+      <BottomSheet
+        open={open}
+        onClose={() => setOpen(false)}
+        label={labels.filters}
+        title={labels.filters}
+        lang={lang}
+        footer={
+          <>
+            {clearHref ? (
+              <Button href={clearHref} variant="outline" rel="nofollow">
+                {labels.clear}
+              </Button>
+            ) : (
+              <span />
+            )}
+            <Button type="submit" form="filters-sheet" variant="primary">
+              {labels.show}
+            </Button>
+          </>
+        }
+      >
+        {sheet}
+      </BottomSheet>
     </div>
   );
 }

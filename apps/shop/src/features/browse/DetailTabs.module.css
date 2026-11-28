@@ -1,0 +1,25 @@
+.tabs {
+  min-width: 0;
+}
+.panel {
+  padding-block: var(--bdc-space-5);
+  color: var(--bdc-ink-2);
+  animation: fadeUp var(--bdc-dur-3) var(--bdc-ease-out);
+}
+.panel[hidden] {
+  display: none;
+}
+.panel p + p {
+  margin-top: var(--bdc-space-3);
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}

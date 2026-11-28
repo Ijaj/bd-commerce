@@ -2,7 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumb } from '~/components/Breadcrumb';
+import { Chip, Icon, SectionHead } from '~/components/ui';
+import { WishlistHeart } from '~/features/account/WishlistHeart';
+import { Assurance } from '~/features/browse/Assurance';
 import { fetchProduct, fetchSimilar } from '~/features/browse/api';
+import { type DetailTab, DetailTabs } from '~/features/browse/DetailTabs';
 import { JsonLd } from '~/features/browse/JsonLd';
 import { youtubeId } from '~/features/browse/logic';
 import s from '~/features/browse/Product.module.css';
@@ -121,9 +125,7 @@ function Stars({ avg, label }: { avg: number; label: string }) {
   return (
     <span className={s.stars} role="img" aria-label={label}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={i <= full ? s.starOn : s.starOff} aria-hidden="true">
-          ★
-        </span>
+        <Icon key={i} name="star" size={15} className={i <= full ? s.starOn : undefined} />
       ))}
     </span>
   );
@@ -155,55 +157,99 @@ export default async function Page({ params }: Props) {
     : null;
 
   const header = (
-    <div className={s.head}>
+    <div>
+      <div className={s.brandrow}>
+        {p.brand ? (
+          <Link
+            className={s.brand}
+            href={`${href(lang, '/search')}?brand=${encodeURIComponent(p.brand.slug)}`}
+          >
+            <Icon name="verified" size={16} />
+            <span className="sr-only">{b.brandLabel}: </span>
+            {pick(lang, p.brand.nameEn, p.brand.nameBn)}
+          </Link>
+        ) : (
+          <span />
+        )}
+        <WishlistHeart productId={p.id} lang={lang} large />
+      </div>
       <h1 className={s.title}>{title}</h1>
       <div className={s.meta}>
         {p.ratingCount > 0 ? (
-          <span className={s.metaItem}>
+          <>
             <Stars
               avg={p.ratingAvg}
               label={`${formatRating(p.ratingAvg, lang)} / ${localizeDigits(5, lang)}`}
             />
             <span>{formatRating(p.ratingAvg, lang)}</span>
-            <span className={s.muted}>
-              ({fmt(b.reviewsN, { n: localizeDigits(p.ratingCount, lang) })})
-            </span>
-          </span>
+            <span>({fmt(b.reviewsN, { n: localizeDigits(p.ratingCount, lang) })})</span>
+          </>
         ) : (
-          <span className={`${s.metaItem} ${s.muted}`}>{b.noReviews}</span>
+          <span>{b.noReviews}</span>
         )}
         {p.soldCount > 0 ? (
-          <span className={s.metaItem}>
+          <span>
             {formatCompact(p.soldCount, lang)} {d.common.sold}
-          </span>
-        ) : null}
-        {p.brand ? (
-          <span className={s.metaItem}>
-            {b.brandLabel}:{' '}
-            <Link
-              className="link"
-              href={`${href(lang, '/search')}?brand=${encodeURIComponent(p.brand.slug)}`}
-            >
-              {pick(lang, p.brand.nameEn, p.brand.nameBn)}
-            </Link>
           </span>
         ) : null}
       </div>
       {short ? <p className={s.short}>{short}</p> : null}
-      <ShareRow
-        url={absoluteUrl(href(lang, `/p/${p.slug}`))}
-        title={title}
-        labels={{
-          heading: b.shareLabel,
-          native: b.shareNative,
-          copy: b.shareCopy,
-          copied: b.shareCopied,
-          whatsapp: b.shareWhatsapp,
-          facebook: b.shareFacebook,
-        }}
-      />
     </div>
   );
+
+  const tabs: DetailTab[] = [];
+  if (html) {
+    tabs.push({
+      id: 'desc',
+      label: b.description,
+      // HTML is sanitized by the API (allow-list) before it is stored/served
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized server-side
+      content: <div className={s.prose} dangerouslySetInnerHTML={{ __html: html }} />,
+    });
+  }
+  if (p.specs.length > 0 || warranty || dims) {
+    tabs.push({
+      id: 'specs',
+      label: b.specs,
+      content: (
+        <table className={s.specs}>
+          <tbody>
+            {p.specs.map((x) => (
+              <tr key={x.nameEn}>
+                <th scope="row">{pick(lang, x.nameEn, x.nameBn)}</th>
+                <td>
+                  {pick(lang, x.valueEn, x.valueBn)}
+                  {x.unit ? ` ${x.unit}` : ''}
+                </td>
+              </tr>
+            ))}
+            {warranty ? (
+              <tr>
+                <th scope="row">{b.warranty}</th>
+                <td>{warranty}</td>
+              </tr>
+            ) : null}
+            {dims ? (
+              <tr>
+                <th scope="row">{b.dims}</th>
+                <td>{dims}</td>
+              </tr>
+            ) : null}
+          </tbody>
+        </table>
+      ),
+    });
+  }
+  tabs.push({
+    id: 'delivery',
+    label: b.deliveryReturns,
+    content: (
+      <>
+        <p>{b.deliveryPanel}</p>
+        <p>{b.returnsPanel}</p>
+      </>
+    ),
+  });
 
   return (
     <div className="wrap page">
@@ -232,84 +278,51 @@ export default async function Page({ params }: Props) {
         header={header}
         preorderDate={date}
         extra={
-          <CouponsSection
-            lang={lang}
-            slug={p.slug}
-            nextPath={`/p/${p.slug}`}
-            heading={dict(lang).promos.product.title}
-            className={s.pdBox}
-          />
+          <>
+            <CouponsSection
+              lang={lang}
+              slug={p.slug}
+              nextPath={`/p/${p.slug}`}
+              heading={dict(lang).promos.product.title}
+              className={s.coupons}
+            />
+            <Assurance lang={lang} warranty={warranty} />
+            <ShareRow
+              url={absoluteUrl(href(lang, `/p/${p.slug}`))}
+              title={title}
+              labels={{
+                heading: b.shareLabel,
+                native: b.shareNative,
+                copy: b.shareCopy,
+                copied: b.shareCopied,
+                whatsapp: b.shareWhatsapp,
+                facebook: b.shareFacebook,
+              }}
+            />
+          </>
         }
       />
 
-      {html ? (
-        <section className={s.sec} aria-labelledby="desc-h">
-          <div className="sec-head">
-            <h2 id="desc-h">{b.description}</h2>
-          </div>
-          {/* HTML is sanitized by the API (allow-list) before it is stored/served */}
-          {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized server-side */}
-          <div className={s.prose} dangerouslySetInnerHTML={{ __html: html }} />
-        </section>
-      ) : null}
-
-      {p.specs.length > 0 || warranty || dims ? (
-        <section className={s.sec} aria-labelledby="spec-h">
-          <div className="sec-head">
-            <h2 id="spec-h">{b.specs}</h2>
-          </div>
-          <table className={s.specs}>
-            <tbody>
-              {p.specs.map((x) => (
-                <tr key={x.nameEn}>
-                  <th scope="row">{pick(lang, x.nameEn, x.nameBn)}</th>
-                  <td>
-                    {pick(lang, x.valueEn, x.valueBn)}
-                    {x.unit ? ` ${x.unit}` : ''}
-                  </td>
-                </tr>
-              ))}
-              {warranty ? (
-                <tr>
-                  <th scope="row">{b.warranty}</th>
-                  <td>{warranty}</td>
-                </tr>
-              ) : null}
-              {dims ? (
-                <tr>
-                  <th scope="row">{b.dims}</th>
-                  <td>{dims}</td>
-                </tr>
-              ) : null}
-            </tbody>
-          </table>
-        </section>
-      ) : null}
+      <section className={s.sec} aria-label={b.details}>
+        <DetailTabs tabs={tabs} label={b.details} />
+      </section>
 
       {p.tags.length > 0 ? (
-        <section className={s.sec} aria-labelledby="tags-h">
-          <div className="sec-head">
-            <h2 id="tags-h">{b.tags}</h2>
-          </div>
+        <section className={s.sec} aria-label={b.tags}>
+          <SectionHead title={b.tags} as="h2" />
           <div className={s.tags}>
             {p.tags.map((t) => (
-              <Link
-                key={t}
-                className={s.tag}
-                href={`${href(lang, '/search')}?q=${encodeURIComponent(t)}`}
-              >
+              <Chip key={t} href={`${href(lang, '/search')}?q=${encodeURIComponent(t)}`}>
                 {t}
-              </Link>
+              </Chip>
             ))}
           </div>
         </section>
       ) : null}
 
       {video ? (
-        <section className={s.sec} aria-labelledby="vid-h">
-          <div className="sec-head">
-            <h2 id="vid-h">{b.video}</h2>
-          </div>
+        <section className={s.sec} aria-label={b.video}>
+          <SectionHead title={b.video} />
           <YouTubeLite id={video} title={title} playLabel={b.playVideo} />
         </section>
       ) : null}

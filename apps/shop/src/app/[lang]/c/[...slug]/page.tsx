@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumb } from '~/components/Breadcrumb';
 import { Img } from '~/components/Img';
+import { Chip, cx, Icon } from '~/components/ui';
 import { fetchListing } from '~/features/browse/api';
 import { JsonLd } from '~/features/browse/JsonLd';
 import { Listing } from '~/features/browse/Listing';
@@ -58,7 +58,7 @@ export default async function Page({ params, searchParams }: Props) {
   const desc = pick(lang, cat.descriptionEn ?? '', cat.descriptionBn);
   const path = `/c/${cat.slug}`;
   const root = cat.breadcrumb[0]?.slug ?? cat.slug;
-  const hue = (([...root].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 3) + 1) as 1 | 2 | 3;
+  const hue = (([...root].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 4) + 1) as 1 | 2 | 3 | 4;
 
   return (
     <div className="wrap page">
@@ -73,30 +73,31 @@ export default async function Page({ params, searchParams }: Props) {
           })),
         ]}
       />
-      <section className={`${s.catBanner} ${s[`sl${hue}`]} on-dark`}>
-        <h1 className={s.catTitle}>{name}</h1>
-        {desc ? <p className={s.catSub}>{desc}</p> : null}
-      </section>
-      {cat.children.length > 0 ? (
-        <nav className={s.subcats} aria-label={d.browse.subCategories}>
-          <ul>
+      <header className={cx(s.lhead, s[`tint${hue}`])}>
+        <div className={s.lheadText}>
+          <h1 className={s.lTitle}>{name}</h1>
+          {desc ? <p className={s.lSub}>{desc}</p> : null}
+        </div>
+        {cat.children.length > 0 ? (
+          <nav className={s.subcats} aria-label={d.browse.subCategories}>
+            <Chip href={href(lang, path)} active>
+              {d.browse.allSub}
+            </Chip>
             {cat.children.map((c) => (
-              <li key={c.id}>
-                <Link className={s.subcat} href={href(lang, `/c/${c.slug}`)}>
-                  <Img
-                    className={s.scImg}
-                    image={c.image}
-                    alt=""
-                    sizes="64px"
-                    placeholderRatio={1}
-                  />
-                  <span>{pick(lang, c.nameEn, c.nameBn)}</span>
-                </Link>
-              </li>
+              <Chip key={c.id} href={href(lang, `/c/${c.slug}`)}>
+                {pick(lang, c.nameEn, c.nameBn)}
+              </Chip>
             ))}
-          </ul>
-        </nav>
-      ) : null}
+          </nav>
+        ) : null}
+        <span className={s.art} aria-hidden="true">
+          {cat.banner ? (
+            <Img image={cat.banner} alt="" sizes="320px" className={s.artImg} />
+          ) : (
+            <Icon name="grid" size={160} strokeWidth={0.8} />
+          )}
+        </span>
+      </header>
       <Listing lang={lang} path={path} q={q} data={data} />
     </div>
   );

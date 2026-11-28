@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { Icon } from '~/components/ui';
 import s from './Product.module.css';
 
 export type ShareLabels = {
@@ -45,14 +46,19 @@ export function ShareRow({
   const text = encodeURIComponent(`${title} ${url}`);
   return (
     <div className={s.share} role="group" aria-label={labels.heading}>
-      <span className={s.shareLabel}>{labels.heading}</span>
+      <span>{labels.heading}</span>
       {canShare ? (
-        <button type="button" className={s.shareBtn} onClick={share}>
-          {labels.native}
+        <button type="button" className={s.shareBtn} onClick={share} aria-label={labels.native}>
+          <Icon name="share" size={18} />
         </button>
       ) : (
-        <button type="button" className={s.shareBtn} onClick={copy}>
-          {copied ? labels.copied : labels.copy}
+        <button
+          type="button"
+          className={s.shareBtn}
+          onClick={copy}
+          aria-label={copied ? labels.copied : labels.copy}
+        >
+          <Icon name={copied ? 'check' : 'share'} size={18} />
         </button>
       )}
       <a
@@ -60,18 +66,20 @@ export function ShareRow({
         href={`https://wa.me/?text=${text}`}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={labels.whatsapp}
       >
-        {labels.whatsapp}
+        <Icon name="whatsapp" size={18} />
       </a>
       <a
         className={s.shareBtn}
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`}
         target="_blank"
         rel="noopener noreferrer"
+        aria-label={labels.facebook}
       >
-        {labels.facebook}
+        <Icon name="facebook" size={18} />
       </a>
-      <span className={s.srOnly} aria-live="polite">
+      <span className="sr-only" aria-live="polite">
         {copied ? labels.copied : ''}
       </span>
     </div>

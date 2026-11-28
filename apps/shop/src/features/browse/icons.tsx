@@ -19,21 +19,6 @@ function Svg({ children, size = 18 }: { children: ReactNode; size?: number }) {
   );
 }
 
-export const FilterIcon = ({ size }: { size?: number }) => (
-  <Svg size={size}>
-    <path d="M3 5h18M6 12h12M10 19h4" />
-  </Svg>
-);
-export const MinusIcon = ({ size }: { size?: number }) => (
-  <Svg size={size}>
-    <path d="M5 12h14" />
-  </Svg>
-);
-export const PlusIcon = ({ size }: { size?: number }) => (
-  <Svg size={size}>
-    <path d="M12 5v14M5 12h14" />
-  </Svg>
-);
 export const PlayIcon = ({ size }: { size?: number }) => (
   <Svg size={size}>
     <path d="M8 5v14l11-7z" fill="currentColor" />

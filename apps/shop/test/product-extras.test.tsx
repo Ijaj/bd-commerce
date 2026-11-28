@@ -23,6 +23,7 @@ vi.mock('~/features/browse/ProductView', () => ({
   ProductView: ({ header }: { header: React.ReactNode }) => <div>{header}</div>,
 }));
 vi.mock('~/features/browse/ProductRow', () => ({ ProductRow: () => null }));
+vi.mock('~/features/account/WishlistHeart', () => ({ WishlistHeart: () => null }));
 vi.mock('~/features/browse/RecentlyViewed', () => ({ RecentlyViewed: () => null }));
 vi.mock('~/features/promotions/CouponsSection', () => ({ CouponsSection: () => null }));
 

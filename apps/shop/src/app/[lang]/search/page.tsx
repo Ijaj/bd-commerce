@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { Breadcrumb } from '~/components/Breadcrumb';
 import { EmptyState } from '~/components/States';
+import { PageHead } from '~/components/ui';
 import { fetchListing } from '~/features/browse/api';
 import { Listing } from '~/features/browse/Listing';
-import s from '~/features/browse/Page.module.css';
 import { parseListingQuery, type RawSearchParams } from '~/features/browse/query';
 import { dict, fmt, pick } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
@@ -32,7 +32,7 @@ export default async function Page({ params, searchParams }: Props) {
     return (
       <div className="wrap page">
         <Breadcrumb lang={lang} items={crumbs} />
-        <h1 className={s.title}>{d.pages.search}</h1>
+        <PageHead title={d.pages.search} />
         <EmptyState lang={lang} title={d.browse.searchPrompt} body={d.browse.searchPromptBody} />
       </div>
     );
@@ -53,7 +53,7 @@ export default async function Page({ params, searchParams }: Props) {
   return (
     <div className="wrap page">
       <Breadcrumb lang={lang} items={crumbs} />
-      <h1 className={s.title}>{heading}</h1>
+      <PageHead title={heading} />
       {data ? (
         <Listing lang={lang} path="/search" q={q} data={data} hiddenQ />
       ) : (

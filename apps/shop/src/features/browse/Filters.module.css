@@ -1,0 +1,73 @@
+.form {
+  display: grid;
+  align-content: start;
+  gap: 0;
+  min-width: 0;
+}
+.group {
+  padding: var(--bdc-space-4) 0;
+  border-bottom: 1px solid var(--bdc-line);
+}
+.group:first-of-type {
+  padding-top: 0;
+}
+.group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--bdc-tap);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-bold);
+  cursor: pointer;
+  list-style: none;
+}
+.group summary::-webkit-details-marker {
+  display: none;
+}
+.group summary svg {
+  color: var(--bdc-ink-3);
+  transition: transform var(--bdc-dur-3) var(--bdc-ease-out);
+}
+.group[open] summary svg {
+  transform: rotate(180deg);
+}
+.body {
+  display: grid;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.opt {
+  display: flex;
+  width: 100%;
+}
+.opt > span {
+  flex: 1;
+  min-width: 0;
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--bdc-space-2);
+}
+.row em {
+  font-style: normal;
+  color: var(--bdc-ink-3);
+  font-size: var(--bdc-fs-xs);
+}
+.prow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--bdc-space-2);
+  padding-top: var(--bdc-space-2);
+}
+.prow > input {
+  flex: 1;
+  min-width: 72px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .group summary svg {
+    transition: none;
+  }
+}
