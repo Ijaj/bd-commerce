@@ -151,147 +151,15 @@ svg {
   }
 }
 
-/* =====================================================================
-   v1 compat: remove after wave 3, once no page uses these globals.
-   ===================================================================== */
-:where(h1, h2, h3, h4, b, strong, th) {
-  font-weight: 400;
-}
-:where(h1) {
-  font-weight: 700;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s2);
-  padding: 10px 20px;
-  border-radius: var(--r);
-  border: 1px solid transparent;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  transition:
-    filter 0.15s,
-    transform 0.15s,
-    background 0.15s;
-}
-html[lang="bn"] .btn {
-  text-transform: none;
-  letter-spacing: 0;
-}
-.btn:hover {
-  filter: brightness(1.07);
-}
-.btn:active {
-  transform: translateY(1px);
-}
-.btn:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-  filter: none;
-  transform: none;
-}
-.btn-primary {
-  background: var(--primary);
-  color: var(--on-primary);
-}
-.btn-accent {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.btn-ghost {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-}
-.btn-ghost:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  filter: none;
-}
-.btn-sm {
-  padding: 6px 14px;
-}
-.btn-lg {
-  padding: 14px 22px;
-  font-size: 15px;
-}
-.btn-block {
-  display: flex;
-  width: 100%;
-}
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  color: var(--primary);
-}
-.link:hover {
-  text-decoration: underline;
-}
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.input {
-  width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  color: var(--text);
-}
-.input::placeholder {
-  color: var(--muted);
-  opacity: 0.85;
-}
-textarea.input {
-  resize: vertical;
-  min-height: 64px;
-}
-.input:focus-visible {
-  outline-offset: 0;
-  border-color: var(--primary);
-}
-.sec-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s4);
-  margin-bottom: var(--s4);
-}
-.sec-head h2 {
-  font-size: 18px;
-  line-height: 1.25;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  border-left: 5px solid var(--primary);
-  padding-left: 10px;
-}
-html[lang="bn"] .sec-head h2 {
-  text-transform: none;
-  letter-spacing: 0;
-}
+/* Page frame used by catalog routes: <div className="wrap page"> + <h1 className="page-title"> (States). */
 .page {
-  padding-block: var(--s2) var(--s6);
+  padding-block: var(--bdc-space-2) var(--bdc-space-6);
 }
 .page-title {
-  font-size: 26px;
-  line-height: 1.2;
-  margin-block: var(--s4);
-}
-@media (max-width: 640px) {
-  .page-title {
-    font-size: 22px;
-  }
-  .sec-head h2 {
-    font-size: 17px;
-  }
-  main {
-    --sec-gap: 20px;
-  }
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-bold);
+  font-size: var(--bdc-fs-2xl);
+  line-height: var(--bdc-lh-tight);
+  letter-spacing: var(--bdc-track-display);
+  margin-block: var(--bdc-space-4);
 }

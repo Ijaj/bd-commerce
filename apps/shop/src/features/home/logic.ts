@@ -23,7 +23,7 @@ export function chunk<T>(items: T[], size: number): T[][] {
 /** Black or white text for a hex background (chip colour set by the admin). */
 export function readableOn(hex: string | null | undefined): string {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex ?? '');
-  if (!m) return 'var(--on-primary)';
+  if (!m) return 'var(--bdc-on-primary)';
   const n = Number.parseInt(m[1] as string, 16);
   const lin = (v: number) => {
     const c = v / 255;
