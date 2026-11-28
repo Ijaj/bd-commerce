@@ -15,6 +15,14 @@ export function uniquePhone(): string {
   return `013${String(digits).padStart(8, '0')}`;
 }
 
+/** Type the SMS code into the six OTP boxes (a multi-digit change in box 1 spreads across them). */
+export async function fillOtp(page: Page, phone: string) {
+  await expect(page.getByRole('group', { name: '6-digit code' })).toBeVisible();
+  const code = await readSmsCode(phone);
+  await page.getByRole('textbox', { name: 'Digit 1' }).fill(code);
+  await expect(page.getByRole('textbox', { name: 'Digit 6' })).toHaveValue(code.slice(5, 6));
+}
+
 /** Signup through the UI, reading the SMS code from the e2e API's outbox (see support/otp.ts). */
 export async function signupShopCustomer(page: Page, customer: ShopCustomer) {
   await page.goto('/signup');
@@ -24,8 +32,7 @@ export async function signupShopCustomer(page: Page, customer: ShopCustomer) {
   await page.getByLabel('Password', { exact: true }).fill(customer.password);
   await page.getByRole('button', { name: 'Send code' }).click();
 
-  await expect(page.getByLabel('6-digit code')).toBeVisible();
-  await page.getByLabel('6-digit code').fill(await readSmsCode(customer.phone));
+  await fillOtp(page, customer.phone);
   await page.getByRole('button', { name: 'Create account' }).click();
   await expect(page.getByRole('heading', { name: `Hello, ${customer.name}` })).toBeVisible();
 }

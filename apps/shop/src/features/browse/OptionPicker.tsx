@@ -5,7 +5,7 @@ import { type Selection, selectValue, valueState } from './logic';
 import s from './Product.module.css';
 import type { ProductDetail } from './types';
 
-/** Variant options: colour swatches (when the value has a hex) or size pills. Unavailable combinations are disabled. */
+/** Variant options: colour swatches (when the value has a hex) or size pills. Values with no orderable variant are disabled. */
 export function OptionPicker({
   product: p,
   sel,
@@ -37,7 +37,9 @@ export function OptionPicker({
             </div>
             <div className={s.optValues} role="group" aria-label={name}>
               {o.values.map((v) => {
-                const state = valueState(p, o.position, v.id, sel);
+                // Disable only values no orderable variant has; picking one that is unavailable with the
+                // current other option moves that option to a combination that works (selectValue).
+                const state = valueState(p, o.position, v.id, [null, null]);
                 const on = sel[o.position - 1] === v.id;
                 const label = pick(lang, v.valueEn, v.valueBn);
                 const pick1 = () => onSelect(selectValue(p, o.position, v.id, sel));
