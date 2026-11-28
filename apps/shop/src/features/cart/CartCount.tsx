@@ -6,8 +6,8 @@ import { Icon } from '~/components/ui/Icon';
 import { useSession } from '~/features/account/session';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import { CartDrawer } from './CartDrawer';
 import s from './CartCount.module.css';
+import { CartDrawer } from './CartDrawer';
 import { mayHaveCart, refreshCart, useCart } from './store';
 
 /**
@@ -60,8 +60,11 @@ export function HeaderCart({ lang }: { lang: Lang }) {
 
   return (
     <>
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: only intercepts clicks of the link inside; the link stays keyboard-operable */}
-      <span data-cart-drawer-trigger="" style={{ display: 'contents' }} onClickCapture={onClickCapture}>
+      <span
+        data-cart-drawer-trigger=""
+        style={{ display: 'contents' }}
+        onClickCapture={onClickCapture}
+      >
         <IconButton
           href={href(lang, '/cart')}
           label={d.cart}

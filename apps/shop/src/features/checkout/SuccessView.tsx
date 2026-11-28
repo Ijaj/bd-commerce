@@ -1,14 +1,14 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Button, CardBox, Icon, useToast } from '~/components/ui';
 import { DiscountList } from '~/features/promotions/DiscountList';
 import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import Link from 'next/link';
 import { formatPrice } from '~/lib/format';
-import s from './Success.module.css';
 import { type PlacedOrder, recallPlaced } from './errors';
 import { etaText } from './eta';
+import s from './Success.module.css';
 
 /**
  * Thank-you page. Logged-in customers get the order from the API (`server`); a guest cannot, so
@@ -97,7 +97,13 @@ export function SuccessView({
           {CONFETTI.map(([left, delay, dx]) => (
             <i
               key={left}
-              style={{ left: `${left}%`, animationDelay: `${delay}ms`, '--dx': `${dx}px` } as React.CSSProperties}
+              style={
+                {
+                  left: `${left}%`,
+                  animationDelay: `${delay}ms`,
+                  '--dx': `${dx}px`,
+                } as React.CSSProperties
+              }
             />
           ))}
         </div>
@@ -144,7 +150,18 @@ export function SuccessView({
                 className={`${s.tlItem} ${x.state === 'done' ? s.tlDone : x.state === 'now' ? s.tlNow : s.tlTodo}`}
               >
                 <span className={s.dot} aria-hidden="true">
-                  <Icon name={x.state === 'done' ? 'check' : x.key === 'way' ? 'truck' : x.key === 'pay' ? 'cash' : 'phone'} size={15} />
+                  <Icon
+                    name={
+                      x.state === 'done'
+                        ? 'check'
+                        : x.key === 'way'
+                          ? 'truck'
+                          : x.key === 'pay'
+                            ? 'cash'
+                            : 'phone'
+                    }
+                    size={15}
+                  />
                 </span>
                 <div>
                   <p className={s.tlT}>{x.title}</p>

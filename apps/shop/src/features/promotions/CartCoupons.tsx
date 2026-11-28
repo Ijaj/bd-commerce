@@ -167,7 +167,9 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
             <li key={x.couponId} className={s.ticket}>
               <div>
                 <span className={s.ticketCode}>{x.code}</span>
-                <p className={s.ticketSub}>{fmt(dict(lang).cart.saveAmt, { amt: formatPrice(x.savingP, lang) })}</p>
+                <p className={s.ticketSub}>
+                  {fmt(dict(lang).cart.saveAmt, { amt: formatPrice(x.savingP, lang) })}
+                </p>
               </div>
               <Button
                 size="sm"

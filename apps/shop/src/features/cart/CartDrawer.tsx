@@ -44,7 +44,7 @@ export function CartDrawer({
       label={d.title}
       title={fmt(d.drawerTitle, { n: localizeDigits(count, lang) })}
     >
-      {/* biome-ignore lint/a11y/useKeyWithClickEvents: delegated close for the links inside; links are keyboard-operable themselves */}
+      {/* biome-ignore lint/a11y/noStaticElementInteractions lint/a11y/useKeyWithClickEvents: delegated close for the links inside; links are keyboard-operable themselves */}
       <div
         className={s.body}
         onClick={(e) => {

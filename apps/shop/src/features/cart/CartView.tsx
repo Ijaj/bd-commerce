@@ -6,8 +6,8 @@ import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { formatPrice, localizeDigits } from '~/lib/format';
 import { Alert } from './Alert';
-import s from './cart.module.css';
 import { CartLine } from './CartLine';
+import s from './cart.module.css';
 import { refreshCart, setCart, useCart } from './store';
 import type { Cart, CartNotice } from './types';
 import { useCartEdit } from './useCartEdit';
@@ -164,4 +164,3 @@ export function CartView({
     </div>
   );
 }
-

@@ -11,7 +11,15 @@ type Props = Omit<SelectHTMLAttributes<HTMLSelectElement>, 'id'> & {
 };
 
 /** Labelled native select (best on low-end phones) with an inline error. */
-export function SelectField({ label, error, placeholder, options, hint, className, ...select }: Props) {
+export function SelectField({
+  label,
+  error,
+  placeholder,
+  options,
+  hint,
+  className,
+  ...select
+}: Props) {
   const id = useId();
   return (
     <Field label={label} hint={hint} error={error} htmlFor={id} className={className}>

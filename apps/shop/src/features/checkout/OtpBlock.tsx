@@ -2,8 +2,8 @@
 import { localizeDigits } from '@bdc/i18n';
 import { useEffect, useState } from 'react';
 import { Button, TextField } from '~/components/ui';
-import { Alert } from '~/features/cart/Alert';
 import { call, cleanCode } from '~/features/account/lib';
+import { Alert } from '~/features/cart/Alert';
 import { dict, fmt, type Lang } from '~/i18n';
 import { browserApi } from '~/lib/api-browser';
 import s from './checkout.module.css';

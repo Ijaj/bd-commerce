@@ -2,15 +2,26 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Button, Checkbox, Crumbs, EmptyPanel, Icon, PageHead, RadioCard, TextField, Textarea, Field } from '~/components/ui';
+import {
+  Button,
+  Checkbox,
+  Crumbs,
+  EmptyPanel,
+  Field,
+  Icon,
+  PageHead,
+  RadioCard,
+  Textarea,
+  TextField,
+} from '~/components/ui';
 import { call, isEmail, normalizePhone } from '~/features/account/lib';
 import { Alert } from '~/features/cart/Alert';
 import { clearLocalCart, setCart, useCart } from '~/features/cart/store';
 import type { Cart } from '~/features/cart/types';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import { formatPrice } from '~/lib/format';
 import { browserApi } from '~/lib/api-browser';
+import { formatPrice } from '~/lib/format';
 import type { Me } from '~/lib/types';
 import { AddressFields } from './AddressFields';
 import {
@@ -263,10 +274,7 @@ export function CheckoutForm({
   return (
     <div className={s.page}>
       <Crumbs items={crumbs} label={dict(lang).shell.breadcrumb} />
-      <PageHead
-        title={d.title}
-        sub={me ? undefined : d.contactGuestIntro}
-      />
+      <PageHead title={d.title} sub={me ? undefined : d.contactGuestIntro} />
       <form className={s.layout} onSubmit={submit} noValidate>
         <div className={s.flow}>
           <Step

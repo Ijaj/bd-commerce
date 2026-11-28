@@ -69,3 +69,10 @@
 - Promotions strings: new `countdown.endsLabel/startsLabel`, `offers.{eyebrow,heroTitle,heroBody,couponsSub}` (BN-REVIEW).
 - `test/components.test.tsx` "bn has the same keys as en" currently fails: BN is missing `checkout.success.{tlPlaced,tlConfirm,tlWay,summary,copyNo,copied}` (agent C, in progress) — not from X.
 - LATER (X): auth is still password + SMS code (design is passwordless: "Continue as guest" button, phone prefix group `+880` and one-tap code login have no backend); offers "Campaigns" tiles (no content source); flash cards without the "claimed" stock bar and rating/brand lines (no data); CMS page has no FAQ accordion/callout components (admin HTML only: blockquote renders as the callout); 404 has no suggested chips.
+
+## C: cart + checkout done
+- Cart drawer: `features/cart/CartDrawer.tsx`, opened by `HeaderCart` (capture click on `data-cart-drawer-trigger`; plain/modified clicks and /cart,/checkout pages still navigate to /cart). Shared `CartLine`, `useCartEdit`, `Alert` (replaces account `Notice` in cart/checkout/coupons).
+- A: `checkout/AddressFields` + `SelectField` now use kit `TextField`/`Select` (no account `Field`/account.module.css); AddressesManager still works, but wrap the fragment in your own grid if you want 2 columns (class `.full` is checkout-only).
+- Cart: typed-quantity input removed (kit QtyStepper). Checkout: 1 contact, 2 address, 3 delivery (zone+ETA, fee only in summary), 4 payment, [OTP], review; place button is a single element (fixed bar on phones, in summary on desktop).
+- LATER (cart/checkout): free-delivery progress bar (no threshold on cart API), save for later, "you might also like" rail, cart total row (delivery unknown), checkout coupon box, online payment placeholder, terms links, success order items list (PlacedOrder has no lines), no tests for Step/Success confetti.
+- Remaining BN-REVIEW keys: cart.{saveAmt,drawerTitle,closeCart,viewCart,subtotalN,openCart}, checkout.{verified,shipToSub,deliverySub,stepReview,placeTotal}, checkout.success.{copyNo,copied,tl*,summary}. Unused: cart.closeCart/subtotalN/openCart.

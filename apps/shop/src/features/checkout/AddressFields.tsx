@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { TextField } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import type { AddressErrors, AddressValue } from './address';
+import s from './checkout.module.css';
 import {
   type District,
   loadDistricts,
@@ -11,7 +12,6 @@ import {
   type Place,
   type Upazila,
 } from './geo';
-import s from './checkout.module.css';
 import { SelectField } from './SelectField';
 
 type Props = {
