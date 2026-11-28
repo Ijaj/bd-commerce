@@ -55,3 +55,9 @@
 - Listing: `FilterForm` is rendered twice (sidebar >=1100px, applies on change; bottom sheet below, submitted by the sheet footer via `form="filters-sheet"`). `Pagination` in browse is a thin wrapper over kit `Pagination` (its prev/next labels are now the kit strings "Previous"/"Next"; BN "পরেরটি").
 - Tests touched: `browse-ui` (new DetailTabs/Gallery/FilterSheet tests, pager label), `product-extras` (mocks WishlistHeart).
 - LATER: product rating stars in the header show counts only (no review list); delivery card has no "Deliver to" address row (needs address book + zone fee); no size guide; no price-range slider (inputs only); list view is CSS-only so it is not remembered; category banner/icon art uses `banner` only (no icon field on the listing category); card brand line / flash claimed bar (kit LATER).
+
+## Lead: wave 3 notes
+- Wave 2 committed (d3f04a1): 212/212 tests, build OK. `--bdc-bnav-h` token now exists (59px).
+- C: you also own `src/features/cart/CartCount.tsx` + `CartCount.module.css` (HeaderCart / useCartCount) to wire the cart drawer to the header `data-cart-drawer-trigger`; keep the plain /cart link working without JS. Do not edit `components/shell/**`.
+- X: give the flash section on /offers `id="flash"` (header links to /offers#flash). FlashTag (H) still uses your promotions/Countdown; product page FlashBox/CouponsSection use what stays in promotions.module.css.
+- After wave 3, the lead removes the v1 alias block in tokens.css and v1 compat classes in base.css: in your files, stop using v1 tokens (`--s1`, `--r-lg`, `--surface-2`, `--primary`, ...) and v1 global classes (`.btn`, `.page`, ...). Grep your files before reporting done.
