@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { EmptyState } from '~/components/States';
+import { Button } from '~/components/ui';
 import { call } from '~/features/account/lib';
 import { dict, fmt, type Lang } from '~/i18n';
 import { browserApi } from '~/lib/api-browser';
@@ -10,7 +11,6 @@ import { LoadBox } from './LoadBox';
 import type { AffiliateMe, AffiliatePayouts } from './types';
 import { PAGE_SIZE } from './types';
 import { useLoad } from './useLoad';
-import { Button } from '~/components/ui';
 
 export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
   const t = dict(lang).affiliate;
@@ -68,7 +68,11 @@ export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
                 </div>
                 {pages > 1 ? (
                   <nav className={s.pager} aria-label={t.tabs.pay}>
-                    <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={page <= 1}
+                      onClick={() => setPage(page - 1)}
                     >
                       {t.dash.prev}
                     </Button>
@@ -78,7 +82,10 @@ export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
                         n: formatNumber(pages, lang, 0),
                       })}
                     </span>
-                    <Button variant="outline" size="sm" disabled={page>= pages}
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      disabled={page >= pages}
                       onClick={() => setPage(page + 1)}
                     >
                       {t.dash.next}

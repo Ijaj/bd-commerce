@@ -142,32 +142,32 @@ export function AddressesManager({
   if (mode.kind !== 'list') {
     return (
       <CardBox title={mode.kind === 'new' ? d.addrNewTitle : d.addrEditTitle}>
-      <form className={s.form} onSubmit={save} noValidate>
-        <AddressFields
-          lang={lang}
-          value={value}
-          errors={errors}
-          onChange={patch}
-          contact
-          withLabel
-        />
-        {mode.kind === 'new' ? (
-          <Checkbox
-            checked={makeDefault}
-            onChange={(e) => setMakeDefault(e.target.checked)}
-            label={d.addrIsDefault}
+        <form className={s.form} onSubmit={save} noValidate>
+          <AddressFields
+            lang={lang}
+            value={value}
+            errors={errors}
+            onChange={patch}
+            contact
+            withLabel
           />
-        ) : null}
-        {problem ? <Notice kind="error">{problem}</Notice> : null}
-        <div className={s.formActions}>
-          <Button type="submit" variant="primary" disabled={busy !== null}>
-            {busy === 'save' ? d.addrSaving : d.addrSave}
-          </Button>
-          <Button variant="outline" onClick={() => setMode({ kind: 'list' })}>
-            {d.addrCancel}
-          </Button>
-        </div>
-      </form>
+          {mode.kind === 'new' ? (
+            <Checkbox
+              checked={makeDefault}
+              onChange={(e) => setMakeDefault(e.target.checked)}
+              label={d.addrIsDefault}
+            />
+          ) : null}
+          {problem ? <Notice kind="error">{problem}</Notice> : null}
+          <div className={s.formActions}>
+            <Button type="submit" variant="primary" disabled={busy !== null}>
+              {busy === 'save' ? d.addrSaving : d.addrSave}
+            </Button>
+            <Button variant="outline" onClick={() => setMode({ kind: 'list' })}>
+              {d.addrCancel}
+            </Button>
+          </div>
+        </form>
       </CardBox>
     );
   }

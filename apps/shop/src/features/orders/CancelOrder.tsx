@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button, CardBox, Textarea } from '~/components/ui';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
@@ -23,6 +23,7 @@ type Props = { lang: Lang; orderNo: string } & (
 export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
   const d = dict(lang).orders;
   const router = useRouter();
+  const reasonId = useId();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -68,37 +69,38 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
   return (
     <CardBox title={d.cancelTitle}>
       <div className={s.stack}>
-      <p className={s.muted}>{d.cancelBody}</p>
-      <label className={s.cancelReason}>
-        <span>{d.cancelReason}</span>
-        <Textarea
-          rows={2}
-          maxLength={300}
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-        />
-      </label>
-      {code ? (
-        <Notice kind="error">
-          {errors[code] ?? d.cancelErrors.generic}
-          {code === 'LOGIN_REQUIRED' ? (
-            <>
-              {' '}
-              <Link className={s.inlineLink} href={href(lang, '/login')}>
-                {d.cancelLogin}
-              </Link>
-            </>
-          ) : null}
-        </Notice>
-      ) : null}
-      <div className={s.formActions}>
-        <Button variant="sale" size="sm" disabled={busy} onClick={confirm}>
-          {busy ? d.cancelling : d.cancelConfirm}
-        </Button>
-        <Button variant="outline" size="sm" disabled={busy} onClick={() => setOpen(false)}>
-          {d.cancelKeep}
-        </Button>
-      </div>
+        <p className={s.muted}>{d.cancelBody}</p>
+        <div className={s.cancelReason}>
+          <label htmlFor={reasonId}>{d.cancelReason}</label>
+          <Textarea
+            id={reasonId}
+            rows={2}
+            maxLength={300}
+            value={reason}
+            onChange={(e) => setReason(e.target.value)}
+          />
+        </div>
+        {code ? (
+          <Notice kind="error">
+            {errors[code] ?? d.cancelErrors.generic}
+            {code === 'LOGIN_REQUIRED' ? (
+              <>
+                {' '}
+                <Link className={s.inlineLink} href={href(lang, '/login')}>
+                  {d.cancelLogin}
+                </Link>
+              </>
+            ) : null}
+          </Notice>
+        ) : null}
+        <div className={s.formActions}>
+          <Button variant="sale" size="sm" disabled={busy} onClick={confirm}>
+            {busy ? d.cancelling : d.cancelConfirm}
+          </Button>
+          <Button variant="outline" size="sm" disabled={busy} onClick={() => setOpen(false)}>
+            {d.cancelKeep}
+          </Button>
+        </div>
       </div>
     </CardBox>
   );

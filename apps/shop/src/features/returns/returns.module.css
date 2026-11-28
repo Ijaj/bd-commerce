@@ -24,7 +24,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--bdc-space-3);
-  min-height: 44px;
+  min-height: var(--bdc-tap);
   padding: var(--bdc-space-4);
   transition: background var(--bdc-dur-2) var(--bdc-ease-out);
 }
@@ -33,7 +33,7 @@
 }
 .rowText {
   display: grid;
-  gap: 2px;
+  gap: var(--bdc-space-1);
   min-width: 0;
 }
 .rowId {
@@ -121,7 +121,7 @@
 }
 .items li {
   display: grid;
-  gap: 2px;
+  gap: var(--bdc-space-1);
 }
 
 /* form */
@@ -149,7 +149,7 @@
   display: flex;
   align-items: center;
   gap: var(--bdc-space-3);
-  min-height: 44px;
+  min-height: var(--bdc-tap);
   cursor: pointer;
 }
 .lineHead input {

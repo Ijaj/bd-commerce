@@ -1,9 +1,9 @@
-import { CardBox, Button, Pagination } from '~/components/ui';
 import { EmptyState } from '~/components/States';
+import { Button, CardBox, Pagination } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import s from './orders.module.css';
 import { OrderRow } from './OrderRow';
+import s from './orders.module.css';
 import type { OrderList as OrderListData } from './types';
 
 export function OrderList({

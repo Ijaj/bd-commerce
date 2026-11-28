@@ -1,12 +1,12 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { Button, Input } from '~/components/ui';
 import { Field, Notice } from '~/features/account/Field';
 import { dict, fmt, type Lang } from '~/i18n';
 import { formatNumber } from '~/lib/format';
 import s from './affiliate.module.css';
 import { buildLink } from './logic';
 import type { AffiliateMe } from './types';
-import { Button, Input } from '~/components/ui';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -58,13 +58,11 @@ export function LinksTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
           <div className={s.linkRow}>
             <Input
               id="af-out"
-             
               readOnly
               value={link ?? ''}
               onFocus={(e) => e.currentTarget.select()}
             />
-            <Button variant="primary" disabled={!link} onClick={() => link && void copy(link)}
-            >
+            <Button variant="primary" disabled={!link} onClick={() => link && void copy(link)}>
               {t.copy}
             </Button>
           </div>

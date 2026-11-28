@@ -22,7 +22,9 @@ export default async function Page({ params }: LangProps) {
   const d = dict(lang).account;
   const { me, cookie } = await requireCustomer(lang, '/account');
   // Only the first page is used for the "recent orders" card; a failure just hides the card.
-  const r = await serverApi({ cookie }).GET('/v1/customer/orders', { params: { query: { page: 1 } } });
+  const r = await serverApi({ cookie }).GET('/v1/customer/orders', {
+    params: { query: { page: 1 } },
+  });
   const orders = r.response.ok && r.data ? r.data : null;
   return (
     <AccountShell lang={lang} me={me} active="dashboard" crumb={d.accountTitle}>

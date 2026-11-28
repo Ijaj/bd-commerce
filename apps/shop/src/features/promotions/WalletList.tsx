@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Button } from '~/components/ui';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { dict, type Lang, pick } from '~/i18n';
@@ -8,7 +9,6 @@ import { browserApi } from '~/lib/api-browser';
 import { couponFacts, couponValueText } from './logic';
 import s from './promotions.module.css';
 import type { WalletCoupon } from './types';
-import { Button } from '~/components/ui';
 
 /** The customer's coupon wallet. Only coupons they collected themselves can be removed. */
 export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupon[] }) {
@@ -66,7 +66,10 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
               {terms ? <p className={s.terms}>{terms}</p> : null}
               {c.collected ? (
                 <div className={s.couponAct}>
-                  <Button variant="outline" disabled={busy === c.couponId} onClick={() => uncollect(c.couponId)}
+                  <Button
+                    variant="outline"
+                    disabled={busy === c.couponId}
+                    onClick={() => uncollect(c.couponId)}
                   >
                     {t.wallet.remove}
                     <span className="sr-only">: {c.name}</span>

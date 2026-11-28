@@ -23,7 +23,9 @@ export function OrderRow({
     <Link className={s.orow} href={href(lang, `${basePath}/${o.orderNo}`)}>
       <span>
         <span className={s.orderId}>{localizeDigits(o.orderNo, lang)}</span>{' '}
-        <span className={s.muted}>· {fmt(d.placedOn, { date: formatDateTime(o.placedAt, lang) })}</span>
+        <span className={s.muted}>
+          · {fmt(d.placedOn, { date: formatDateTime(o.placedAt, lang) })}
+        </span>
         <span className={s.thumbs}>
           <span className={s.thumb}>
             <Img image={o.firstImage} sizes="40px" alt="" />

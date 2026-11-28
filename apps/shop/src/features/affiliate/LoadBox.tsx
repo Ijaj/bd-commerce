@@ -1,9 +1,9 @@
 'use client';
 import type { ReactNode } from 'react';
+import { Button } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import s from './affiliate.module.css';
 import type { Loaded } from './useLoad';
-import { Button } from '~/components/ui';
 
 /** Loading / error shell for a lazily fetched section. */
 export function LoadBox<T>({

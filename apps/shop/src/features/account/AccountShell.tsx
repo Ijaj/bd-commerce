@@ -63,7 +63,9 @@ export function AccountShell({
   const d = dict(lang);
   const items = [
     { label: d.common.home, href: href(lang, '/') },
-    ...(active === 'dashboard' ? [] : [{ label: d.account.accountTitle, href: href(lang, '/account') }]),
+    ...(active === 'dashboard'
+      ? []
+      : [{ label: d.account.accountTitle, href: href(lang, '/account') }]),
     ...(trail ? [trail] : []),
     { label: crumb },
   ];

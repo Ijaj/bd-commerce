@@ -12,7 +12,14 @@ import { PasswordForm } from './PasswordForm';
 import { ProfileForm } from './ProfileForm';
 import { shellText } from './shell-strings';
 
-type Tile = { path: string; icon: IconName; tint: string; title: string; hint: string; value?: string };
+type Tile = {
+  path: string;
+  icon: IconName;
+  tint: string;
+  title: string;
+  hint: string;
+  value?: string;
+};
 
 /** /account home: greeting, shortcut tiles, the latest orders, then profile + password. */
 export function Dashboard({ lang, me, orders }: { lang: Lang; me: Me; orders: OrderList | null }) {

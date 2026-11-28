@@ -1,4 +1,4 @@
-import { CardBox, Button, Icon } from '~/components/ui';
+import { Button, CardBox, Icon } from '~/components/ui';
 import { StatusPill } from '~/features/account/StatusPill';
 import { dict, fmt, type Lang } from '~/i18n';
 import { localizeDigits } from '~/lib/format';

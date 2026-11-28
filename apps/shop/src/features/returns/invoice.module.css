@@ -37,7 +37,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--bdc-space-4);
-  font-size: 14px;
+  font-size: var(--bdc-fs-sm);
 }
 .sheet p {
   margin: 2px 0;
@@ -50,7 +50,7 @@
 }
 .title {
   margin: 0 0 var(--bdc-space-2);
-  font-size: 22px;
+  font-size: var(--bdc-fs-lg);
 }
 .meta {
   margin: 0;
@@ -75,8 +75,8 @@
 }
 .sub {
   margin: 0 0 var(--bdc-space-1);
-  font-size: 13px;
-  font-weight: 400;
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-regular);
   color: var(--paper-muted);
 }
 .table {
@@ -88,7 +88,7 @@
   padding: 6px 4px;
   border-bottom: 1px solid var(--paper-line);
   text-align: left;
-  font-weight: 400;
+  font-weight: var(--bdc-w-regular);
   vertical-align: top;
 }
 .table .num {

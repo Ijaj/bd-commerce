@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Button } from '~/components/ui';
 import { Field, Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -8,7 +9,6 @@ import { formatNumber } from '~/lib/format';
 import s from './affiliate.module.css';
 import { bpToPercent, type PayoutErrors, type PayoutFormValues, payoutBody } from './logic';
 import type { AffiliateMe } from './types';
-import { Button } from '~/components/ui';
 
 const EMPTY: PayoutFormValues = {
   method: 'bkash',

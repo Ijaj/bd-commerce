@@ -4,8 +4,8 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Button, CardBox, Icon, PageHead } from '~/components/ui';
 import { Field, Notice } from '~/features/account/Field';
-import { orderTone, StatusPill } from '~/features/account/StatusPill';
 import { call, normalizePhone } from '~/features/account/lib';
+import { orderTone, StatusPill } from '~/features/account/StatusPill';
 import { retryMinutes } from '~/features/checkout/errors';
 import { etaText } from '~/features/checkout/eta';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -108,7 +108,10 @@ export function TrackForm({
                 {at > 0 ? (
                   <ol className={s.hstep} aria-hidden="true">
                     {[0, 1, 2, 3, 4].map((i) => (
-                      <li key={i} className={i < at ? s.stepDone : i === at ? s.stepNow : undefined} />
+                      <li
+                        key={i}
+                        className={i < at ? s.stepDone : i === at ? s.stepNow : undefined}
+                      />
                     ))}
                   </ol>
                 ) : null}
