@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion & porting notes</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./bdc.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Inter:wght@400..700&amp;family=Hind+Siliguri:wght@400;500;600;700&amp;family=Anek+Bangla:wght@500..800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="bdc-root" data-mantine-color-scheme="light"><div class="bdc-cq"><div class="bdc-doc">
+<div><p class="bdc-doc__h3">ShopName storefront v2 · first pass</p><h1 class="bdc-doc__h1" style="margin-top: 8px">Motion &amp; porting notes</h1>
+<p class="bdc-doc__lede">All motion is pure CSS plus the tiny bits of state you already have in React (cart count, selected tab, slide index). Nothing needs a library. Everything sits behind <code class="bdc-doc__code">prefers-reduced-motion</code>: under <b>reduce</b>, transitions and animations collapse to ~0ms, loops stop, autoplay is off.</p></div>
+<section class="bdc-doc__sec"><h2 class="bdc-doc__h2">Animation spec</h2><div class="bdc-doc__box"><table class="bdc-table"><thead><tr><th>Animation</th><th>Trigger</th><th>Duration</th><th>Easing / technique</th><th>Reduced motion</th></tr></thead><tbody><tr><td>Scroll reveal</td><td>Section enters viewport (once)</td><td>≈ first 40% of entry · linear on scroll</td><td>scroll-driven view() timeline; children staggered 4% apart</td><td>Shown immediately, no movement</td></tr><tr><td>Card hover lift</td><td>Pointer hover (desktop)</td><td>320ms</td><td>ease-out</td><td>Shadow only, no translate</td></tr><tr><td>Image second-view swap</td><td>Card hover</td><td>520ms crossfade + glyph rotate/scale</td><td>ease-out</td><td>Instant swap</td></tr><tr><td>Add to cart → stepper</td><td>Tap Add</td><td>320ms scaleX .7 → 1</td><td>spring</td><td>Instant</td></tr><tr><td>Cart badge bounce</td><td>Cart count changes</td><td>520ms scale 1 → 1.45 → 1</td><td>spring</td><td>Number changes, no bounce</td></tr><tr><td>Wishlist heart burst</td><td>Tap heart (on)</td><td>Heart pop 520ms + 6-dot burst 560ms</td><td>spring / ease-out</td><td>Fill change only</td></tr><tr><td>Countdown digits</td><td>Each digit changes</td><td>320ms slide down + fade</td><td>ease-out</td><td>Digits update in place</td></tr><tr><td>LIVE dot</td><td>Always on while sale is live</td><td>1.6s ping loop</td><td>ease-out</td><td>Static dot</td></tr><tr><td>Hero autoplay + progress bar</td><td>Every 6s; tap bar / arrow / swipe to jump</td><td>Slide 520ms · bar fill 6000ms linear</td><td>ease-in-out</td><td>No autoplay; bars shown full; manual only</td></tr><tr><td>Hero + flash mesh</td><td>Always (CSS only)</td><td>18–22s alternate drift</td><td>ease-in-out; transform on a pseudo-element (compositor only)</td><td>Static gradient</td></tr><tr><td>Brand marquee</td><td>Always, pauses on hover / focus</td><td>48s linear loop, list duplicated</td><td>linear</td><td>Static wrapped grid</td></tr><tr><td>Skeleton shimmer</td><td>While loading</td><td>1.4s sweep loop</td><td>ease-in-out</td><td>Flat grey block</td></tr><tr><td>Stock bar shine</td><td>Flash cards</td><td>2.2s sweep loop</td><td>ease-in-out</td><td>Off</td></tr><tr><td>Header condense</td><td>Scroll 0 → 120px</td><td>Scroll-linked</td><td>linear</td><td>Full header always</td></tr><tr><td>Drawer</td><td>Open / close menu</td><td>320ms translateX</td><td>ease-out</td><td>Instant</td></tr><tr><td>Bottom sheet</td><td>Open filters (phone)</td><td>520ms translateY</td><td>ease-out</td><td>Instant</td></tr><tr><td>Tab / segmented indicator</td><td>Select tab</td><td>320ms translateX</td><td>spring</td><td>Instant</td></tr><tr><td>Chips, pills, swatches</td><td>Hover / press / select</td><td>120–200ms; swatch hover scale 1.06</td><td>ease-out / spring</td><td>Colour change only</td></tr><tr><td>Toast</td><td>Add to cart etc., auto-hides after 2.6s</td><td>320ms rise + scale</td><td>spring</td><td>Appears without movement</td></tr><tr><td>Order success (2nd pass)</td><td>Once, on success page</td><td>Check draw 600ms + confetti 1.2s</td><td>ease-out</td><td>Static check</td></tr></tbody></table></div></section>
+<section class="bdc-doc__sec"><h2 class="bdc-doc__h2">Porting to apps/shop</h2><div class="bdc-doc__cols">
+<div class="bdc-doc__box"><p class="bdc-doc__h3">Files</p><ul style="display: grid; gap: 10px; font-size: 14px; color: var(--bdc-ink-2); list-style: disc; padding-left: 18px">
+<li><b>bdc.css §1</b> (tokens) → <code class="bdc-doc__code">app/tokens.css</code>, imported once in the root layout.</li>
+<li>Each numbered block (buttons, card, header, flash …) → its own <code class="bdc-doc__code">*.module.css</code>. Rename <code class="bdc-doc__code">.bdc-card__media</code> to <code class="bdc-doc__code">.media</code> etc.; keep state classes like <code class="bdc-doc__code">is-on</code> / <code class="bdc-doc__code">is-oos</code> as module classes toggled with clsx.</li>
+<li><b>Breakpoints:</b> the canvas uses <code class="bdc-doc__code">@container shop (min-width: 768px / 1100px)</code> so 390 and 1280 frames can sit side by side. In the app replace them 1:1 with <code class="bdc-doc__code">@media</code>, or keep container queries if you like them (Chrome 105+).</li>
+<li>Dark theme keys off <code class="bdc-doc__code">[data-mantine-color-scheme="dark"]</code>, so your existing toggle keeps working.</li>
+<li>§27 (spec-sheet layout) is canvas-only; don't port it.</li></ul></div>
+<div class="bdc-doc__box"><p class="bdc-doc__h3">Behaviour</p><ul style="display: grid; gap: 10px; font-size: 14px; color: var(--bdc-ink-2); list-style: disc; padding-left: 18px">
+<li><b>Countdown:</b> one 1s interval per mounted timer; animate a digit by alternating <code class="bdc-doc__code">is-tick-a / is-tick-b</code> when it changes (restarts the keyframe without remounting).</li>
+<li><b>Hero:</b> <code class="bdc-doc__code">translateX(-index × 100%)</code> on the track; restart the progress bar by moving <code class="bdc-doc__code">is-active</code>. Pause autoplay on hover, focus and reduced motion. Hero image = LCP: <code class="bdc-doc__code">priority</code> on the first slide only.</li>
+<li><b>Scroll reveal / header condense:</b> <code class="bdc-doc__code">animation-timeline</code> inside <code class="bdc-doc__code">@supports</code>; older browsers just show content. If you want it everywhere, swap in one IntersectionObserver that adds <code class="bdc-doc__code">is-in</code>.</li>
+<li><b>Prices:</b> one <code class="bdc-doc__code">formatTaka(n, locale)</code>: lakh grouping + Bangla digits (০–৯) on BN.</li>
+<li><b>Glass:</b> backdrop-filter only on header, bottom nav, buy bar and small chips; never on scrolling sections.</li>
+<li><b>Images:</b> the coloured glyph tiles stand in for product photos. Real images are WebP from your proxy in the same 1:1 / 16:6 / 4:3 boxes, so nothing shifts.</li></ul></div>
+</div></section>
+<section class="bdc-doc__sec"><h2 class="bdc-doc__h2">Placeholders to fill</h2><div class="bdc-doc__box"><p style="font-size: 14px; color: var(--bdc-ink-2)">Square-bracketed text marks facts I didn't have: <b>[hotline]</b>, delivery fee <b>৳[fee]</b> and free-delivery threshold <b>৳[amount]</b>, <b>[return window]</b>, <b>[payment logo]</b>, <b>[courier logo]</b>. Delivery times (Dhaka 1–2 days, outside 2–5) and the WINTER10 announcement, banner copy, ratings, stock percentages and "sold" counts are sample content: replace them with admin / API data.</p></div></section>
+</div></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 2100}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

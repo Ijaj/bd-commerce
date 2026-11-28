@@ -2,8 +2,8 @@
   position: relative;
   overflow: hidden;
   min-width: 0;
-  aspect-ratio: var(--ar-d);
-  min-height: 300px;
+  /* fixed shape: every slide image is scaled to fit inside, never shown at its own size */
+  aspect-ratio: 3 / 1;
   border-radius: var(--r-lg);
   background: var(--surface-2);
 }
@@ -20,15 +20,32 @@
 .link {
   display: block;
   height: 100%;
+  position: relative;
+}
+.slide {
+  position: relative;
+  overflow: hidden;
 }
 .slide picture {
+  position: absolute;
+  inset: 0;
   display: block;
-  height: 100%;
 }
-.img {
+.bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: blur(24px) brightness(0.8);
+  transform: scale(1.15);
+}
+.img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .btn {
   position: absolute;
@@ -116,17 +133,11 @@
     transition: none;
   }
 }
-@media (max-width: 1023px) {
-  .car {
-    min-height: 220px;
-  }
-}
 @media (max-width: 640px) {
   .car {
     /* edge to edge on phones: cancel the .wrap gutter */
     margin-inline: calc(var(--s3) * -1);
-    aspect-ratio: var(--ar-m);
-    min-height: 0;
+    aspect-ratio: 16 / 9;
     border-radius: 0;
   }
   .btn {

@@ -28,21 +28,32 @@ const set = (i: ImageSet) => `${i.url320} 320w, ${i.url640} 640w, ${i.url1200} 1
 function Slide({ slide, first }: { slide: HomeSlide; first: boolean }) {
   const { desktop: d, mobile: m } = slide;
   return (
-    <picture>
-      {m ? <source media="(max-width: 640px)" srcSet={set(m)} sizes="100vw" /> : null}
+    <>
+      {/* blurred copy fills the spare space when the image ratio differs from the slider */}
       <img
-        className={s.img}
-        src={d.url1200}
-        srcSet={set(d)}
-        sizes="(min-width: 1360px) 1050px, (min-width: 1024px) calc(100vw - 310px), 100vw"
-        width={d.width}
-        height={d.height}
-        alt={slide.title}
+        className={s.bg}
+        src={(m ?? d).url320}
+        alt=""
+        aria-hidden="true"
         loading={first ? 'eager' : 'lazy'}
-        fetchPriority={first ? 'high' : 'auto'}
         decoding="async"
       />
-    </picture>
+      <picture>
+        {m ? <source media="(max-width: 640px)" srcSet={set(m)} sizes="100vw" /> : null}
+        <img
+          className={s.img}
+          src={d.url1200}
+          srcSet={set(d)}
+          sizes="(min-width: 1360px) 1050px, (min-width: 1024px) calc(100vw - 310px), 100vw"
+          width={d.width}
+          height={d.height}
+          alt={slide.title}
+          loading={first ? 'eager' : 'lazy'}
+          fetchPriority={first ? 'high' : 'auto'}
+          decoding="async"
+        />
+      </picture>
+    </>
   );
 }
 
@@ -96,16 +107,9 @@ export function Carousel({
     setTouch(false);
   };
 
-  const first = slides[0] as HomeSlide;
-  const frame = {
-    '--ar-d': `${first.desktop.width} / ${first.desktop.height}`,
-    '--ar-m': `${(first.mobile ?? first.desktop).width} / ${(first.mobile ?? first.desktop).height}`,
-  } as React.CSSProperties;
-
   return (
     <section
       className={`${s.car} on-dark`}
-      style={frame}
       aria-roledescription="carousel"
       aria-label={labels.region}
       onMouseEnter={() => setHover(true)}

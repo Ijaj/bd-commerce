@@ -1,0 +1,613 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-27T15:20:00Z"
+ },
+ "title": "ShopName storefront v2",
+ "launch": {
+  "view": "canvas",
+  "page": "home"
+ },
+ "pages": [
+  {
+   "id": "home",
+   "name": "Home"
+  },
+  {
+   "id": "product",
+   "name": "Product"
+  },
+  {
+   "id": "foundations",
+   "name": "Tokens & components"
+  },
+  {
+   "id": "shop",
+   "name": "Shop flow"
+  },
+  {
+   "id": "account",
+   "name": "Account & orders"
+  },
+  {
+   "id": "content",
+   "name": "Offers, CMS & states"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 5800,
+   "title": "Home · 1280 · Light",
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home-1280-dark.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 5800,
+   "title": "Home · 1280 · Dark",
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home-390-light.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 390,
+   "h": 7300,
+   "title": "Home · 390 · Light",
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home-390-dark.dc.html": {
+   "x": 3190,
+   "y": 0,
+   "w": 390,
+   "h": 7300,
+   "title": "Home · 390 · Dark",
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Home-390-bn.dc.html": {
+   "x": 3660,
+   "y": 0,
+   "w": 390,
+   "h": 7700,
+   "title": "Home · 390 · Light · বাংলা",
+   "page": "home",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Product-1280-light.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2750,
+   "title": "Product · 1280 · Light",
+   "page": "product",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Product-1280-dark.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 2750,
+   "title": "Product · 1280 · Dark",
+   "page": "product",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Product-390-light.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 390,
+   "h": 3600,
+   "title": "Product · 390 · Light",
+   "page": "product",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Product-390-dark.dc.html": {
+   "x": 3190,
+   "y": 0,
+   "w": 390,
+   "h": 3600,
+   "title": "Product · 390 · Dark",
+   "page": "product",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Product-390-bn.dc.html": {
+   "x": 3660,
+   "y": 0,
+   "w": 390,
+   "h": 3800,
+   "title": "Product · 390 · Light · বাংলা",
+   "page": "product",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tokens.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 4800,
+   "title": "Tokens · light + dark",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Components-light.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 5800,
+   "title": "Components · Light",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Components-dark.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 5800,
+   "title": "Components · Dark",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Motion.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 2100,
+   "title": "Motion & porting notes",
+   "page": "foundations",
+   "expand": "fill"
+  },
+  "Listing-1280.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2600,
+   "title": "Listing · 1280",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Listing-390.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 3900,
+   "title": "Listing · 390",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cart-1280.dc.html": {
+   "x": 0,
+   "y": 4320,
+   "w": 1280,
+   "h": 1900,
+   "title": "Cart · 1280",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cart-390.dc.html": {
+   "x": 1360,
+   "y": 4320,
+   "w": 390,
+   "h": 2900,
+   "title": "Cart · 390",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CartDrawer-1280.dc.html": {
+   "x": 0,
+   "y": 7640,
+   "w": 1280,
+   "h": 1500,
+   "title": "Cart drawer · 1280",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "CartDrawer-390.dc.html": {
+   "x": 1360,
+   "y": 7640,
+   "w": 390,
+   "h": 1800,
+   "title": "Cart drawer · 390",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Checkout-1280.dc.html": {
+   "x": 0,
+   "y": 9860,
+   "w": 1280,
+   "h": 2100,
+   "title": "Checkout · 1280",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Checkout-390.dc.html": {
+   "x": 1360,
+   "y": 9860,
+   "w": 390,
+   "h": 3300,
+   "title": "Checkout · 390",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Success-1280.dc.html": {
+   "x": 0,
+   "y": 13580,
+   "w": 1280,
+   "h": 1900,
+   "title": "Order success · 1280",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Success-390.dc.html": {
+   "x": 1360,
+   "y": 13580,
+   "w": 390,
+   "h": 2300,
+   "title": "Order success · 390",
+   "page": "shop",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tracking-1280.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1600,
+   "title": "Order tracking · 1280",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tracking-390.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 2700,
+   "title": "Order tracking · 390",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Account-1280.dc.html": {
+   "x": 0,
+   "y": 3120,
+   "w": 1280,
+   "h": 2000,
+   "title": "Account dashboard · 1280",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Account-390.dc.html": {
+   "x": 1360,
+   "y": 3120,
+   "w": 390,
+   "h": 3100,
+   "title": "Account dashboard · 390",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Orders-1280.dc.html": {
+   "x": 0,
+   "y": 6640,
+   "w": 1280,
+   "h": 1500,
+   "title": "Orders · 1280",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Orders-390.dc.html": {
+   "x": 1360,
+   "y": 6640,
+   "w": 390,
+   "h": 2000,
+   "title": "Orders · 390",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OrderDetail-1280.dc.html": {
+   "x": 0,
+   "y": 9060,
+   "w": 1280,
+   "h": 1700,
+   "title": "Order detail · 1280",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "OrderDetail-390.dc.html": {
+   "x": 1360,
+   "y": 9060,
+   "w": 390,
+   "h": 2900,
+   "title": "Order detail · 390",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Auth-1280.dc.html": {
+   "x": 0,
+   "y": 12380,
+   "w": 1280,
+   "h": 760,
+   "title": "Login · OTP · 1280",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Auth-390.dc.html": {
+   "x": 1360,
+   "y": 12380,
+   "w": 390,
+   "h": 900,
+   "title": "Login · OTP · 390",
+   "page": "account",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Offers-1280.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 2300,
+   "title": "Offers · 1280",
+   "page": "content",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Offers-390.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 390,
+   "h": 3700,
+   "title": "Offers · 390",
+   "page": "content",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Page-1280.dc.html": {
+   "x": 0,
+   "y": 4120,
+   "w": 1280,
+   "h": 1800,
+   "title": "CMS page · 1280",
+   "page": "content",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Page-390.dc.html": {
+   "x": 1360,
+   "y": 4120,
+   "w": 390,
+   "h": 2400,
+   "title": "CMS page · 390",
+   "page": "content",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "States-1280.dc.html": {
+   "x": 0,
+   "y": 6940,
+   "w": 1280,
+   "h": 1900,
+   "title": "Shared states · 1280",
+   "page": "content",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "States-390.dc.html": {
+   "x": 1360,
+   "y": 6940,
+   "w": 390,
+   "h": 3300,
+   "title": "Shared states · 390",
+   "page": "content",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Home-1280-dark.dc.html",
+  "Home-390-light.dc.html",
+  "Home-390-dark.dc.html",
+  "Home-390-bn.dc.html",
+  "Product-1280-light.dc.html",
+  "Product-1280-dark.dc.html",
+  "Product-390-light.dc.html",
+  "Product-390-dark.dc.html",
+  "Product-390-bn.dc.html",
+  "Tokens.dc.html",
+  "Components-light.dc.html",
+  "Components-dark.dc.html",
+  "Motion.dc.html",
+  "Listing-1280.dc.html",
+  "Listing-390.dc.html",
+  "Cart-1280.dc.html",
+  "Cart-390.dc.html",
+  "CartDrawer-1280.dc.html",
+  "CartDrawer-390.dc.html",
+  "Checkout-1280.dc.html",
+  "Checkout-390.dc.html",
+  "Success-1280.dc.html",
+  "Success-390.dc.html",
+  "Tracking-1280.dc.html",
+  "Tracking-390.dc.html",
+  "Account-1280.dc.html",
+  "Account-390.dc.html",
+  "Orders-1280.dc.html",
+  "Orders-390.dc.html",
+  "OrderDetail-1280.dc.html",
+  "OrderDetail-390.dc.html",
+  "Auth-1280.dc.html",
+  "Auth-390.dc.html",
+  "Offers-1280.dc.html",
+  "Offers-390.dc.html",
+  "Page-1280.dc.html",
+  "Page-390.dc.html",
+  "States-1280.dc.html",
+  "States-390.dc.html"
+ ],
+ "notes": {
+  "t_home": {
+   "x": 0,
+   "y": -300,
+   "text": "Home: 1280 + 390, light / dark, বাংলা",
+   "kind": "title1",
+   "maxW": 4050,
+   "page": "home",
+   "w": 240
+  },
+  "t_product": {
+   "x": 0,
+   "y": -300,
+   "text": "Product: 1280 + 390, light / dark, বাংলা",
+   "kind": "title1",
+   "maxW": 4050,
+   "page": "product",
+   "w": 240
+  },
+  "t_foundations": {
+   "x": 0,
+   "y": -300,
+   "text": "Tokens, components, motion",
+   "kind": "title1",
+   "maxW": 5360,
+   "page": "foundations",
+   "w": 240
+  },
+  "t_Listing": {
+   "x": 0,
+   "y": -300,
+   "text": "Listing",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "shop"
+  },
+  "t_Cart": {
+   "x": 0,
+   "y": 4020,
+   "text": "Cart",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "shop"
+  },
+  "t_CartDrawer": {
+   "x": 0,
+   "y": 7340,
+   "text": "Cart drawer",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "shop"
+  },
+  "t_Checkout": {
+   "x": 0,
+   "y": 9560,
+   "text": "Checkout",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "shop"
+  },
+  "t_Success": {
+   "x": 0,
+   "y": 13280,
+   "text": "Order success",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "shop"
+  },
+  "t_Tracking": {
+   "x": 0,
+   "y": -300,
+   "text": "Order tracking",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "account"
+  },
+  "t_Account": {
+   "x": 0,
+   "y": 2820,
+   "text": "Account dashboard",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "account"
+  },
+  "t_Orders": {
+   "x": 0,
+   "y": 6340,
+   "text": "Orders",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "account"
+  },
+  "t_OrderDetail": {
+   "x": 0,
+   "y": 8760,
+   "text": "Order detail",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "account"
+  },
+  "t_Auth": {
+   "x": 0,
+   "y": 12080,
+   "text": "Login · OTP",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "account"
+  },
+  "t_Offers": {
+   "x": 0,
+   "y": -300,
+   "text": "Offers",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "content"
+  },
+  "t_Page": {
+   "x": 0,
+   "y": 3820,
+   "text": "CMS page",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "content"
+  },
+  "t_States": {
+   "x": 0,
+   "y": 6640,
+   "text": "Shared states",
+   "kind": "title1",
+   "maxW": 1750,
+   "page": "content"
+  }
+ },
+ "designSystems": [],
+ "attachments": {}
+}

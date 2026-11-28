@@ -90,7 +90,7 @@ describe('Carousel', () => {
     const { container } = render(
       <Carousel slides={[slide(1, '/c/a'), slide(2), slide(3)]} lang="en" labels={labels} />,
     );
-    const imgs = container.querySelectorAll('img');
+    const imgs = container.querySelectorAll('picture img');
     expect(imgs[0]?.getAttribute('loading')).toBe('eager');
     expect(imgs[1]?.getAttribute('loading')).toBe('lazy');
     expect(container.querySelector('source')?.getAttribute('media')).toBe('(max-width: 640px)');
