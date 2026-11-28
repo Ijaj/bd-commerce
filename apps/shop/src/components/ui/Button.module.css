@@ -1,0 +1,175 @@
+.btn {
+  --b-bg: var(--bdc-surface);
+  --b-fg: var(--bdc-ink);
+  --b-bd: var(--bdc-line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--bdc-space-2);
+  min-height: var(--bdc-tap);
+  padding: 0 var(--bdc-space-5);
+  border-radius: var(--bdc-r-pill);
+  border: 1px solid var(--b-bd);
+  background: var(--b-bg);
+  color: var(--b-fg);
+  font-weight: var(--bdc-w-semibold);
+  font-size: var(--bdc-fs-base);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background var(--bdc-dur-2) var(--bdc-ease-out),
+    transform var(--bdc-dur-1) var(--bdc-ease-out),
+    box-shadow var(--bdc-dur-2) var(--bdc-ease-out),
+    border-color var(--bdc-dur-2);
+}
+.btn:hover {
+  border-color: var(--bdc-ink-3);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.primary {
+  --b-bg: var(--bdc-primary);
+  --b-fg: var(--bdc-on-primary);
+  --b-bd: transparent;
+}
+.primary:hover {
+  --b-bg: var(--bdc-primary-hover);
+  box-shadow: var(--bdc-shadow-pop);
+  border-color: transparent;
+}
+.accent {
+  --b-bg: var(--bdc-accent);
+  --b-fg: var(--bdc-on-accent);
+  --b-bd: transparent;
+}
+.accent:hover {
+  --b-bg: var(--bdc-accent-hover);
+  border-color: transparent;
+}
+.sale {
+  --b-bg: var(--bdc-sale);
+  --b-fg: var(--bdc-on-sale);
+  --b-bd: transparent;
+}
+.sale:hover {
+  --b-bg: var(--bdc-sale-hover);
+  border-color: transparent;
+}
+.soft {
+  --b-bg: var(--bdc-primary-soft);
+  --b-fg: var(--bdc-primary-ink);
+  --b-bd: transparent;
+}
+.soft:hover {
+  border-color: transparent;
+  filter: brightness(0.97);
+}
+.ghost {
+  --b-bg: transparent;
+  --b-bd: transparent;
+}
+.ghost:hover {
+  --b-bg: var(--bdc-surface-2);
+  border-color: transparent;
+}
+.outline {
+  /* default look: surface fill, strong line */
+  --b-bg: var(--bdc-surface);
+}
+.light {
+  --b-bg: var(--bdc-on-deep);
+  --b-fg: var(--bdc-deep);
+  --b-bd: transparent;
+}
+.light:hover {
+  border-color: transparent;
+  box-shadow: var(--bdc-shadow-md);
+}
+.onDeep {
+  --b-bg: rgb(255 255 255 / 0.1);
+  --b-fg: var(--bdc-on-deep);
+  --b-bd: var(--bdc-deep-line);
+}
+.sm {
+  min-height: 36px;
+  padding: 0 var(--bdc-space-4);
+  font-size: var(--bdc-fs-sm);
+}
+.lg {
+  min-height: 52px;
+  padding: 0 var(--bdc-space-8);
+  font-size: var(--bdc-fs-md);
+}
+.block {
+  display: flex;
+  width: 100%;
+}
+.btn:disabled,
+.isDisabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.isLoading {
+  color: transparent;
+  position: relative;
+  pointer-events: none;
+}
+.isLoading::after {
+  content: "";
+  position: absolute;
+  width: 36px;
+  height: 8px;
+  background: radial-gradient(circle closest-side, var(--b-fg) 90%, transparent) 0 50% / 8px 8px repeat-x;
+  -webkit-mask: linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%);
+  mask: linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%);
+  animation: bdc-dots 1s steps(3) infinite;
+}
+.isLoading .slot {
+  visibility: hidden;
+}
+.slot {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* icon button (header actions) */
+.ibtn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--bdc-tap);
+  height: var(--bdc-tap);
+  padding: 0;
+  border-radius: var(--bdc-r-pill);
+  border: 0;
+  background: transparent;
+  color: var(--bdc-ink);
+  transition: background var(--bdc-dur-2) var(--bdc-ease-out);
+}
+.ibtn:hover {
+  background: var(--bdc-surface-2);
+}
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-sale);
+  color: var(--bdc-on-sale);
+  font-size: var(--bdc-fs-2xs);
+  font-weight: var(--bdc-w-bold);
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--bdc-surface);
+}
+.bumpA {
+  animation: bdc-bump-a var(--bdc-dur-4) var(--bdc-ease-spring);
+}
+.bumpB {
+  animation: bdc-bump-b var(--bdc-dur-4) var(--bdc-ease-spring);
+}

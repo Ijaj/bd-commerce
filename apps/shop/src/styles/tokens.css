@@ -1,126 +1,290 @@
-/* Design tokens: brand "D" (Q103: style of B + palette of C), ported from plan/mockups/shared/{base,brand-d}.css.
-   Theme is [data-theme] on <html>, set before first paint by the inline script in app/[lang]/layout.tsx. */
+/* Storefront v2 tokens (shop-v2/bdc.css sections 1, 1b, 1c). Theme = [data-theme="dark"] on <html>. */
 :root {
   color-scheme: light;
-  --s1: 4px;
-  --s2: 8px;
-  --s3: 12px;
-  --s4: 16px;
-  --s5: 24px;
-  --s6: 32px;
-  --s7: 48px;
 
-  /* --font-poppins / --font-hind are injected by next/font on <html> */
-  --font-latin: var(--font-poppins);
-  --font-bn: var(--font-hind);
-  --font-stack: var(--font-latin), var(--font-bn), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* surfaces + ink */
+  --bdc-bg: #f6f5fb;
+  --bdc-surface: #ffffff;
+  --bdc-surface-2: #efedf8;
+  --bdc-surface-3: #e5e2f3;
+  --bdc-ink: #15132b;
+  --bdc-ink-2: #46435f;
+  --bdc-ink-3: #64617c;
+  --bdc-line: #e4e1ef;
+  --bdc-line-strong: #cdc9e0;
+  --bdc-scrim: rgb(13 11 34 / 0.52);
+  --bdc-glass: rgb(255 255 255 / 0.82);
 
-  --maxw: 1360px;
-  --gap: 8px;
-  --hd-pad: 9px;
-  --sec-gap: 22px;
-  --r-sm: 3px;
-  --r: 4px;
-  --r-lg: 6px;
-  --badge-r: 3px;
-  --search-r: 4px;
-  --sh-1: 0 1px 0 rgba(30, 27, 58, 0.06);
-  --sh-2: 0 6px 16px rgba(30, 27, 58, 0.22);
-  --lift: -2px;
-  --card-bd: 1px solid var(--border);
-  --focus: #1d4ed8;
-  --focus-hdr: #5eead4;
-  --star: #d97706;
-  --scrim: rgba(255, 255, 255, 0.82);
+  /* brand */
+  --bdc-primary: #3d2fd0;
+  --bdc-primary-hover: #3125b3;
+  --bdc-on-primary: #ffffff;
+  --bdc-primary-soft: #ecebff;
+  --bdc-primary-ink: #2f23a8;
 
-  --primary: #4338ca;
-  --on-primary: #fff;
-  --accent: #0f766e;
-  --on-accent: #fff;
-  --hl: #5eead4;
-  --on-hl: #1e1b4b;
-  --bg: #f4f4fb;
-  --surface: #fff;
-  --surface-2: #ecebf8;
-  --text: #1e1b3a;
-  --muted: #5d5b7c;
-  --border: #dcdbef;
-  --success: #15803d;
-  --on-success: #fff;
-  --danger: #be123c;
-  --sale: #be123c;
-  --on-sale: #fff;
+  /* trust (COD, in stock, WhatsApp) */
+  --bdc-accent: #0f766e;
+  --bdc-accent-hover: #0b625b;
+  --bdc-on-accent: #ffffff;
+  --bdc-accent-soft: #ddf4f0;
+  --bdc-accent-ink: #0b5f58;
 
-  --hdr-bg: linear-gradient(90deg, #312e81, #4338ca);
-  --hdr-fg: #fff;
-  --util-bg: #1e1b3a;
-  --util-fg: #e0dfff;
-  --ann-bg: #0f766e;
-  --ann-fg: #fff;
-  --search-bg: #fff;
-  --search-btn-bg: #0f766e;
-  --search-btn-fg: #fff;
-  --lm-bg: #5eead4;
-  --lm-fg: #1e1b4b;
-  --cnt-ring: #3a34b8;
-  --foot-bg: #1e1b3a;
-  --foot-fg: #fff;
-  --foot-muted: #c4c2e4;
-  --ph-a: #e4e2f7;
-  --ph-b: #d3d0ef;
+  /* sale / urgency — the one bold accent, used sparingly */
+  --bdc-sale: #d12f14;
+  --bdc-sale-hover: #b3260e;
+  --bdc-on-sale: #ffffff;
+  --bdc-sale-soft: #fff0eb;
+  --bdc-sale-ink: #b3260e;
+  --bdc-sale-glow: #ff8a3d;
 
-  --sl1: linear-gradient(115deg, #312e81 0%, #4338ca 60%, #6366f1 100%);
-  --sl2: linear-gradient(115deg, #115e59 0%, #0f766e 60%, #14958a 100%);
-  --sl3: linear-gradient(115deg, #4c1d95 0%, #6d28d9 60%, #8b5cf6 100%);
-  --ev0: linear-gradient(110deg, #312e81, #6d28d9 60%, #a21caf);
-  --ev1: linear-gradient(110deg, #115e59, #0f766e 55%, #0d9488);
-  --flash-bg: linear-gradient(120deg, #312e81, #5b21b6);
-  --flash-fg: #fff;
-  --cd-bg: #14122e;
-  --cd-fg: #5eead4;
-  --prog-end: #4338ca;
-  --prog-bg: #e3e2f6;
-  --focus-flash: #fff;
+  --bdc-warn-soft: #fff4e0;
+  --bdc-warn-ink: #8f4705;
+  --bdc-star: #f2a516;
+
+  /* deep panels: announcement, flash sale, footer */
+  --bdc-deep: #17123d;
+  --bdc-deep-2: #251e5e;
+  --bdc-on-deep: #f5f3ff;
+  --bdc-on-deep-2: #c9c4ef;
+  --bdc-deep-line: rgb(255 255 255 / 0.12);
+
+  --bdc-focus-ring: #3d2fd0;
+
+  /* image placeholder tints (bg, alt-view bg, glyph) */
+  --bdc-tint-indigo-bg: #ebe9ff; --bdc-tint-indigo-bg2: #dcd8ff; --bdc-tint-indigo-fg: #4b3fd8;
+  --bdc-tint-teal-bg: #ddf4f0;   --bdc-tint-teal-bg2: #c6ebe4;   --bdc-tint-teal-fg: #0f766e;
+  --bdc-tint-amber-bg: #fdf0d9;  --bdc-tint-amber-bg2: #fbe2b5;  --bdc-tint-amber-fg: #9a5306;
+  --bdc-tint-rose-bg: #fde6e7;   --bdc-tint-rose-bg2: #fbd0d3;   --bdc-tint-rose-fg: #b3243b;
+  --bdc-tint-sky-bg: #e2eefc;    --bdc-tint-sky-bg2: #cadffa;    --bdc-tint-sky-fg: #1d5fa8;
+  --bdc-tint-lime-bg: #e9f4dc;   --bdc-tint-lime-bg2: #d5eabd;   --bdc-tint-lime-fg: #4a7613;
+  --bdc-tint-violet-bg: #f2e7fb; --bdc-tint-violet-bg2: #e4d0f6; --bdc-tint-violet-fg: #7a34b3;
+  --bdc-tint-slate-bg: #ebecf2;  --bdc-tint-slate-bg2: #dadce6;  --bdc-tint-slate-fg: #4a4f66;
+
+  /* type */
+  /* --font-* are injected on <html> by next/font in app/[lang]/layout.tsx */
+  --bdc-font-display: var(--font-bricolage), var(--font-anek), system-ui, sans-serif;
+  --bdc-font-body: var(--font-inter), var(--font-hind), system-ui, sans-serif;
+  --bdc-font-text: var(--bdc-font-body);
+  --bdc-fs-2xs: 11px;
+  --bdc-fs-xs: 12px;
+  --bdc-fs-sm: 13px;
+  --bdc-fs-base: 15px;
+  --bdc-fs-md: 17px;
+  --bdc-fs-lg: 20px;
+  --bdc-fs-xl: 24px;
+  --bdc-fs-2xl: 28px;
+  --bdc-fs-3xl: 34px;
+  --bdc-fs-4xl: 44px;
+  --bdc-fs-display: 52px;
+  --bdc-lh-tight: 1.1;
+  --bdc-lh-snug: 1.3;
+  --bdc-lh-body: 1.55;
+  --bdc-track-display: -0.025em;
+  --bdc-track-caps: 0.06em;
+  --bdc-w-regular: 400;
+  --bdc-w-medium: 500;
+  --bdc-w-semibold: 600;
+  --bdc-w-bold: 700;
+  --bdc-w-black: 800;
+
+  /* space (4px base) */
+  --bdc-space-1: 4px;
+  --bdc-space-2: 8px;
+  --bdc-space-3: 12px;
+  --bdc-space-4: 16px;
+  --bdc-space-5: 20px;
+  --bdc-space-6: 24px;
+  --bdc-space-8: 32px;
+  --bdc-space-10: 40px;
+  --bdc-space-12: 48px;
+  --bdc-space-16: 64px;
+  --bdc-space-20: 80px;
+  --bdc-gutter: 16px;
+  --bdc-section-gap: 40px;
+  --bdc-tap: 44px;
+
+  /* radius */
+  --bdc-r-xs: 6px;
+  --bdc-r-sm: 8px;
+  --bdc-r-md: 12px;
+  --bdc-r-lg: 16px;
+  --bdc-r-xl: 24px;
+  --bdc-r-pill: 999px;
+
+  /* shadow (soft, layered) */
+  --bdc-shadow-xs: 0 1px 2px rgb(21 19 43 / 0.06);
+  --bdc-shadow-sm: 0 1px 2px rgb(21 19 43 / 0.06), 0 2px 6px -2px rgb(21 19 43 / 0.06);
+  --bdc-shadow-md: 0 2px 4px rgb(21 19 43 / 0.04), 0 8px 20px -6px rgb(21 19 43 / 0.12);
+  --bdc-shadow-lg: 0 4px 10px rgb(21 19 43 / 0.05), 0 22px 44px -14px rgb(21 19 43 / 0.22);
+  --bdc-shadow-pop: 0 10px 30px -8px rgb(61 47 208 / 0.45);
+
+  /* motion */
+  --bdc-dur-1: 120ms;
+  --bdc-dur-2: 200ms;
+  --bdc-dur-3: 320ms;
+  --bdc-dur-4: 520ms;
+  --bdc-dur-slide: 6000ms;
+  --bdc-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bdc-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --bdc-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bdc-reveal-y: 14px;
+
+  /* z */
+  --bdc-z-header: 40;
+  --bdc-z-sticky: 30;
+  --bdc-z-overlay: 80;
+  --bdc-z-toast: 90;
 }
 
+/* ---------- 1b. TOKENS : dark (data-theme="dark" on <html>, set before first paint by the inline script in the layout) ---------- */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --focus: #8ab4ff;
-  --star: #fbbf24;
-  --scrim: rgba(12, 12, 16, 0.66);
-  --sh-1: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --sh-2: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --bdc-bg: #0d0c1a;
+  --bdc-surface: #17152b;
+  --bdc-surface-2: #211e3a;
+  --bdc-surface-3: #2b2848;
+  --bdc-ink: #f2f1fa;
+  --bdc-ink-2: #c3c0dc;
+  --bdc-ink-3: #9d9abb;
+  --bdc-line: #2b2846;
+  --bdc-line-strong: #3d3960;
+  --bdc-scrim: rgb(0 0 0 / 0.62);
+  --bdc-glass: rgb(23 21 43 / 0.82);
 
-  --primary: #9a94ff;
-  --on-primary: #0f0e1d;
-  --accent: #2dd4bf;
-  --on-accent: #04201c;
-  --bg: #0e0d1c;
-  --surface: #171630;
-  --surface-2: #201f3f;
-  --text: #ecebff;
-  --muted: #a5a3c6;
-  --border: #2e2c54;
-  --success: #4ade80;
-  --on-success: #04210f;
-  --danger: #fb7185;
-  --sale: #e11d48;
-  --on-sale: #fff;
+  --bdc-primary: #a49dff;
+  --bdc-primary-hover: #bbb5ff;
+  --bdc-on-primary: #120f2e;
+  --bdc-primary-soft: #262160;
+  --bdc-primary-ink: #c4bfff;
 
-  --hdr-bg: linear-gradient(90deg, #1e1b4b, #2b2a7a);
-  --util-bg: #0b0a18;
-  --util-fg: #bdbbe0;
-  --ann-bg: #115e59;
-  --search-bg: #201f3f;
-  --search-btn-bg: #2dd4bf;
-  --search-btn-fg: #04201c;
-  --cnt-ring: #26256b;
-  --foot-bg: #07060f;
-  --foot-muted: #a5a3c6;
-  --ph-a: #201f3f;
-  --ph-b: #171630;
-  --flash-bg: linear-gradient(120deg, #1e1b4b, #3b1d7a);
-  --cd-bg: #0b0a18;
-  --prog-end: #9a94ff;
-  --prog-bg: #2e2c54;
+  --bdc-accent: #2dd4bf;
+  --bdc-accent-hover: #5eead4;
+  --bdc-on-accent: #04201d;
+  --bdc-accent-soft: #10302c;
+  --bdc-accent-ink: #5eead4;
+
+  --bdc-sale: #ff7456;
+  --bdc-sale-hover: #ff8f76;
+  --bdc-on-sale: #2a0700;
+  --bdc-sale-soft: #3a1710;
+  --bdc-sale-ink: #ff9a82;
+  --bdc-sale-glow: #ffb15c;
+
+  --bdc-warn-soft: #33240c;
+  --bdc-warn-ink: #fbbf5c;
+  --bdc-star: #fbbf24;
+
+  --bdc-deep: #221a5e;
+  --bdc-deep-2: #2f2678;
+  --bdc-on-deep: #f5f3ff;
+  --bdc-on-deep-2: #cdc8f3;
+  --bdc-deep-line: rgb(255 255 255 / 0.14);
+
+  --bdc-focus-ring: #b3adff;
+
+  --bdc-tint-indigo-bg: #23204d; --bdc-tint-indigo-bg2: #2d2962; --bdc-tint-indigo-fg: #b0a9ff;
+  --bdc-tint-teal-bg: #12302d;   --bdc-tint-teal-bg2: #173e3a;   --bdc-tint-teal-fg: #5eead4;
+  --bdc-tint-amber-bg: #33260f;  --bdc-tint-amber-bg2: #433214;  --bdc-tint-amber-fg: #fbbf5c;
+  --bdc-tint-rose-bg: #3a1a22;   --bdc-tint-rose-bg2: #4a222c;   --bdc-tint-rose-fg: #fda4af;
+  --bdc-tint-sky-bg: #14273f;    --bdc-tint-sky-bg2: #1a3352;    --bdc-tint-sky-fg: #93c5fd;
+  --bdc-tint-lime-bg: #1e2c12;   --bdc-tint-lime-bg2: #273a17;   --bdc-tint-lime-fg: #bef264;
+  --bdc-tint-violet-bg: #2c1a3d; --bdc-tint-violet-bg2: #38214f; --bdc-tint-violet-fg: #d8b4fe;
+  --bdc-tint-slate-bg: #22243a;  --bdc-tint-slate-bg2: #2c2f48;  --bdc-tint-slate-fg: #c3c7da;
+
+  --bdc-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
+  --bdc-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px -2px rgb(0 0 0 / 0.4);
+  --bdc-shadow-md: 0 2px 4px rgb(0 0 0 / 0.3), 0 8px 20px -6px rgb(0 0 0 / 0.55);
+  --bdc-shadow-lg: 0 4px 10px rgb(0 0 0 / 0.35), 0 22px 44px -14px rgb(0 0 0 / 0.7);
+  --bdc-shadow-pop: 0 10px 30px -8px rgb(164 157 255 / 0.4);
+}
+
+
+/* ---------- 1c. TOKENS : Bangla (lang="bn" on <html>) ---------- */
+:root:lang(bn) {
+  --bdc-font-display: var(--font-anek), var(--font-bricolage), system-ui, sans-serif;
+  --bdc-font-body: var(--font-hind), var(--font-inter), system-ui, sans-serif;
+  --bdc-font-text: var(--bdc-font-body);
+  --bdc-lh-tight: 1.25;
+  --bdc-lh-snug: 1.45;
+  --bdc-lh-body: 1.7;
+  --bdc-track-display: 0;
+  --bdc-track-caps: 0;
+}
+
+/* v1 aliases: remove after wave 3. Old token names used by pages not yet ported, mapped to the nearest v2 token. */
+:root {
+  --s1: var(--bdc-space-1);
+  --s2: var(--bdc-space-2);
+  --s3: var(--bdc-space-3);
+  --s4: var(--bdc-space-4);
+  --s5: var(--bdc-space-6);
+  --s6: var(--bdc-space-8);
+  --s7: var(--bdc-space-12);
+  --font-stack: var(--bdc-font-body);
+  --maxw: 1280px;
+  --gap: var(--bdc-space-3);
+  --hd-pad: var(--bdc-space-2);
+  --sec-gap: var(--bdc-space-6);
+  --r-sm: var(--bdc-r-xs);
+  --r: var(--bdc-r-sm);
+  --r-lg: var(--bdc-r-md);
+  --badge-r: var(--bdc-r-xs);
+  --search-r: var(--bdc-r-pill);
+  --sh-1: var(--bdc-shadow-xs);
+  --sh-2: var(--bdc-shadow-md);
+  --lift: -2px;
+  --card-bd: 1px solid var(--bdc-line);
+  --focus: var(--bdc-focus-ring);
+  --focus-hdr: var(--bdc-on-deep);
+  --star: var(--bdc-star);
+  --scrim: var(--bdc-glass);
+
+  --primary: var(--bdc-primary);
+  --on-primary: var(--bdc-on-primary);
+  --accent: var(--bdc-accent);
+  --on-accent: var(--bdc-on-accent);
+  --hl: var(--bdc-accent);
+  --on-hl: var(--bdc-on-accent);
+  --bg: var(--bdc-bg);
+  --surface: var(--bdc-surface);
+  --surface-2: var(--bdc-surface-2);
+  --text: var(--bdc-ink);
+  --muted: var(--bdc-ink-3);
+  --border: var(--bdc-line);
+  --success: var(--bdc-accent-ink);
+  --on-success: var(--bdc-on-accent);
+  --danger: var(--bdc-sale-ink);
+  --sale: var(--bdc-sale);
+  --on-sale: var(--bdc-on-sale);
+
+  --hdr-bg: linear-gradient(90deg, var(--bdc-deep), var(--bdc-deep-2));
+  --hdr-fg: var(--bdc-on-deep);
+  --util-bg: var(--bdc-deep);
+  --util-fg: var(--bdc-on-deep-2);
+  --ann-bg: var(--bdc-deep-2);
+  --ann-fg: var(--bdc-on-deep);
+  --search-bg: var(--bdc-surface);
+  --search-btn-bg: var(--bdc-accent);
+  --search-btn-fg: var(--bdc-on-accent);
+  --lm-bg: var(--bdc-accent);
+  --lm-fg: var(--bdc-on-accent);
+  --cnt-ring: var(--bdc-deep-2);
+  --foot-bg: var(--bdc-deep);
+  --foot-fg: var(--bdc-on-deep);
+  --foot-muted: var(--bdc-on-deep-2);
+  --ph-a: var(--bdc-surface-2);
+  --ph-b: var(--bdc-surface-3);
+
+  --sl1: linear-gradient(115deg, var(--bdc-deep), var(--bdc-primary));
+  --sl2: linear-gradient(115deg, var(--bdc-deep), var(--bdc-accent));
+  --sl3: linear-gradient(115deg, var(--bdc-deep-2), var(--bdc-sale));
+  --ev0: linear-gradient(110deg, var(--bdc-deep), var(--bdc-primary));
+  --ev1: linear-gradient(110deg, var(--bdc-deep), var(--bdc-accent));
+  --flash-bg: linear-gradient(120deg, var(--bdc-deep), var(--bdc-deep-2));
+  --flash-fg: var(--bdc-on-deep);
+  --cd-bg: var(--bdc-deep);
+  --cd-fg: var(--bdc-on-deep);
+  --prog-end: var(--bdc-primary);
+  --prog-bg: var(--bdc-surface-3);
+  --focus-flash: var(--bdc-on-deep);
 }

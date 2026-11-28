@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Hind_Siliguri, Poppins } from 'next/font/google';
+import { Anek_Bangla, Bricolage_Grotesque, Hind_Siliguri, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { AnnouncementBar } from '~/components/shell/AnnouncementBar';
 import { BottomNav } from '~/components/shell/BottomNav';
@@ -16,17 +16,31 @@ import { type LangProps, routeParams } from '~/lib/lang';
 import '~/styles/tokens.css';
 import '~/styles/base.css';
 
-// Fonts per brand D. Q113: regular weight, 700 only for h1, current breadcrumb and logo. Font choice may change later (owner).
-const poppins = Poppins({
+// Fonts (storefront v2): Bricolage Grotesque for display, Inter for text, Anek Bangla / Hind Siliguri for Bangla.
+// The CSS variables are consumed by --bdc-font-display / --bdc-font-body in styles/tokens.css.
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '700', '800'],
-  variable: '--font-poppins',
+  weight: 'variable',
+  axes: ['opsz'],
+  variable: '--font-bricolage',
+  display: 'swap',
+});
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
   display: 'swap',
 });
 const hind = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
-  weight: ['400', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-hind',
+  display: 'swap',
+});
+const anek = Anek_Bangla({
+  subsets: ['bengali', 'latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-anek',
   display: 'swap',
 });
 
@@ -56,8 +70,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#312e81' },
-    { media: '(prefers-color-scheme: dark)', color: '#1e1b4b' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f5fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d0c1a' },
   ],
 };
 
@@ -77,7 +91,7 @@ export default async function RootLayout({
   const d = dict(lang);
 
   return (
-    <html lang={lang} className={`${poppins.variable} ${hind.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${hind.variable} ${anek.variable}`} suppressHydrationWarning>
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static constant, no user input */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
