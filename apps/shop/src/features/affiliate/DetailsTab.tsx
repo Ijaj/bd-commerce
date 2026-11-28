@@ -8,6 +8,7 @@ import { formatNumber } from '~/lib/format';
 import s from './affiliate.module.css';
 import { bpToPercent, type PayoutErrors, type PayoutFormValues, payoutBody } from './logic';
 import type { AffiliateMe } from './types';
+import { Button } from '~/components/ui';
 
 const EMPTY: PayoutFormValues = {
   method: 'bkash',
@@ -159,9 +160,9 @@ export function DetailsTab({
             </div>
           )}
           {msg ? <Notice kind={msg.kind}>{msg.text}</Notice> : null}
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <Button variant="primary" type="submit" disabled={busy}>
             {busy ? t.saving : t.save}
-          </button>
+          </Button>
         </form>
       </section>
       <section className={s.card} aria-labelledby="af-prof">

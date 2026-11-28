@@ -1,6 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Button } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { customerApi } from './api';
@@ -20,8 +21,8 @@ export function LogoutButton({ lang }: { lang: Lang }) {
     router.refresh();
   }
   return (
-    <button type="button" className="btn btn-ghost" disabled={busy} onClick={logout}>
+    <Button variant="outline" size="sm" disabled={busy} onClick={logout}>
       {dict(lang).account.logout}
-    </button>
+    </Button>
   );
 }

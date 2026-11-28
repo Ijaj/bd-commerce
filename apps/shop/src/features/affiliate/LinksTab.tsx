@@ -6,6 +6,7 @@ import { formatNumber } from '~/lib/format';
 import s from './affiliate.module.css';
 import { buildLink } from './logic';
 import type { AffiliateMe } from './types';
+import { Button, Input } from '~/components/ui';
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -55,21 +56,17 @@ export function LinksTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
           </label>
           <div className={s.muted}>{t.outLabel}</div>
           <div className={s.linkRow}>
-            <input
+            <Input
               id="af-out"
-              className="input"
+             
               readOnly
               value={link ?? ''}
               onFocus={(e) => e.currentTarget.select()}
             />
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={!link}
-              onClick={() => link && void copy(link)}
+            <Button variant="primary" disabled={!link} onClick={() => link && void copy(link)}
             >
               {t.copy}
-            </button>
+            </Button>
           </div>
           {link ? (
             <span className={s.muted}>
@@ -88,9 +85,9 @@ export function LinksTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
           <span className={s.code}>{code}</span>
         </div>
         <p className={s.muted}>{t.codeBody}</p>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => void copy(code)}>
+        <Button variant="outline" size="sm" onClick={() => void copy(code)}>
           {t.copyCode}
-        </button>
+        </Button>
       </section>
     </div>
   );

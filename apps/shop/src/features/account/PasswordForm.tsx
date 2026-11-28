@@ -1,5 +1,6 @@
 'use client';
 import { type FormEvent, useState } from 'react';
+import { Button } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import s from './account.module.css';
 import { customerApi } from './api';
@@ -63,9 +64,9 @@ export function PasswordForm({ lang }: { lang: Lang }) {
         autoComplete="new-password"
       />
       <div>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <Button type="submit" variant="primary" disabled={busy}>
           {busy ? d.working : d.changePassword}
-        </button>
+        </Button>
       </div>
     </form>
   );

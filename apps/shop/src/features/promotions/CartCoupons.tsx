@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Notice } from '~/features/account/Field';
+import { Button, GroupInput, InputGroup } from '~/components/ui';
 import { type ApiFail, call } from '~/features/account/lib';
+import { Alert } from '~/features/cart/Alert';
 import { applyCoupon, removeAffiliateCode, removeCoupon } from '~/features/cart/store';
 import type { Cart } from '~/features/cart/types';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -84,9 +85,9 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
         {t.boxTitle}
       </h3>
       {dropped.map((d) => (
-        <Notice key={d.code} kind="error">
+        <Alert key={d.code} kind="error">
           {fmt(t.droppedCode, { code: d.code, reason: rejectText(d.reason, t.reasons) })}
-        </Notice>
+        </Alert>
       ))}
       <form
         className={s.form}
@@ -98,22 +99,23 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
         <label className="sr-only" htmlFor="cart-coupon-in">
           {t.label}
         </label>
-        <input
-          id="cart-coupon-in"
-          className="input"
-          placeholder={t.placeholder}
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={error ? 'cart-coupon-err' : undefined}
-          autoCapitalize="characters"
-          autoComplete="off"
-          spellCheck={false}
-          maxLength={64}
-        />
-        <button type="submit" className="btn btn-ghost" disabled={busy || !code.trim()}>
-          {busy ? t.applying : t.apply}
-        </button>
+        <InputGroup>
+          <GroupInput
+            id="cart-coupon-in"
+            placeholder={t.placeholder}
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            aria-invalid={error ? true : undefined}
+            aria-describedby={error ? 'cart-coupon-err' : undefined}
+            autoCapitalize="characters"
+            autoComplete="off"
+            spellCheck={false}
+            maxLength={64}
+          />
+          <Button type="submit" variant="primary" disabled={busy || !code.trim()}>
+            {busy ? t.applying : t.apply}
+          </Button>
+        </InputGroup>
       </form>
       {error ? (
         <p id="cart-coupon-err" className={s.err} role="alert">
@@ -160,17 +162,25 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
         </p>
       ) : null}
       {shown.length > 0 ? (
-        <ul className={s.suggest}>
+        <ul className={s.tickets}>
           {shown.map((x) => (
-            <li key={x.couponId}>
-              <button
-                type="button"
-                className={s.suggestBtn}
+            <li key={x.couponId} className={s.ticket}>
+              <div>
+                <span className={s.ticketCode}>{x.code}</span>
+                <p className={s.ticketSub}>{fmt(dict(lang).cart.saveAmt, { amt: formatPrice(x.savingP, lang) })}</p>
+              </div>
+              <Button
+                size="sm"
+                variant="outline"
                 disabled={busy}
+                aria-label={fmt(t.suggestion, {
+                  code: x.code as string,
+                  amt: formatPrice(x.savingP, lang),
+                })}
                 onClick={() => apply(x.code as string)}
               >
-                {fmt(t.suggestion, { code: x.code as string, amt: formatPrice(x.savingP, lang) })}
-              </button>
+                {t.apply}
+              </Button>
             </li>
           ))}
         </ul>

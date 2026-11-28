@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { ErrorState } from '~/components/States';
+import { PageHead } from '~/components/ui';
+import { AccountShell } from '~/features/account/AccountShell';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { WalletList } from '~/features/promotions/WalletList';
@@ -23,17 +25,14 @@ export default async function Page({ params }: LangProps) {
   const { me, cookie } = await requireCustomer(lang, '/account/coupons');
   const r = await serverApi({ cookie }).GET('/v1/customer/coupons');
   return (
-    <div className="wrap page">
+    <AccountShell lang={lang} me={me} active="coupons" crumb={t.title}>
       <SessionSeed me={me} />
-      <h1 className="page-title">{t.title}</h1>
+      <PageHead title={t.title} sub={r.response.ok && r.data ? t.intro : undefined} />
       {r.response.ok && r.data ? (
-        <>
-          <p>{t.intro}</p>
-          <WalletList lang={lang} initial={r.data.items} />
-        </>
+        <WalletList lang={lang} initial={r.data.items} />
       ) : (
         <ErrorState lang={lang} body={t.loadError} />
       )}
-    </div>
+    </AccountShell>
   );
 }

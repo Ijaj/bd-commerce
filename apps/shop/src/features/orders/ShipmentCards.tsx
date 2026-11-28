@@ -1,3 +1,5 @@
+import { CardBox, Button, Icon } from '~/components/ui';
+import { StatusPill } from '~/features/account/StatusPill';
 import { dict, fmt, type Lang } from '~/i18n';
 import { localizeDigits } from '~/lib/format';
 import { formatDateTime } from './format';
@@ -13,18 +15,13 @@ export function ShipmentCards({ lang, shipments }: { lang: Lang; shipments: Ship
   const d = dict(lang).orders;
   if (shipments.length === 0) return null;
   return (
-    <section className={s.card} aria-labelledby="od-shipments">
-      <h2 id="od-shipments" className={s.cardTitle}>
-        {d.shipmentsTitle}
-      </h2>
+    <CardBox title={d.shipmentsTitle}>
       <ul className={s.shipments}>
         {shipments.map((sh) => (
           <li key={sh.shipmentNo} className={s.shipment}>
             <div className={s.shipmentHead}>
               <strong>{fmt(d.shipmentNo, { no: localizeDigits(sh.shipmentNo, lang) })}</strong>
-              <span className={`${s.badge} ${BAD.includes(sh.status) ? s.st_failed : ''}`}>
-                {d.shipmentStatus[sh.status]}
-              </span>
+              <StatusPill tone={shipmentTone(sh.status)}>{d.shipmentStatus[sh.status]}</StatusPill>
             </div>
             {sh.courier ? (
               <dl className={s.shipmentFacts}>
@@ -58,20 +55,31 @@ export function ShipmentCards({ lang, shipments }: { lang: Lang; shipments: Ship
               ))}
             </ul>
             {safeUrl(sh.trackingUrl) ? (
-              <a
-                className="btn btn-ghost btn-sm"
-                href={safeUrl(sh.trackingUrl) ?? undefined}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {d.shipmentTrack}
-              </a>
+              <div className={s.shipmentActions}>
+                <Button
+                  variant="soft"
+                  size="sm"
+                  href={safeUrl(sh.trackingUrl) ?? ''}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  iconRight={<Icon name="arrowR" size={16} />}
+                >
+                  {d.shipmentTrack}
+                </Button>
+              </div>
             ) : null}
           </li>
         ))}
       </ul>
-    </section>
+    </CardBox>
   );
+}
+
+function shipmentTone(status: string) {
+  if (BAD.includes(status)) return 'ret' as const;
+  if (status === 'delivered') return 'done' as const;
+  if (status === 'preparing') return 'wait' as const;
+  return 'ship' as const;
 }
 
 /** Courier links come from outside: only http(s) is opened. */

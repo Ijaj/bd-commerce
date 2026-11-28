@@ -1,6 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
+import { Button, Select } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import type { Me } from '~/lib/types';
@@ -76,20 +77,19 @@ export function ProfileForm({ lang, me }: { lang: Lang; me: Me }) {
         <label className={s.label} htmlFor="pref-lang">
           {d.languagePref}
         </label>
-        <select
+        <Select
           id="pref-lang"
-          className="input"
           value={pref}
           onChange={(e) => setPref(e.target.value === 'bn' ? 'bn' : 'en')}
         >
           <option value="en">{d.langEn}</option>
           <option value="bn">{d.langBn}</option>
-        </select>
+        </Select>
       </div>
       <div>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <Button type="submit" variant="primary" disabled={busy}>
           {busy ? d.working : d.saveProfile}
-        </button>
+        </Button>
       </div>
     </form>
   );

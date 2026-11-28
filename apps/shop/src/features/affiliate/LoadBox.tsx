@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { dict, type Lang } from '~/i18n';
 import s from './affiliate.module.css';
 import type { Loaded } from './useLoad';
+import { Button } from '~/components/ui';
 
 /** Loading / error shell for a lazily fetched section. */
 export function LoadBox<T>({
@@ -28,9 +29,9 @@ export function LoadBox<T>({
     return (
       <div className={s.stateBox} role="alert">
         <p>{t.loadError}</p>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={reload}>
+        <Button variant="outline" size="sm" onClick={reload}>
           {t.retry}
-        </button>
+        </Button>
       </div>
     );
   }

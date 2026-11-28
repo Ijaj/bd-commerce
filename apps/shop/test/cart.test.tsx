@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const h = vi.hoisted(() => ({
@@ -21,7 +21,7 @@ vi.mock('next/link', () => ({
 
 import { resetSession } from '~/features/account/session';
 import { addToCart } from '~/features/browse/cart-actions';
-import { CartCount } from '~/features/cart/CartCount';
+import { CartCount, HeaderCart } from '~/features/cart/CartCount';
 import { CartView } from '~/features/cart/CartView';
 import { resetCart, setCart } from '~/features/cart/store';
 import type { Cart, CartLine } from '~/features/cart/types';
@@ -181,5 +181,46 @@ describe('cart store', () => {
     expect(container).toBeEmptyDOMElement();
     setCart(cartOf([line({ qty: 3 })]));
     return screen.findByText('৩');
+  });
+});
+
+describe('cart drawer', () => {
+  it('opens from the header cart link, edits lines and closes with Escape', async () => {
+    h.GET.mockResolvedValue(ok(cartOf([line()])));
+    h.PUT.mockResolvedValue(ok(cartOf([line({ qty: 3 })])));
+    setCart(cartOf([line()]));
+    render(<HeaderCart lang="en" />);
+    fireEvent.click(screen.getByRole('link', { name: /Cart/ }));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByText('Blue Shirt')).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: d.viewCart })).toHaveAttribute('href', '/cart');
+    expect(within(dialog).getByRole('link', { name: d.checkout })).toHaveAttribute(
+      'href',
+      '/checkout',
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: d.qtyInc }));
+    await waitFor(() =>
+      expect(h.PUT).toHaveBeenCalledWith(
+        '/v1/cart/items/{variantId}',
+        expect.objectContaining({ body: { qty: 3 } }),
+      ),
+    );
+    fireEvent.keyDown(document, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('shows the empty state for an empty cart', async () => {
+    h.GET.mockResolvedValue(ok(cartOf([])));
+    setCart(cartOf([]));
+    render(<HeaderCart lang="en" />);
+    fireEvent.click(screen.getByRole('link', { name: /Cart/ }));
+    expect(await screen.findByText(d.empty)).toBeInTheDocument();
+  });
+
+  it('lets a modified click (new tab) go to the cart page instead', () => {
+    setCart(cartOf([line()]));
+    render(<HeaderCart lang="en" />);
+    fireEvent.click(screen.getByRole('link', { name: /Cart/ }), { ctrlKey: true });
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 });

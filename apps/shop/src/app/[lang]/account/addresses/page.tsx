@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { PageHead } from '~/components/ui';
+import { AccountShell } from '~/features/account/AccountShell';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { AddressesManager } from '~/features/orders/AddressesManager';
 import { dict } from '~/i18n';
-import { alternatesFor, href } from '~/i18n/routing';
+import { alternatesFor } from '~/i18n/routing';
 import { serverApi } from '~/lib/api';
 import { type LangProps, routeParams } from '~/lib/lang';
 
@@ -23,20 +24,15 @@ export default async function Page({ params }: LangProps) {
   const { me, cookie } = await requireCustomer(lang, '/account/addresses');
   const r = await serverApi({ cookie }).GET('/v1/customer/addresses');
   return (
-    <div className="wrap page">
+    <AccountShell lang={lang} me={me} active="addresses" crumb={d.addrTitle}>
       <SessionSeed me={me} />
-      <h1 className="page-title">{d.addrTitle}</h1>
+      <PageHead title={d.addrTitle} />
       <AddressesManager
         lang={lang}
         initial={r.response.ok && r.data ? r.data : []}
         customerName={me.name}
         customerPhone={me.phone ?? ''}
       />
-      <p style={{ marginTop: 'var(--s4)' }}>
-        <Link className="link" href={href(lang, '/account')}>
-          {d.addrBack}
-        </Link>
-      </p>
-    </div>
+    </AccountShell>
   );
 }

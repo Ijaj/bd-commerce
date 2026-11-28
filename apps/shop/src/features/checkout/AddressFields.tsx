@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { Field } from '~/features/account/Field';
+import { TextField } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import type { AddressErrors, AddressValue } from './address';
 import {
@@ -11,6 +11,7 @@ import {
   type Place,
   type Upazila,
 } from './geo';
+import s from './checkout.module.css';
 import { SelectField } from './SelectField';
 
 type Props = {
@@ -82,14 +83,14 @@ export function AddressFields({ lang, value, errors = {}, onChange, contact, wit
     <>
       {contact ? (
         <>
-          <Field
+          <TextField
             label={d.recipient}
             autoComplete="name"
             value={value.name}
             error={errors.name}
             onChange={(e) => onChange({ name: e.target.value })}
           />
-          <Field
+          <TextField
             label={d.phone}
             hint={d.phoneHint}
             type="tel"
@@ -130,11 +131,12 @@ export function AddressFields({ lang, value, errors = {}, onChange, contact, wit
         onChange={(e) => onChange({ upazilaId: num(e.target.value) })}
       />
       {failed ? (
-        <span role="alert" style={{ color: 'var(--danger)' }}>
+        <span role="alert" className={`${s.error} ${s.full}`}>
           {dict(lang).checkout.errors.network}
         </span>
       ) : null}
-      <Field
+      <TextField
+        className={s.full}
         label={d.line}
         hint={d.lineHint}
         autoComplete="street-address"
@@ -142,14 +144,15 @@ export function AddressFields({ lang, value, errors = {}, onChange, contact, wit
         error={errors.line}
         onChange={(e) => onChange({ line: e.target.value })}
       />
-      <Field
+      <TextField
+        className={s.full}
         label={d.landmark}
         hint={d.landmarkHint}
         value={value.landmark}
         onChange={(e) => onChange({ landmark: e.target.value })}
       />
       {withLabel ? (
-        <Field
+        <TextField
           label={d.label}
           hint={d.labelHint}
           maxLength={40}

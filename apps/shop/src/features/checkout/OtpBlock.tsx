@@ -1,12 +1,14 @@
 'use client';
 import { localizeDigits } from '@bdc/i18n';
 import { useEffect, useState } from 'react';
-import { Field, Notice } from '~/features/account/Field';
+import { Button, TextField } from '~/components/ui';
+import { Alert } from '~/features/cart/Alert';
 import { call, cleanCode } from '~/features/account/lib';
 import { dict, fmt, type Lang } from '~/i18n';
 import { browserApi } from '~/lib/api-browser';
 import s from './checkout.module.css';
 import { checkoutError } from './errors';
+import { Step } from './Step';
 
 /**
  * Q81 guest-COD verification: SMS a code to the order phone, then collect it.
@@ -14,12 +16,15 @@ import { checkoutError } from './errors';
  */
 export function OtpBlock({
   lang,
+  n,
   phone,
   code,
   onCode,
   error,
 }: {
   lang: Lang;
+  /** Step number shown in the card. */
+  n: number;
   /** Normalised 01XXXXXXXXX, or null while the phone field is not valid yet. */
   phone: string | null;
   code: string;
@@ -55,21 +60,20 @@ export function OtpBlock({
   }
 
   return (
-    <section className={s.card} aria-labelledby="co-verify">
-      <h2 id="co-verify" className={s.cardTitle}>
-        {d.verifyTitle}
-      </h2>
+    <Step n={n} id="co-verify" title={d.verifyTitle}>
       <p className={s.muted}>{d.verifyBody}</p>
       {!sent ? (
-        <button type="button" className="btn btn-ghost" disabled={!phone || busy} onClick={send}>
-          {d.sendCode}
-        </button>
+        <div>
+          <Button variant="outline" disabled={!phone || busy} onClick={send}>
+            {d.sendCode}
+          </Button>
+        </div>
       ) : (
         <>
           <p className={s.muted}>
             {fmt(d.codeSentTo, { phone: localizeDigits(phone ?? '', lang) })}
           </p>
-          <Field
+          <TextField
             label={d.code}
             inputMode="numeric"
             autoComplete="one-time-code"
@@ -85,7 +89,7 @@ export function OtpBlock({
           </div>
         </>
       )}
-      {msg ? <Notice kind={msg.kind}>{msg.text}</Notice> : null}
-    </section>
+      {msg ? <Alert kind={msg.kind}>{msg.text}</Alert> : null}
+    </Step>
   );
 }

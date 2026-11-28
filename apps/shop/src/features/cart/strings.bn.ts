@@ -45,4 +45,11 @@ export const cartBn: CartDict = {
   },
   freeMore: 'ফ্রি ডেলিভারির জন্য আরও {amt} যোগ করুন',
   loading: 'কার্ট লোড হচ্ছে',
+  // BN-REVIEW: new keys below
+  saveAmt: '{amt} সাশ্রয়',
+  drawerTitle: 'কার্ট · {n}',
+  closeCart: 'কার্ট বন্ধ করুন',
+  viewCart: 'কার্ট দেখুন',
+  subtotalN: 'সাবটোটাল ({n}টি আইটেম)',
+  openCart: 'কার্ট খুলুন',
 };

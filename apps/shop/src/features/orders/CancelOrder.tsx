@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Button, CardBox, Textarea } from '~/components/ui';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { dict, type Lang } from '~/i18n';
@@ -56,23 +57,21 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
 
   if (!open) {
     return (
-      <p className={s.actions}>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}>
+      <div className={s.actions}>
+        <Button variant="outline" size="sm" onClick={() => setOpen(true)}>
           {d.cancelOrder}
-        </button>
-      </p>
+        </Button>
+      </div>
     );
   }
   const errors = d.cancelErrors as Record<string, string>;
   return (
-    <section className={s.card} aria-labelledby="od-cancel">
-      <h2 id="od-cancel" className={s.cardTitle}>
-        {d.cancelTitle}
-      </h2>
+    <CardBox title={d.cancelTitle}>
+      <div className={s.stack}>
       <p className={s.muted}>{d.cancelBody}</p>
       <label className={s.cancelReason}>
         <span>{d.cancelReason}</span>
-        <textarea
+        <Textarea
           rows={2}
           maxLength={300}
           value={reason}
@@ -85,7 +84,7 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
           {code === 'LOGIN_REQUIRED' ? (
             <>
               {' '}
-              <Link className="link" href={href(lang, '/login')}>
+              <Link className={s.inlineLink} href={href(lang, '/login')}>
                 {d.cancelLogin}
               </Link>
             </>
@@ -93,18 +92,14 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
         </Notice>
       ) : null}
       <div className={s.formActions}>
-        <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={confirm}>
+        <Button variant="sale" size="sm" disabled={busy} onClick={confirm}>
           {busy ? d.cancelling : d.cancelConfirm}
-        </button>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          disabled={busy}
-          onClick={() => setOpen(false)}
-        >
+        </Button>
+        <Button variant="outline" size="sm" disabled={busy} onClick={() => setOpen(false)}>
           {d.cancelKeep}
-        </button>
+        </Button>
       </div>
-    </section>
+      </div>
+    </CardBox>
   );
 }

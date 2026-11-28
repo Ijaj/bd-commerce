@@ -1,5 +1,4 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
@@ -9,6 +8,7 @@ import { browserApi } from '~/lib/api-browser';
 import { couponFacts, couponValueText } from './logic';
 import s from './promotions.module.css';
 import type { WalletCoupon } from './types';
+import { Button } from '~/components/ui';
 
 /** The customer's coupon wallet. Only coupons they collected themselves can be removed. */
 export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupon[] }) {
@@ -33,9 +33,9 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
       <div className={s.walletEmpty}>
         <p>{t.wallet.empty}</p>
         <p className={s.facts}>{t.wallet.emptyBody}</p>
-        <Link className="btn btn-primary" href={href(lang, '/offers')}>
+        <Button variant="primary" href={href(lang, '/offers')}>
           {t.wallet.browse}
-        </Link>
+        </Button>
       </div>
     );
   }
@@ -66,15 +66,11 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
               {terms ? <p className={s.terms}>{terms}</p> : null}
               {c.collected ? (
                 <div className={s.couponAct}>
-                  <button
-                    type="button"
-                    className="btn btn-ghost"
-                    disabled={busy === c.couponId}
-                    onClick={() => uncollect(c.couponId)}
+                  <Button variant="outline" disabled={busy === c.couponId} onClick={() => uncollect(c.couponId)}
                   >
                     {t.wallet.remove}
                     <span className="sr-only">: {c.name}</span>
-                  </button>
+                  </Button>
                 </div>
               ) : null}
             </li>

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ErrorState } from '~/components/States';
+import { Button, PageHead } from '~/components/ui';
+import { AccountShell } from '~/features/account/AccountShell';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { canRequestReturn } from '~/features/returns/logic';
@@ -40,14 +41,20 @@ export default async function Page({
     : null;
   const o = r?.response.ok && r.data ? (r.data as OrderForReturn) : null;
   const back = (
-    <Link className="btn btn-primary" href={href(lang, '/account/orders')}>
+    <Button variant="primary" href={href(lang, '/account/orders')}>
       {d.viewOrders}
-    </Link>
+    </Button>
   );
   return (
-    <div className="wrap page">
+    <AccountShell
+      lang={lang}
+      me={me}
+      active="returns"
+      crumb={d.formTitle}
+      trail={{ label: d.listTitle, href: href(lang, '/account/returns') }}
+    >
       <SessionSeed me={me} />
-      <h1 className="page-title">{d.formTitle}</h1>
+      <PageHead title={d.formTitle} />
       {!o ? (
         <ErrorState
           lang={lang}
@@ -69,6 +76,6 @@ export default async function Page({
       ) : (
         <ReturnForm lang={lang} order={o} />
       )}
-    </div>
+    </AccountShell>
   );
 }

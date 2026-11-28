@@ -1,11 +1,12 @@
 'use client';
 import { localizeDigits } from '@bdc/i18n';
-import { useEffect } from 'react';
+import { type MouseEvent, useEffect, useState } from 'react';
 import { IconButton } from '~/components/ui/Button';
 import { Icon } from '~/components/ui/Icon';
 import { useSession } from '~/features/account/session';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
+import { CartDrawer } from './CartDrawer';
 import s from './CartCount.module.css';
 import { mayHaveCart, refreshCart, useCart } from './store';
 
@@ -37,22 +38,39 @@ export function CartCount({ lang, className }: { lang: Lang; className?: string 
 }
 
 /**
- * Header cart button with the bouncing badge. It stays a plain link to /cart for now.
- * The wrapper carries the hook the cart drawer (wave 3, agent C) attaches to.
+ * Header cart button with the bouncing badge. It is a real link to /cart (works without JS); a plain
+ * click opens the cart drawer instead, except on the cart and checkout pages where the link just navigates.
+ * The wrapper carries `data-cart-drawer-trigger`. The capture handler runs before the link's own, so
+ * preventing default there stops the navigation.
  */
 export function HeaderCart({ lang }: { lang: Lang }) {
   const n = useCartCount();
+  const [open, setOpen] = useState(false);
   const d = dict(lang).shell;
+
+  function onClickCapture(e: MouseEvent<HTMLSpanElement>) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+    if (!(e.target as HTMLElement).closest('a')) return;
+    if (/^(\/bn)?\/(cart|checkout)\/?$/.test(window.location.pathname)) return;
+    e.preventDefault();
+    setOpen(true);
+  }
+
   return (
-    // data-cart-drawer-trigger: agent C intercepts clicks on this wrapper to open the cart drawer
-    <span data-cart-drawer-trigger="" style={{ display: 'contents' }}>
-      <IconButton
-        href={href(lang, '/cart')}
-        label={d.cart}
-        badge={n > 0 ? localizeDigits(n, lang) : undefined}
-      >
-        <Icon name="cart" size={22} />
-      </IconButton>
-    </span>
+    <>
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: only intercepts clicks of the link inside; the link stays keyboard-operable */}
+      <span data-cart-drawer-trigger="" style={{ display: 'contents' }} onClickCapture={onClickCapture}>
+        <IconButton
+          href={href(lang, '/cart')}
+          label={d.cart}
+          badge={n > 0 ? localizeDigits(n, lang) : undefined}
+        >
+          <Icon name="cart" size={22} />
+        </IconButton>
+      </span>
+      <CartDrawer lang={lang} open={open} onClose={() => setOpen(false)} />
+    </>
   );
 }

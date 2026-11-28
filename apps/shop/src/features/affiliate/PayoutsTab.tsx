@@ -10,6 +10,7 @@ import { LoadBox } from './LoadBox';
 import type { AffiliateMe, AffiliatePayouts } from './types';
 import { PAGE_SIZE } from './types';
 import { useLoad } from './useLoad';
+import { Button } from '~/components/ui';
 
 export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
   const t = dict(lang).affiliate;
@@ -67,28 +68,21 @@ export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
                 </div>
                 {pages > 1 ? (
                   <nav className={s.pager} aria-label={t.tabs.pay}>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      disabled={page <= 1}
-                      onClick={() => setPage(page - 1)}
+                    <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => setPage(page - 1)}
                     >
                       {t.dash.prev}
-                    </button>
+                    </Button>
                     <span className={s.muted}>
                       {fmt(t.dash.pageOf, {
                         p: formatNumber(page, lang, 0),
                         n: formatNumber(pages, lang, 0),
                       })}
                     </span>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      disabled={page >= pages}
+                    <Button variant="outline" size="sm" disabled={page>= pages}
                       onClick={() => setPage(page + 1)}
                     >
                       {t.dash.next}
-                    </button>
+                    </Button>
                   </nav>
                 ) : null}
               </>

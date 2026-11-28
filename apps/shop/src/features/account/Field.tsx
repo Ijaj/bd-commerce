@@ -1,5 +1,6 @@
 'use client';
 import { type InputHTMLAttributes, type ReactNode, useId, useState } from 'react';
+import { Input } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import s from './account.module.css';
 
@@ -22,11 +23,11 @@ export function Field({ label, hideLabel, hint, error, className, ...input }: Pr
       <label className={hideLabel ? `${s.label} sr-only` : s.label} htmlFor={id}>
         {label}
       </label>
-      <input
+      <Input
         {...input}
         id={id}
-        className={`input ${error ? s.invalid : ''} ${className ?? ''}`}
-        aria-invalid={error ? true : undefined}
+        className={className}
+        invalid={Boolean(error)}
         aria-describedby={describedBy || undefined}
       />
       {hint ? (
@@ -63,12 +64,11 @@ export function PasswordField({
         {label}
       </label>
       <div className={s.pw}>
-        <input
+        <Input
           {...input}
           id={id}
           type={shown ? 'text' : 'password'}
-          className={`input ${error ? s.invalid : ''}`}
-          aria-invalid={error ? true : undefined}
+          invalid={Boolean(error)}
           aria-describedby={describedBy || undefined}
         />
         <button

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Button } from '~/components/ui';
 import { formatDateTime } from '~/features/orders/format';
 import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
@@ -23,16 +24,13 @@ export function InvoiceView({ lang, inv }: { lang: Lang; inv: InvoiceDetail }) {
     <div className={s.wrap}>
       <style>{PRINT_CSS}</style>
       <div className={s.toolbar}>
-        <Link className="link" href={href(lang, `/account/orders/${inv.orderNo}`)}>
+        <Link className={s.back} href={href(lang, `/account/orders/${inv.orderNo}`)}>
           {d.back}
         </Link>
         <span className={s.toolbarEnd}>
-          <Link
-            className="btn btn-ghost btn-sm"
-            href={href(other, `/order/${inv.orderNo}/invoice`)}
-          >
+          <Button variant="outline" size="sm" href={href(other, `/order/${inv.orderNo}/invoice`)}>
             {other === 'bn' ? 'বাংলা' : 'English'}
-          </Link>
+          </Button>
           <PrintButton label={d.print} />
         </span>
       </div>

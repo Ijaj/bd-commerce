@@ -36,10 +36,10 @@ export function Summary({
   return (
     <aside className={s.summary} aria-labelledby="co-sum">
       <div className={s.sumHead}>
-        <h2 id="co-sum" className={s.cardTitle}>
+        <h2 id="co-sum" className={s.sumTitle}>
           {d.summary}
         </h2>
-        <Link className="link" href={href(lang, '/cart')}>
+        <Link className={s.link} href={href(lang, '/cart')}>
           {d.editCart}
         </Link>
       </div>
@@ -48,6 +48,7 @@ export function Summary({
           <li key={l.variantId} className={s.item}>
             <span className={s.itemImg}>
               <Img image={l.image} sizes="48px" alt="" />
+              <em aria-hidden="true">{localizeDigits(l.qty, lang)}</em>
             </span>
             <span className={s.itemText}>
               <span>{pick(lang, l.titleEn, l.titleBn)}</span>
@@ -60,7 +61,7 @@ export function Summary({
                   .join(' ')}
               </span>
             </span>
-            <span>{formatPrice(l.unitPriceP * l.qty, lang)}</span>
+            <span className={s.itemPrice}>{formatPrice(l.unitPriceP * l.qty, lang)}</span>
           </li>
         ))}
       </ul>
@@ -123,7 +124,7 @@ export function Summary({
       {quote?.rejectedCodes.map((r) => (
         <p key={r.code} className={s.error} role="alert">
           {fmt(p.cart.droppedCode, { code: r.code, reason: rejectText(r.reason, p.cart.reasons) })}{' '}
-          <Link className="link" href={href(lang, '/cart')}>
+          <Link className={s.link} href={href(lang, '/cart')}>
             {d.editCart}
           </Link>
         </p>

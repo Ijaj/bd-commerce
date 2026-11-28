@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ErrorState } from '~/components/States';
+import { Button } from '~/components/ui';
 import { requireCustomer } from '~/features/account/server';
 import { InvoiceView } from '~/features/returns/InvoiceView';
 import { dict, fmt } from '~/i18n';
@@ -28,22 +28,22 @@ export default async function Page({ params }: LangProps<{ orderNo: string }>) {
   });
   if (r.response.ok && r.data) {
     return (
-      <div className="wrap page">
+      <div className="wrap">
         <InvoiceView lang={lang} inv={r.data} />
       </div>
     );
   }
   const notReady = r.response.status === 409 || r.response.status === 404;
   return (
-    <div className="wrap page">
+    <div className="wrap">
       <ErrorState
         lang={lang}
         title={notReady ? d.notAvailable : undefined}
         body={notReady ? d.notAvailableBody : d.loadError}
         action={
-          <Link className="btn btn-primary" href={href(lang, `/account/orders/${orderNo}`)}>
+          <Button variant="primary" href={href(lang, `/account/orders/${orderNo}`)}>
             {d.back}
-          </Link>
+          </Button>
         }
       />
     </div>

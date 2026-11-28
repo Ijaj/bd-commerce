@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { ErrorState } from '~/components/States';
+import { Button } from '~/components/ui';
+import { AccountShell } from '~/features/account/AccountShell';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { OrderDetailView } from '~/features/orders/OrderDetailView';
 import { dict, fmt } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { serverApi } from '~/lib/api';
+import { localizeDigits } from '~/lib/format';
 import { type LangProps, routeParams } from '~/lib/lang';
 
 export async function generateMetadata({
@@ -29,26 +31,32 @@ export default async function Page({ params }: LangProps<{ orderNo: string }>) {
   });
   if (r.response.ok && r.data) {
     return (
-      <div className="wrap page">
+      <AccountShell
+        lang={lang}
+        me={me}
+        active="orders"
+        crumb={localizeDigits(orderNo, lang)}
+        trail={{ label: d.listTitle, href: href(lang, '/account/orders') }}
+      >
         <SessionSeed me={me} />
         <OrderDetailView lang={lang} o={r.data} />
-      </div>
+      </AccountShell>
     );
   }
   const missing = r.response.status === 404;
   return (
-    <div className="wrap page">
+    <AccountShell lang={lang} me={me} active="orders" crumb={d.listTitle}>
       <SessionSeed me={me} />
       <ErrorState
         lang={lang}
         title={missing ? d.notFound : undefined}
         body={missing ? d.notFoundBody : d.loadError}
         action={
-          <Link className="btn btn-primary" href={href(lang, '/account/orders')}>
+          <Button variant="primary" href={href(lang, '/account/orders')}>
             {d.back}
-          </Link>
+          </Button>
         }
       />
-    </div>
+    </AccountShell>
   );
 }

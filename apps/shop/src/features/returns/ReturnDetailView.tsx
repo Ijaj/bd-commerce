@@ -1,9 +1,11 @@
 import Link from 'next/link';
+import { CardBox, Icon, PageHead } from '~/components/ui';
+import { StatusPill } from '~/features/account/StatusPill';
 import { formatDateTime } from '~/features/orders/format';
 import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { formatPrice, localizeDigits } from '~/lib/format';
-import { returnSteps } from './logic';
+import { returnSteps, returnTone } from './logic';
 import s from './returns.module.css';
 import type { CustomerReturn } from './types';
 
@@ -12,53 +14,49 @@ export function ReturnDetailView({ lang, r }: { lang: Lang; r: CustomerReturn })
   const d = dict(lang).returns;
   const steps = returnSteps(r.status);
   return (
-    <div className={s.detail}>
-      <div className={s.detailHead}>
-        <div>
-          <h1 className="page-title">
-            {fmt(d.returnTitle, { no: localizeDigits(r.returnNo, lang) })}
-          </h1>
-          <p className={s.muted}>
-            <Link className="link" href={href(lang, `/account/orders/${r.orderNo}`)}>
+    <div className={s.stack}>
+      <PageHead
+        title={fmt(d.returnTitle, { no: localizeDigits(r.returnNo, lang) })}
+        sub={
+          <>
+            <Link className={s.headLink} href={href(lang, `/account/orders/${r.orderNo}`)}>
               {fmt(d.forOrder, { no: localizeDigits(r.orderNo, lang) })}
             </Link>{' '}
             · {fmt(d.requestedOn, { date: formatDateTime(r.requestedAt, lang) })}
-          </p>
+          </>
+        }
+        actions={<StatusPill tone={returnTone(r.status)}>{d.status[r.status]}</StatusPill>}
+      />
+
+      <CardBox title={d.progress}>
+        <div className={s.stack}>
+          <ol className={s.steps}>
+            {steps.map((st) => (
+              <li key={st.status} className={s[`step_${st.state}`]}>
+                <span className={s.dot} aria-hidden="true">
+                  {st.state === 'done' ? <Icon name="check" size={15} strokeWidth={2.2} /> : null}
+                </span>
+                <span>{d.status[st.status]}</span>
+                {st.state === 'current' ? (
+                  <span className="sr-only"> ({d.status[st.status]})</span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+          <p className={s.hint}>{d.statusHint[r.status]}</p>
+          {r.status === 'rejected' && r.rejectReason ? (
+            <p className={s.muted}>{fmt(d.rejectedReason, { text: r.rejectReason })}</p>
+          ) : null}
+          {r.fault ? <p className={s.muted}>{d.fault[r.fault]}</p> : null}
+          {r.returnShippingP > 0 ? (
+            <p className={s.muted}>
+              {fmt(d.shipping, { amount: formatPrice(r.returnShippingP, lang) })}
+            </p>
+          ) : null}
         </div>
-        <span className={`${s.badge} ${s[`st_${r.status}`] ?? ''}`}>{d.status[r.status]}</span>
-      </div>
+      </CardBox>
 
-      <section className={s.card} aria-labelledby="rt-prog">
-        <h2 id="rt-prog" className={s.cardTitle}>
-          {d.progress}
-        </h2>
-        <ol className={s.steps}>
-          {steps.map((st) => (
-            <li key={st.status} className={s[`step_${st.state}`]}>
-              <span className={s.dot} aria-hidden="true" />
-              <span>{d.status[st.status]}</span>
-              {st.state === 'current' ? (
-                <span className="sr-only"> ({d.status[st.status]})</span>
-              ) : null}
-            </li>
-          ))}
-        </ol>
-        <p>{d.statusHint[r.status]}</p>
-        {r.status === 'rejected' && r.rejectReason ? (
-          <p className={s.muted}>{fmt(d.rejectedReason, { text: r.rejectReason })}</p>
-        ) : null}
-        {r.fault ? <p className={s.muted}>{d.fault[r.fault]}</p> : null}
-        {r.returnShippingP > 0 ? (
-          <p className={s.muted}>
-            {fmt(d.shipping, { amount: formatPrice(r.returnShippingP, lang) })}
-          </p>
-        ) : null}
-      </section>
-
-      <section className={s.card} aria-labelledby="rt-items">
-        <h2 id="rt-items" className={s.cardTitle}>
-          {d.itemsTitle}
-        </h2>
+      <CardBox title={d.itemsTitle}>
         <ul className={s.items}>
           {r.items.map((it) => (
             <li key={it.orderItemId}>
@@ -71,13 +69,10 @@ export function ReturnDetailView({ lang, r }: { lang: Lang; r: CustomerReturn })
             </li>
           ))}
         </ul>
-      </section>
+      </CardBox>
 
       {r.refunds.length > 0 ? (
-        <section className={s.card} aria-labelledby="rt-ref">
-          <h2 id="rt-ref" className={s.cardTitle}>
-            {d.refundsTitle}
-          </h2>
+        <CardBox title={d.refundsTitle}>
           <ul className={s.items}>
             {r.refunds.map((f) => (
               <li key={f.id}>
@@ -88,14 +83,8 @@ export function ReturnDetailView({ lang, r }: { lang: Lang; r: CustomerReturn })
               </li>
             ))}
           </ul>
-        </section>
+        </CardBox>
       ) : null}
-
-      <p>
-        <Link className="link" href={href(lang, '/account/returns')}>
-          {d.back}
-        </Link>
-      </p>
     </div>
   );
 }

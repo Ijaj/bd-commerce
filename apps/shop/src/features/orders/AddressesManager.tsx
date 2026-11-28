@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useState } from 'react';
+import { Badge, Button, CardBox, Checkbox, Icon } from '~/components/ui';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { AddressFields } from '~/features/checkout/AddressFields';
@@ -140,8 +141,8 @@ export function AddressesManager({
 
   if (mode.kind !== 'list') {
     return (
-      <form className={s.formCard} onSubmit={save} noValidate>
-        <h2 className={s.cardTitle}>{mode.kind === 'new' ? d.addrNewTitle : d.addrEditTitle}</h2>
+      <CardBox title={mode.kind === 'new' ? d.addrNewTitle : d.addrEditTitle}>
+      <form className={s.form} onSubmit={save} noValidate>
         <AddressFields
           lang={lang}
           value={value}
@@ -151,40 +152,38 @@ export function AddressesManager({
           withLabel
         />
         {mode.kind === 'new' ? (
-          <label className={s.checkRow}>
-            <input
-              type="checkbox"
-              checked={makeDefault}
-              onChange={(e) => setMakeDefault(e.target.checked)}
-            />
-            {d.addrIsDefault}
-          </label>
+          <Checkbox
+            checked={makeDefault}
+            onChange={(e) => setMakeDefault(e.target.checked)}
+            label={d.addrIsDefault}
+          />
         ) : null}
         {problem ? <Notice kind="error">{problem}</Notice> : null}
         <div className={s.formActions}>
-          <button type="submit" className="btn btn-primary" disabled={busy !== null}>
+          <Button type="submit" variant="primary" disabled={busy !== null}>
             {busy === 'save' ? d.addrSaving : d.addrSave}
-          </button>
-          <button type="button" className="btn btn-ghost" onClick={() => setMode({ kind: 'list' })}>
+          </Button>
+          <Button variant="outline" onClick={() => setMode({ kind: 'list' })}>
             {d.addrCancel}
-          </button>
+          </Button>
         </div>
       </form>
+      </CardBox>
     );
   }
 
   return (
-    <div>
+    <div className={s.stack}>
       <div className={s.topRow}>
         <p className={s.muted}>{d.addrIntro}</p>
-        <button
-          type="button"
-          className="btn btn-primary"
+        <Button
+          variant="primary"
           disabled={list.length >= MAX}
+          iconLeft={<Icon name="plus" size={18} />}
           onClick={() => open({ kind: 'new' })}
         >
           {d.addrAdd}
-        </button>
+        </Button>
       </div>
       {list.length >= MAX ? <p className={s.muted}>{d.addrLimit}</p> : null}
       {problem ? <Notice kind="error">{problem}</Notice> : null}
@@ -194,10 +193,12 @@ export function AddressesManager({
         <ul className={s.addrGrid}>
           {list.map((a) => (
             <li key={a.id} className={`${s.addrCard} ${a.isDefault ? s.isDefault : ''}`}>
-              <span>
-                {a.label ? `${a.label} · ` : ''}
-                {a.name}
-                {a.isDefault ? <span className={s.badge}> {d.addrDefault}</span> : null}
+              <span className={s.addrHead}>
+                <b>
+                  {a.label ? `${a.label} · ` : ''}
+                  {a.name}
+                </b>
+                {a.isDefault ? <Badge tone="new">{d.addrDefault}</Badge> : null}
               </span>
               <span className={s.muted}>{a.phone}</span>
               <span>

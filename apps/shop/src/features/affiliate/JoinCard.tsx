@@ -8,6 +8,7 @@ import { formatNumber, formatPrice } from '~/lib/format';
 import s from './affiliate.module.css';
 import { bpToPercent } from './logic';
 import type { AffiliateMe } from './types';
+import { Button } from '~/components/ui';
 
 function validUrl(v: string): boolean {
   try {
@@ -146,9 +147,9 @@ export function JoinCard({
             error={errors.code}
           />
           {formError ? <Notice kind="error">{formError}</Notice> : null}
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <Button variant="primary" type="submit" disabled={busy}>
             {busy ? t.submitting : t.submit}
-          </button>
+          </Button>
         </form>
       </section>
       <section className={s.card} aria-labelledby="af-rules">

@@ -43,5 +43,11 @@ export const cartEn = {
   },
   freeMore: 'Add {amt} more for free delivery',
   loading: 'Loading your cart',
+  saveAmt: 'Save {amt}',
+  drawerTitle: 'Cart · {n}',
+  closeCart: 'Close cart',
+  viewCart: 'View cart',
+  subtotalN: 'Subtotal ({n} items)',
+  openCart: 'Open cart',
 };
 export type CartDict = typeof cartEn;

@@ -2,7 +2,9 @@
 import { toEnDigits } from '@bdc/i18n';
 import Link from 'next/link';
 import { useState } from 'react';
+import { Button, CardBox, Icon, PageHead } from '~/components/ui';
 import { Field, Notice } from '~/features/account/Field';
+import { orderTone, StatusPill } from '~/features/account/StatusPill';
 import { call, normalizePhone } from '~/features/account/lib';
 import { retryMinutes } from '~/features/checkout/errors';
 import { etaText } from '~/features/checkout/eta';
@@ -72,65 +74,86 @@ export function TrackForm({
 
   if (result) {
     const t = result;
+    const at = progressIndex(t.status);
     return (
-      <div className={s.trackWrap}>
-        <h1 className="page-title">{fmt(d.orderTitle, { no: localizeDigits(t.orderNo, lang) })}</h1>
-        <section className={s.card} aria-labelledby="tr-status">
-          <div className={s.detailHead}>
-            <h2 id="tr-status" className={s.cardTitle}>
-              {d.timeline}
-            </h2>
-            <span className={`${s.badge} ${s[`st_${t.status}`] ?? ''}`}>{d.status[t.status]}</span>
+      <div className={`${s.trackWrap} ${s.trackWide}`}>
+        <PageHead
+          title={fmt(d.orderTitle, { no: localizeDigits(t.orderNo, lang) })}
+          sub={fmt(d.trackPhoneOn, { phone: t.maskedPhone })}
+          actions={
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                setResult(null);
+                setCancelled(false);
+              }}
+            >
+              {d.trackAgain}
+            </Button>
+          }
+        />
+        <div className={s.trackGrid}>
+          <div className={s.stack}>
+            <CardBox>
+              <div className={s.stack}>
+                <div className={s.between}>
+                  <StatusPill tone={orderTone(t.status)}>{d.status[t.status]}</StatusPill>
+                  {t.status === 'processing' ? (
+                    <span className={s.muted}>
+                      {fmt(d.eta, { range: etaText(lang, t.etaMinDays, t.etaMaxDays) })}
+                    </span>
+                  ) : null}
+                </div>
+                {at > 0 ? (
+                  <ol className={s.hstep} aria-hidden="true">
+                    {[0, 1, 2, 3, 4].map((i) => (
+                      <li key={i} className={i < at ? s.stepDone : i === at ? s.stepNow : undefined} />
+                    ))}
+                  </ol>
+                ) : null}
+                {t.status === 'delivery_failed' ? <p className={s.muted}>{d.failedNote}</p> : null}
+                {t.status === 'failed' ? <p className={s.muted}>{d.failedFinal}</p> : null}
+                {t.status === 'on_hold' ? <p className={s.muted}>{d.holdNote}</p> : null}
+                {t.status === 'cancelled' && cancelled ? (
+                  <Notice kind="ok">{d.cancelDone}</Notice>
+                ) : null}
+              </div>
+            </CardBox>
+            <CardBox title={d.timeline}>
+              <Timeline lang={lang} steps={t.timeline} />
+            </CardBox>
+            <ShipmentCards lang={lang} shipments={t.shipments} />
           </div>
-          <Timeline lang={lang} steps={t.timeline} />
-          {t.status === 'processing' ? (
-            <p className={s.muted}>
-              {fmt(d.eta, { range: etaText(lang, t.etaMinDays, t.etaMaxDays) })}
-            </p>
-          ) : null}
-          {t.status === 'delivery_failed' ? <p className={s.muted}>{d.failedNote}</p> : null}
-          {t.status === 'failed' ? <p className={s.muted}>{d.failedFinal}</p> : null}
-          {t.status === 'on_hold' ? <p className={s.muted}>{d.holdNote}</p> : null}
-          {t.status === 'cancelled' && cancelled ? <Notice kind="ok">{d.cancelDone}</Notice> : null}
-        </section>
-        <ShipmentCards lang={lang} shipments={t.shipments} />
-        {t.canCancel ? (
-          <CancelOrder
-            lang={lang}
-            orderNo={t.orderNo}
-            phone={usedPhone}
-            onCancelled={(next) => {
-              setCancelled(true);
-              setResult(next);
-            }}
-          />
-        ) : null}
-        <dl className={s.trackFacts}>
-          <div className={s.row}>
-            <dt>{d.trackPlaced}</dt>
-            <dd>{formatDateTime(t.placedAt, lang)}</dd>
+          <div className={s.stack}>
+            <CardBox title={d.trackTotal}>
+              <dl className={s.facts}>
+                <div className={s.row}>
+                  <dt>{d.trackPlaced}</dt>
+                  <dd>{formatDateTime(t.placedAt, lang)}</dd>
+                </div>
+                <div className={s.row}>
+                  <dt>{d.trackItems}</dt>
+                  <dd>{localizeDigits(t.itemCount, lang)}</dd>
+                </div>
+                <div className={`${s.row} ${s.totalRow}`}>
+                  <dt>{d.trackTotal}</dt>
+                  <dd>{formatPrice(t.grandTotalP, lang)}</dd>
+                </div>
+              </dl>
+            </CardBox>
+            {t.canCancel ? (
+              <CancelOrder
+                lang={lang}
+                orderNo={t.orderNo}
+                phone={usedPhone}
+                onCancelled={(next) => {
+                  setCancelled(true);
+                  setResult(next);
+                }}
+              />
+            ) : null}
           </div>
-          <div className={s.row}>
-            <dt>{d.trackItems}</dt>
-            <dd>{localizeDigits(t.itemCount, lang)}</dd>
-          </div>
-          <div className={s.row}>
-            <dt>{d.trackTotal}</dt>
-            <dd>{formatPrice(t.grandTotalP, lang)}</dd>
-          </div>
-        </dl>
-        <p className={s.muted}>{fmt(d.trackPhoneOn, { phone: t.maskedPhone })}</p>
-        <div className={s.formActions}>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={() => {
-              setResult(null);
-              setCancelled(false);
-            }}
-          >
-            {d.trackAgain}
-          </button>
         </div>
       </div>
     );
@@ -138,40 +161,67 @@ export function TrackForm({
 
   return (
     <div className={s.trackWrap}>
-      <h1 className="page-title">{d.trackTitle}</h1>
-      <p className={s.muted}>{d.trackIntro}</p>
-      <form className={s.form} onSubmit={submit} noValidate>
-        <Field
-          label={d.trackOrderNo}
-          hint={d.trackOrderNoHint}
-          autoComplete="off"
-          autoCapitalize="characters"
-          value={orderNo}
-          error={errors.orderNo}
-          onChange={(e) => setOrderNo(e.target.value)}
-        />
-        <Field
-          label={d.trackPhone}
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          value={phone}
-          error={errors.phone}
-          onChange={(e) => setPhone(e.target.value)}
-        />
-        {problem ? <Notice kind="error">{problem}</Notice> : null}
-        <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
-          {busy ? d.trackSearching : d.trackButton}
-        </button>
-      </form>
+      <PageHead title={d.trackTitle} sub={d.trackIntro} />
+      <CardBox>
+        <form className={s.form} onSubmit={submit} noValidate>
+          <Field
+            label={d.trackOrderNo}
+            hint={d.trackOrderNoHint}
+            autoComplete="off"
+            autoCapitalize="characters"
+            value={orderNo}
+            error={errors.orderNo}
+            onChange={(e) => setOrderNo(e.target.value)}
+          />
+          <Field
+            label={d.trackPhone}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            value={phone}
+            error={errors.phone}
+            onChange={(e) => setPhone(e.target.value)}
+          />
+          {problem ? <Notice kind="error">{problem}</Notice> : null}
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            block
+            disabled={busy}
+            iconLeft={<Icon name="search" size={18} />}
+          >
+            {busy ? d.trackSearching : d.trackButton}
+          </Button>
+        </form>
+      </CardBox>
       {loggedIn ? null : (
         <p className={s.muted}>
           {d.trackLoginHint}{' '}
-          <Link className="link" href={href(lang, '/login')}>
+          <Link className={s.inlineLink} href={href(lang, '/login')}>
             {d.trackLogin}
           </Link>
         </p>
       )}
     </div>
   );
+}
+
+/** How many of the five progress bars are complete: 0 hides the bar (cancelled / failed). */
+function progressIndex(status: string): number {
+  switch (status) {
+    case 'pending_payment':
+    case 'processing':
+    case 'on_hold':
+      return 1;
+    case 'partially_shipped':
+      return 2;
+    case 'shipped':
+      return 3;
+    case 'delivered':
+    case 'completed':
+      return 5;
+    default:
+      return 0;
+  }
 }

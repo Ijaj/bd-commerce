@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Img } from '~/components/Img';
+import { Button, Input, Select } from '~/components/ui';
 import { Notice } from '~/features/account/Field';
 import { type ApiFail, call } from '~/features/account/lib';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -90,9 +91,8 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
                 <div className={s.lineFields}>
                   <div className={s.field}>
                     <label htmlFor={`${cid}-q`}>{d.qty}</label>
-                    <input
+                    <Input
                       id={`${cid}-q`}
-                      className="input"
                       type="number"
                       inputMode="numeric"
                       min={1}
@@ -110,9 +110,8 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
                   </div>
                   <div className={s.field}>
                     <label htmlFor={`${cid}-r`}>{d.reasonLabel}</label>
-                    <select
+                    <Select
                       id={`${cid}-r`}
-                      className="input"
                       value={l.reason}
                       onChange={(e) =>
                         patch(it.orderItemId, { reason: e.target.value as ReturnReason })
@@ -123,13 +122,12 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
                           {d.reasons[r]}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
                   <div className={`${s.field} ${s.wide}`}>
                     <label htmlFor={`${cid}-n`}>{d.noteLabel}</label>
-                    <input
+                    <Input
                       id={`${cid}-n`}
-                      className="input"
                       maxLength={500}
                       placeholder={d.notePlaceholder}
                       value={l.note}
@@ -144,9 +142,9 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
       </ul>
       {problem ? <Notice kind="error">{problem}</Notice> : null}
       <div className={s.actions}>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <Button type="submit" variant="primary" disabled={busy}>
           {busy ? d.sending : d.submit}
-        </button>
+        </Button>
       </div>
     </form>
   );
