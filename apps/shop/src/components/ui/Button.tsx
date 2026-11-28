@@ -32,8 +32,14 @@ type Common = {
   iconRight?: ReactNode;
   children?: ReactNode;
 };
-type AsButton = Common & { href?: undefined } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>;
-type AsLink = Common & { href: string } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children' | 'href'> & {
+type AsButton = Common & { href?: undefined } & Omit<
+    ButtonHTMLAttributes<HTMLButtonElement>,
+    'children'
+  >;
+type AsLink = Common & { href: string } & Omit<
+    AnchorHTMLAttributes<HTMLAnchorElement>,
+    'children' | 'href'
+  > & {
     disabled?: boolean;
   };
 export type ButtonProps = AsButton | AsLink;
@@ -100,7 +106,13 @@ export function Button(props: ButtonProps) {
   }
   const { type = 'button', disabled, ...b } = rest as AsButton;
   return (
-    <button {...b} type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined}>
+    <button
+      {...b}
+      type={type}
+      className={cls}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+    >
       {inner}
     </button>
   );
@@ -146,7 +158,13 @@ export function IconButton({
     );
   }
   return (
-    <button type="button" {...rest} className={cx(s.ibtn, className)} aria-label={label} title={label}>
+    <button
+      type="button"
+      {...rest}
+      className={cx(s.ibtn, className)}
+      aria-label={label}
+      title={label}
+    >
       {children}
       {bubble}
     </button>

@@ -91,7 +91,11 @@ export default async function RootLayout({
   const d = dict(lang);
 
   return (
-    <html lang={lang} className={`${bricolage.variable} ${inter.variable} ${hind.variable} ${anek.variable}`} suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={`${bricolage.variable} ${inter.variable} ${hind.variable} ${anek.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static constant, no user input */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

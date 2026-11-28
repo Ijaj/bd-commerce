@@ -1,0 +1,104 @@
+.crumbs {
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
+}
+.crumbs ol {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 4px;
+  border-radius: var(--bdc-r-xs);
+}
+.crumbs a:hover {
+  color: var(--bdc-ink);
+  text-decoration: underline;
+}
+.sep {
+  opacity: 0.6;
+}
+.current {
+  color: var(--bdc-ink);
+  font-weight: var(--bdc-w-semibold);
+  padding: 0 4px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.pager a,
+.pager span {
+  display: grid;
+  place-items: center;
+  min-width: var(--bdc-tap);
+  height: var(--bdc-tap);
+  padding: 0 6px;
+  border-radius: var(--bdc-r-md);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-ink-2);
+}
+.pager a:hover {
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink);
+}
+.pager .on {
+  background: var(--bdc-ink);
+  color: var(--bdc-bg);
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--bdc-space-3);
+  padding: var(--bdc-space-10) var(--bdc-space-6);
+  text-align: center;
+  border-radius: var(--bdc-r-xl);
+  background: var(--bdc-surface);
+  border: 1px dashed var(--bdc-line-strong);
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: var(--bdc-primary-soft);
+  color: var(--bdc-primary-ink);
+  margin-bottom: var(--bdc-space-2);
+}
+.art::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px dashed var(--bdc-line-strong);
+}
+.emptyT {
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-bold);
+  font-size: var(--bdc-fs-lg);
+}
+.emptyS {
+  max-width: 34ch;
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-ink-3);
+}

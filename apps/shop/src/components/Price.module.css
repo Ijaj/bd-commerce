@@ -1,43 +1,53 @@
-.row {
+.price {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 6px;
+  align-items: baseline;
+  column-gap: var(--bdc-space-2);
+  row-gap: 2px;
 }
-.price {
-  font-size: 17px;
-  color: var(--primary);
+.now {
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-bold);
+  font-size: var(--bdc-fs-md);
+  color: var(--bdc-ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
 }
-.old {
-  font-size: 12px;
-  color: var(--muted);
+.now.isSale {
+  color: var(--bdc-sale-ink);
+}
+.was {
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  font-variant-numeric: tabular-nums;
 }
 .off {
-  padding: 1px 7px 1px 5px;
-  background: var(--sale);
-  color: var(--on-sale);
-  font-size: 11px;
-  line-height: 1.5;
-  clip-path: polygon(0 0, 100% 0, calc(100% - 5px) 50%, 100% 100%, 0 100%);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-bold);
+  color: var(--bdc-sale-ink);
 }
-.sm .price {
-  font-size: 14px;
+.save {
+  flex-basis: 100%;
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-accent-ink);
+  font-weight: var(--bdc-w-semibold);
 }
-.lg .price {
-  font-size: 32px;
-  line-height: 1.1;
+.sm .now {
+  font-size: var(--bdc-fs-sm);
 }
-.lg .old {
-  font-size: 16px;
+.lg .now {
+  font-size: var(--bdc-fs-2xl);
+}
+.lg .was {
+  font-size: var(--bdc-fs-md);
 }
 .lg .off {
-  font-size: 13px;
+  font-size: var(--bdc-fs-sm);
 }
-@media (max-width: 640px) {
-  .md .price {
-    font-size: 14.5px;
-  }
-  .lg .price {
-    font-size: 26px;
+@media (min-width: 768px) {
+  .lg .now {
+    font-size: var(--bdc-fs-3xl);
   }
 }

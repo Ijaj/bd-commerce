@@ -121,10 +121,25 @@
   position: absolute;
   width: 36px;
   height: 8px;
-  background: radial-gradient(circle closest-side, var(--b-fg) 90%, transparent) 0 50% / 8px 8px repeat-x;
-  -webkit-mask: linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%);
-  mask: linear-gradient(90deg, #000 0 30%, transparent 30% 35%, #000 35% 65%, transparent 65% 70%, #000 70%);
-  animation: bdc-dots 1s steps(3) infinite;
+  background:
+    radial-gradient(circle closest-side, var(--b-fg) 90%, transparent) 0 50% / 8px 8px repeat-x;
+  -webkit-mask: linear-gradient(
+    90deg,
+    #000 0 30%,
+    transparent 30% 35%,
+    #000 35% 65%,
+    transparent 65% 70%,
+    #000 70%
+  );
+  mask: linear-gradient(
+    90deg,
+    #000 0 30%,
+    transparent 30% 35%,
+    #000 35% 65%,
+    transparent 65% 70%,
+    #000 70%
+  );
+  animation: dots 1s steps(3) infinite;
 }
 .isLoading .slot {
   visibility: hidden;
@@ -168,8 +183,36 @@
   box-shadow: 0 0 0 2px var(--bdc-surface);
 }
 .bumpA {
-  animation: bdc-bump-a var(--bdc-dur-4) var(--bdc-ease-spring);
+  animation: bumpA var(--bdc-dur-4) var(--bdc-ease-spring);
 }
 .bumpB {
-  animation: bdc-bump-b var(--bdc-dur-4) var(--bdc-ease-spring);
+  animation: bumpB var(--bdc-dur-4) var(--bdc-ease-spring);
+}
+
+@keyframes dots {
+  to {
+    -webkit-mask-position: 36px 0;
+  }
+}
+@keyframes bumpA {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes bumpB {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.45);
+  }
+  100% {
+    transform: scale(1);
+  }
 }

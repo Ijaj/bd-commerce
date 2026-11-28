@@ -51,14 +51,30 @@
   --bdc-focus-ring: #3d2fd0;
 
   /* image placeholder tints (bg, alt-view bg, glyph) */
-  --bdc-tint-indigo-bg: #ebe9ff; --bdc-tint-indigo-bg2: #dcd8ff; --bdc-tint-indigo-fg: #4b3fd8;
-  --bdc-tint-teal-bg: #ddf4f0;   --bdc-tint-teal-bg2: #c6ebe4;   --bdc-tint-teal-fg: #0f766e;
-  --bdc-tint-amber-bg: #fdf0d9;  --bdc-tint-amber-bg2: #fbe2b5;  --bdc-tint-amber-fg: #9a5306;
-  --bdc-tint-rose-bg: #fde6e7;   --bdc-tint-rose-bg2: #fbd0d3;   --bdc-tint-rose-fg: #b3243b;
-  --bdc-tint-sky-bg: #e2eefc;    --bdc-tint-sky-bg2: #cadffa;    --bdc-tint-sky-fg: #1d5fa8;
-  --bdc-tint-lime-bg: #e9f4dc;   --bdc-tint-lime-bg2: #d5eabd;   --bdc-tint-lime-fg: #4a7613;
-  --bdc-tint-violet-bg: #f2e7fb; --bdc-tint-violet-bg2: #e4d0f6; --bdc-tint-violet-fg: #7a34b3;
-  --bdc-tint-slate-bg: #ebecf2;  --bdc-tint-slate-bg2: #dadce6;  --bdc-tint-slate-fg: #4a4f66;
+  --bdc-tint-indigo-bg: #ebe9ff;
+  --bdc-tint-indigo-bg2: #dcd8ff;
+  --bdc-tint-indigo-fg: #4b3fd8;
+  --bdc-tint-teal-bg: #ddf4f0;
+  --bdc-tint-teal-bg2: #c6ebe4;
+  --bdc-tint-teal-fg: #0f766e;
+  --bdc-tint-amber-bg: #fdf0d9;
+  --bdc-tint-amber-bg2: #fbe2b5;
+  --bdc-tint-amber-fg: #9a5306;
+  --bdc-tint-rose-bg: #fde6e7;
+  --bdc-tint-rose-bg2: #fbd0d3;
+  --bdc-tint-rose-fg: #b3243b;
+  --bdc-tint-sky-bg: #e2eefc;
+  --bdc-tint-sky-bg2: #cadffa;
+  --bdc-tint-sky-fg: #1d5fa8;
+  --bdc-tint-lime-bg: #e9f4dc;
+  --bdc-tint-lime-bg2: #d5eabd;
+  --bdc-tint-lime-fg: #4a7613;
+  --bdc-tint-violet-bg: #f2e7fb;
+  --bdc-tint-violet-bg2: #e4d0f6;
+  --bdc-tint-violet-fg: #7a34b3;
+  --bdc-tint-slate-bg: #ebecf2;
+  --bdc-tint-slate-bg2: #dadce6;
+  --bdc-tint-slate-fg: #4a4f66;
 
   /* type */
   /* --font-* are injected on <html> by next/font in app/[lang]/layout.tsx */
@@ -182,14 +198,30 @@
 
   --bdc-focus-ring: #b3adff;
 
-  --bdc-tint-indigo-bg: #23204d; --bdc-tint-indigo-bg2: #2d2962; --bdc-tint-indigo-fg: #b0a9ff;
-  --bdc-tint-teal-bg: #12302d;   --bdc-tint-teal-bg2: #173e3a;   --bdc-tint-teal-fg: #5eead4;
-  --bdc-tint-amber-bg: #33260f;  --bdc-tint-amber-bg2: #433214;  --bdc-tint-amber-fg: #fbbf5c;
-  --bdc-tint-rose-bg: #3a1a22;   --bdc-tint-rose-bg2: #4a222c;   --bdc-tint-rose-fg: #fda4af;
-  --bdc-tint-sky-bg: #14273f;    --bdc-tint-sky-bg2: #1a3352;    --bdc-tint-sky-fg: #93c5fd;
-  --bdc-tint-lime-bg: #1e2c12;   --bdc-tint-lime-bg2: #273a17;   --bdc-tint-lime-fg: #bef264;
-  --bdc-tint-violet-bg: #2c1a3d; --bdc-tint-violet-bg2: #38214f; --bdc-tint-violet-fg: #d8b4fe;
-  --bdc-tint-slate-bg: #22243a;  --bdc-tint-slate-bg2: #2c2f48;  --bdc-tint-slate-fg: #c3c7da;
+  --bdc-tint-indigo-bg: #23204d;
+  --bdc-tint-indigo-bg2: #2d2962;
+  --bdc-tint-indigo-fg: #b0a9ff;
+  --bdc-tint-teal-bg: #12302d;
+  --bdc-tint-teal-bg2: #173e3a;
+  --bdc-tint-teal-fg: #5eead4;
+  --bdc-tint-amber-bg: #33260f;
+  --bdc-tint-amber-bg2: #433214;
+  --bdc-tint-amber-fg: #fbbf5c;
+  --bdc-tint-rose-bg: #3a1a22;
+  --bdc-tint-rose-bg2: #4a222c;
+  --bdc-tint-rose-fg: #fda4af;
+  --bdc-tint-sky-bg: #14273f;
+  --bdc-tint-sky-bg2: #1a3352;
+  --bdc-tint-sky-fg: #93c5fd;
+  --bdc-tint-lime-bg: #1e2c12;
+  --bdc-tint-lime-bg2: #273a17;
+  --bdc-tint-lime-fg: #bef264;
+  --bdc-tint-violet-bg: #2c1a3d;
+  --bdc-tint-violet-bg2: #38214f;
+  --bdc-tint-violet-fg: #d8b4fe;
+  --bdc-tint-slate-bg: #22243a;
+  --bdc-tint-slate-bg2: #2c2f48;
+  --bdc-tint-slate-fg: #c3c7da;
 
   --bdc-shadow-xs: 0 1px 2px rgb(0 0 0 / 0.4);
   --bdc-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 6px -2px rgb(0 0 0 / 0.4);
@@ -197,7 +229,6 @@
   --bdc-shadow-lg: 0 4px 10px rgb(0 0 0 / 0.35), 0 22px 44px -14px rgb(0 0 0 / 0.7);
   --bdc-shadow-pop: 0 10px 30px -8px rgb(164 157 255 / 0.4);
 }
-
 
 /* ---------- 1c. TOKENS : Bangla (lang="bn" on <html>) ---------- */
 :root:lang(bn) {

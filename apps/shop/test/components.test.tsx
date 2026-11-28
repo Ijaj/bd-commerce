@@ -72,6 +72,23 @@ describe('ProductCard', () => {
   });
 });
 
+describe('ProductCard v2', () => {
+  it('hides "sold" without real sales and shows no rating without reviews', () => {
+    render(<ProductCard product={{ ...card, soldCount: 0, ratingCount: 0 }} lang="en" />);
+    expect(screen.queryByText(/sold/)).not.toBeInTheDocument();
+    expect(screen.queryByText('4.5', { exact: false })).not.toBeInTheDocument();
+  });
+  it('shows the discount once, as a badge, and renders the heart slot', () => {
+    render(<ProductCard product={card} lang="en" heart={<button type="button">heart</button>} />);
+    expect(screen.getAllByText('-17%')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'heart' })).toBeInTheDocument();
+  });
+  it('shows no discount badge when not on sale', () => {
+    render(<ProductCard product={{ ...card, compareAtP: null, discountPct: null }} lang="en" />);
+    expect(screen.queryByText(/^-\d+%$/)).not.toBeInTheDocument();
+  });
+});
+
 describe('Img', () => {
   it('builds srcset, lazy by default, eager with priority', () => {
     const { rerender } = render(<Img image={img} sizes="100vw" />);

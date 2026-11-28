@@ -3,125 +3,134 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow: hidden;
-  background: var(--surface);
-  border: var(--card-bd);
-  border-radius: var(--r);
-  box-shadow: var(--sh-1);
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
   transition:
-    transform 0.18s,
-    box-shadow 0.18s,
-    border-color 0.18s;
+    transform var(--bdc-dur-3) var(--bdc-ease-out),
+    box-shadow var(--bdc-dur-3) var(--bdc-ease-out),
+    border-color var(--bdc-dur-3);
 }
 .card:hover {
-  transform: translateY(var(--lift));
-  box-shadow: var(--sh-2);
-  border-color: var(--primary);
+  transform: translateY(-4px);
+  box-shadow: var(--bdc-shadow-lg);
+  border-color: transparent;
 }
 .media {
   position: relative;
   display: block;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 1;
+  margin: 6px 6px 0;
+  border-radius: var(--bdc-r-md);
   overflow: hidden;
+  isolation: isolate;
+  background: var(--bdc-surface-2);
 }
-.media img {
+.media .img {
   height: 100%;
+  transition: transform var(--bdc-dur-4) var(--bdc-ease-out);
+}
+.card:hover .media .img {
+  transform: scale(1.05);
 }
 .badges {
   position: absolute;
-  left: 8px;
   top: 8px;
+  left: 8px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
 }
-.bdg {
-  padding: 2px 8px;
-  border-radius: var(--badge-r);
-  font-size: 11px;
-  line-height: 1.5;
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-:global(html[lang="bn"]) .bdg {
-  text-transform: none;
-  letter-spacing: 0;
-}
-.bNew {
-  background: var(--success);
-  color: var(--on-success);
-}
-.bPre {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-.bUp {
-  background: var(--text);
-  color: var(--bg);
-}
 .heart {
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 3;
+}
+.oosLabel {
+  position: absolute;
+  inset: auto 8px 8px;
   z-index: 2;
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: var(--bdc-r-sm);
+  background: var(--bdc-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-bold);
+  color: var(--bdc-ink);
+}
+.isOos .media .img {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+.isOos:hover .media .img {
+  transform: none;
+}
+.isOos .foot > :first-child {
+  opacity: 0.7;
 }
 .body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: var(--s2) var(--s3) var(--s3);
+  gap: 6px;
+  flex: 1;
+  padding: var(--bdc-space-3);
 }
 .title {
-  display: block;
+  font-family: var(--bdc-font-body);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-medium);
+  line-height: var(--bdc-lh-snug);
+  color: var(--bdc-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 13px;
+  min-height: calc(2em * var(--bdc-lh-snug));
 }
-.title:hover {
-  color: var(--primary);
+/* the whole card is one big link target */
+.title a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
 }
 .meta {
   display: flex;
   align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 11.5px;
+  gap: 8px;
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
 }
-.rate {
-  color: var(--text);
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--bdc-ink-2);
+  font-weight: var(--bdc-w-semibold);
 }
-.star {
-  color: var(--star);
+.rating svg {
+  color: var(--bdc-star);
+  fill: var(--bdc-star);
+  stroke: var(--bdc-star);
 }
-.oosLabel {
-  position: absolute;
-  inset: 0;
+.foot {
+  margin-top: auto;
   display: grid;
-  place-items: center;
-  background: var(--scrim);
+  gap: var(--bdc-space-2);
+  pointer-events: none;
 }
-.oosLabel span {
-  padding: 4px 12px;
-  border-radius: var(--badge-r);
-  background: var(--text);
-  color: var(--bg);
-  font-size: 12px;
-}
-.oos .media img {
-  filter: grayscale(1);
-  opacity: 0.55;
-}
-.oos .title {
-  color: var(--muted);
-}
-@media (max-width: 640px) {
-  .body {
-    padding: var(--s2);
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
   }
-  .title {
-    font-size: 12.5px;
+  .card:hover .media .img {
+    transform: none;
   }
 }
