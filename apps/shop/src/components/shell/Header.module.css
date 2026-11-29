@@ -46,8 +46,8 @@
   min-height: 48px;
 }
 .cats {
-  /* static: the mega panel anchors to the header, not to this wrapper */
-  position: static;
+  /* the mega card hangs from the "All categories" button, not across the whole header */
+  position: relative;
 }
 .catBtn {
   display: inline-flex;
@@ -91,19 +91,28 @@
 }
 .mega {
   position: absolute;
+  z-index: 40;
   left: 0;
-  right: 0;
-  top: 100%;
+  top: calc(100% + 10px);
+  width: min(880px, calc(100vw - 2 * var(--bdc-gutter)));
   background: var(--bdc-surface);
-  border-block: 1px solid var(--bdc-line);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
   box-shadow: var(--bdc-shadow-lg);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-4px);
+  transform: translateY(-6px);
+  transform-origin: top left;
   transition:
     opacity var(--bdc-dur-2) var(--bdc-ease-out),
     transform var(--bdc-dur-2) var(--bdc-ease-out),
     visibility 0s linear var(--bdc-dur-2);
+}
+/* invisible bridge over the gap so moving the pointer down does not close the card */
+.mega::before {
+  content: '';
+  position: absolute;
+  inset: -12px 0 100% 0;
 }
 .cats:hover .mega,
 .cats:focus-within .mega {

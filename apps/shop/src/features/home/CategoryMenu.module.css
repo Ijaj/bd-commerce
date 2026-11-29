@@ -1,19 +1,18 @@
 .in {
   position: relative;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: var(--bdc-space-6);
-  min-height: 320px;
-  padding-block: var(--bdc-space-6);
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 300px;
 }
 .top {
   display: grid;
   align-content: start;
   gap: 2px;
-  max-height: 60vh;
+  max-height: min(64vh, 560px);
   overflow-y: auto;
-  border-right: 1px solid var(--bdc-line);
-  padding-right: var(--bdc-space-4);
+  padding: var(--bdc-space-3);
+  border-radius: var(--bdc-r-lg) 0 0 var(--bdc-r-lg);
+  background: var(--bdc-surface-2);
 }
 .root {
   display: flex;
@@ -39,18 +38,19 @@
   min-width: 0;
 }
 .top li:hover > .root,
-.top li:focus-within > .root {
-  background: var(--bdc-primary-soft);
-  color: var(--bdc-primary-ink);
+.top li:focus-within > .root,
+.top:not(:hover):not(:focus-within) li:first-child > .root {
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  font-weight: var(--bdc-w-semibold);
+  box-shadow: var(--bdc-shadow-sm);
 }
 
 /* a root's panel sits in the right column; li is not positioned, so .in is the anchor */
 .panel {
   position: absolute;
-  top: var(--bdc-space-6);
-  bottom: var(--bdc-space-6);
-  left: calc(260px + var(--bdc-space-6) + var(--bdc-gutter));
-  right: var(--bdc-gutter);
+  inset: 0 0 0 236px;
+  padding: var(--bdc-space-5) var(--bdc-space-6);
   display: none;
   overflow-y: auto;
 }
@@ -79,17 +79,31 @@
   color: var(--bdc-primary-ink);
 }
 .cols {
-  columns: 3;
+  columns: 3 170px;
   column-gap: var(--bdc-space-6);
 }
 .col {
   break-inside: avoid;
   margin-bottom: var(--bdc-space-4);
 }
+/* L2 headings: a thick accent underline that grows to the full word on hover */
 .col h4 {
   margin-bottom: var(--bdc-space-2);
-  font-size: var(--bdc-fs-sm);
+  font-family: var(--bdc-font-display);
+  font-size: var(--bdc-fs-md);
   font-weight: var(--bdc-w-bold);
+}
+.col h4 a {
+  padding-bottom: 3px;
+  background: linear-gradient(var(--bdc-accent), var(--bdc-accent)) left bottom / 28px 3px
+    no-repeat;
+  transition:
+    background-size var(--bdc-dur-2) var(--bdc-ease-out),
+    color var(--bdc-dur-2);
+}
+.col h4 a:hover,
+.col h4 a:focus-visible {
+  background-size: 100% 3px;
 }
 .col li a {
   display: block;
@@ -110,4 +124,10 @@
   padding: 3px 0;
   font-size: var(--bdc-fs-xs);
   color: var(--bdc-ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col h4 a {
+    transition: none;
+  }
 }

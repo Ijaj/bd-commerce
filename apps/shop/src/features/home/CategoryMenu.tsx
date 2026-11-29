@@ -18,7 +18,7 @@ export function CategoryMenu({ tree, lang }: { tree: CategoryNode[]; lang: Lang 
   if (tree.length === 0) return null;
   const d = dict(lang);
   return (
-    <div className={`wrap ${s.in}`}>
+    <div className={s.in}>
       <ul className={s.top}>
         {tree.map((c) => (
           <li key={c.id}>
