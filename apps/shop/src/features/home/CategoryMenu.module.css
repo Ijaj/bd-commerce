@@ -95,8 +95,8 @@
 }
 .col h4 a {
   padding-bottom: 3px;
-  background: linear-gradient(var(--bdc-accent), var(--bdc-accent)) left bottom / 28px 3px
-    no-repeat;
+  background:
+    linear-gradient(var(--bdc-accent), var(--bdc-accent)) left bottom / 28px 3px no-repeat;
   transition:
     background-size var(--bdc-dur-2) var(--bdc-ease-out),
     color var(--bdc-dur-2);

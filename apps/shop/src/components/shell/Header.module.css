@@ -110,7 +110,7 @@
 }
 /* invisible bridge over the gap so moving the pointer down does not close the card */
 .mega::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: -12px 0 100% 0;
 }
