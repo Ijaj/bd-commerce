@@ -10,6 +10,8 @@
       "**",
       "!plan",
       "!mockup",
+      "!shop-v2",
+      "!**/*.md",
       "!**/.agents",
       "!**/src/generated",
       "!packages/api-client/src/schema.ts",

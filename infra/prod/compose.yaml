@@ -149,13 +149,19 @@ services:
       # service_started, not service_healthy: healthchecks run through `podman exec`, which is broken on
       # some rootless setups (they never turn healthy). The entrypoint retries migrations and the
       # restart policy covers the rest.
-      postgres: {condition: service_started}
-      redis: {condition: service_started}
-      garage: {condition: service_started}
-      mailpit: {condition: service_started}
+      postgres: { condition: service_started }
+      redis: { condition: service_started }
+      garage: { condition: service_started }
+      mailpit: { condition: service_started }
     environment: *api-env
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))",
+        ]
       <<: *node-health
 
   shop:
@@ -169,14 +175,20 @@ services:
         SITE_URL: ${PUBLIC_SCHEME:-https}://${BASE_DOMAIN:?}
     restart: unless-stopped
     depends_on:
-      api: {condition: service_started}
+      api: { condition: service_started }
     environment:
       API_URL: http://api:4000
       SITE_URL: ${PUBLIC_SCHEME:-https}://${BASE_DOMAIN}
       HOSTNAME: 0.0.0.0
       PORT: "3100"
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/').then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))"]
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3100/').then(r=>process.exit(r.status<500?0:1),()=>process.exit(1))",
+        ]
       <<: *node-health
 
   # Caddy: serves the admin/portal SPAs, routes every hostname and gets the HTTPS certificates.
