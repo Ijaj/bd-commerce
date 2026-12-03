@@ -40,7 +40,7 @@ export const en = {
     menu: 'Menu',
     dismissAnnouncement: 'Dismiss announcement',
     announcement: 'Announcement',
-    allCategories: 'All categories',
+    allCategories: 'Categories',
     categoriesNav: 'Categories',
     offers: 'Offers',
     flashSale: 'Flash sale',

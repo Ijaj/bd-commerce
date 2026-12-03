@@ -3,7 +3,6 @@ import { Suspense } from 'react';
 import { Reveal, SectionHead } from '~/components/ui';
 import { Carousel } from '~/features/home/Carousel';
 import { getHome } from '~/features/home/data';
-import { FeaturedCategories } from '~/features/home/FeaturedCategories';
 import { Feed, FeedSkeleton } from '~/features/home/Feed';
 import s from '~/features/home/Home.module.css';
 import { DEFAULT_ROW_EVERY, jsonLd } from '~/features/home/logic';
@@ -81,7 +80,6 @@ export default async function Page({ params }: LangProps) {
             />
           </section>
         ) : null}
-        <FeaturedCategories items={home?.featuredCategories ?? []} lang={lang} />
         <HomeFlashStrip lang={lang} />
         <Picks lang={lang} />
         <Reveal as="section" className={`wrap ${s.feed}`} aria-labelledby="h-feed">

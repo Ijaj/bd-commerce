@@ -43,7 +43,7 @@ export const bn: Dict = {
     menu: 'মেনু',
     dismissAnnouncement: 'ঘোষণা বন্ধ করুন',
     announcement: 'ঘোষণা',
-    allCategories: 'সব ক্যাটাগরি',
+    allCategories: 'ক্যাটাগরি',
     categoriesNav: 'ক্যাটাগরি',
     offers: 'অফার',
     flashSale: 'ফ্ল্যাশ সেল',
