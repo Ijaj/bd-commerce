@@ -114,7 +114,9 @@
   color: var(--t-fg);
   overflow: hidden;
   isolation: isolate;
-  transition: transform var(--bdc-dur-3) var(--bdc-ease-out), box-shadow var(--bdc-dur-3);
+  transition:
+    transform var(--bdc-dur-3) var(--bdc-ease-out),
+    box-shadow var(--bdc-dur-3);
 }
 .catTile:hover {
   transform: translateY(-3px);

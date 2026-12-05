@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ apiGet: vi.fn() }));
 
-vi.mock('~/lib/api', () => ({ apiGet: mocks.apiGet }));
+vi.mock('~/lib/api', () => ({ apiGet: mocks.apiGet, getSite: async () => null }));
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>

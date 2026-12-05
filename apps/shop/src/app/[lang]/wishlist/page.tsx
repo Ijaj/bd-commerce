@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import { Breadcrumb } from '~/components/Breadcrumb';
-import s from '~/features/browse/Page.module.css';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { WishlistGrid } from '~/features/account/WishlistGrid';
+import s from '~/features/browse/Page.module.css';
 import { dict } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { ApiHttpError, serverApi } from '~/lib/api';

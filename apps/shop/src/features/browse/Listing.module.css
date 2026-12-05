@@ -27,7 +27,9 @@
   box-shadow: var(--bdc-shadow-lg);
   transform: translateY(105%);
   visibility: hidden;
-  transition: transform var(--bdc-dur-4) var(--bdc-ease-out), visibility 0s var(--bdc-dur-4);
+  transition:
+    transform var(--bdc-dur-4) var(--bdc-ease-out),
+    visibility 0s var(--bdc-dur-4);
 }
 .sheetOpen {
   transform: none;
@@ -368,9 +370,9 @@ a.pg:hover {
     gap: var(--bdc-space-8);
   }
   .filters {
+    inset: auto;
     position: sticky;
     top: 150px;
-    inset: auto;
     z-index: auto;
     max-height: calc(100dvh - 170px);
     padding: 0;

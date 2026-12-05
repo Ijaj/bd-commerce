@@ -5,8 +5,8 @@ import { Icon } from '~/components/Icon';
 import { plainText } from '~/features/browse/seo';
 import { fetchPage } from '~/features/pages/data';
 import { pageBody, pageTitle } from '~/features/pages/logic';
-import { withToc } from '~/features/pages/toc';
 import s from '~/features/pages/pages.module.css';
+import { withToc } from '~/features/pages/toc';
 import { dict, fmt } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { getSite } from '~/lib/api';
@@ -58,10 +58,12 @@ export default async function Page({ params }: Props) {
         items={[{ label: d.common.home, href: href(lang, '/') }, { label: title }]}
       />
       <header className={s.head}>
-        <span className="bdc-badge bdc-badge--outline">{fmt(v.lastUpdated, { date: updated })}</span>
+        <span className="bdc-badge bdc-badge--outline">
+          {fmt(v.lastUpdated, { date: updated })}
+        </span>
         <h1 className={s.title}>{title}</h1>
       </header>
-      <div className={s.cms}>
+      <div className={toc.length > 1 ? s.cms : s.cmsOne}>
         {toc.length > 1 ? (
           <nav className={s.toc} aria-label={v.onThisPage}>
             <p>{v.onThisPage}</p>
@@ -71,9 +73,7 @@ export default async function Page({ params }: Props) {
               </a>
             ))}
           </nav>
-        ) : (
-          <span />
-        )}
+        ) : null}
         <article className={s.article}>
           {/* HTML is sanitized by the API (allow-list) before it is stored/served */}
           {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized server-side */}

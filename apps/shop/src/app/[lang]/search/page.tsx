@@ -30,7 +30,6 @@ export default async function Page({ params, searchParams }: Props) {
   const d = dict(lang);
   const crumbs = [{ label: d.common.home, href: href(lang, '/') }, { label: d.pages.search }];
 
-  const v = d.v2.listing;
   const head = (heading: string, sub?: string) => (
     <header className={s.pageTitle}>
       <h1 className={s.title}>{heading}</h1>
@@ -74,11 +73,16 @@ export default async function Page({ params, searchParams }: Props) {
   return (
     <div className={`bdc-wrap ${s.page}`}>
       <Breadcrumb lang={lang} items={crumbs} />
-      {head(heading, v.searchSub)}
+      {head(heading)}
       {data ? (
         <Listing lang={lang} path="/search" q={q} data={data} hiddenQ suggestions={suggestions} />
       ) : (
-        <EmptyState lang={lang} icon="search" title={d.browse.noResults} body={d.browse.noResultsBody} />
+        <EmptyState
+          lang={lang}
+          icon="search"
+          title={d.browse.noResults}
+          body={d.browse.noResultsBody}
+        />
       )}
     </div>
   );

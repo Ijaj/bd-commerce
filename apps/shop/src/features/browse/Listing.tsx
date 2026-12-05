@@ -8,8 +8,8 @@ import { formatNumber, localizeDigits } from '~/lib/format';
 import { FilterSheet } from './FilterSheet';
 import s from './Listing.module.css';
 import { Pagination } from './Pagination';
-import { ResultsView } from './ResultsView';
 import { type ListingQuery, toSearch } from './query';
+import { ResultsView } from './ResultsView';
 import { SortSelect } from './SortSelect';
 import { AVAILABILITY, type Listing as ListingData, SORTS } from './types';
 
@@ -230,8 +230,13 @@ export function Listing({
           <Group title={d.brand}>
             {brandsHead.map(brandRow)}
             {brandsRest.length > 0 ? (
-              <details className={s.moreBrands} open={brandsRest.some((b) => q.brand.includes(b.slug))}>
-                <summary>{fmt(v.moreBrands, { n: localizeDigits(brandsRest.length, lang) })}</summary>
+              <details
+                className={s.moreBrands}
+                open={brandsRest.some((b) => q.brand.includes(b.slug))}
+              >
+                <summary>
+                  {fmt(v.moreBrands, { n: localizeDigits(brandsRest.length, lang) })}
+                </summary>
                 {brandsRest.map(brandRow)}
               </details>
             ) : null}

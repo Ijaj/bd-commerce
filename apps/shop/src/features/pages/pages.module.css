@@ -24,6 +24,10 @@
   gap: var(--bdc-space-8);
   align-items: start;
 }
+.cmsOne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
 .toc {
   display: none;
 }

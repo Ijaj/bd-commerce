@@ -69,7 +69,10 @@
 .coupons :global(.sec-head) {
   margin: 0;
 }
-.coupons :global(.sec-head h2) {
+.coupons :global(.sec-head) h2 {
+  border-left: 0;
+  padding-left: 0;
+  text-transform: none;
   font-family: var(--bdc-font-display);
   font-weight: var(--bdc-w-bold);
   font-size: var(--bdc-fs-xl);
@@ -112,7 +115,7 @@
   flex-wrap: wrap;
   gap: var(--bdc-space-3);
 }
-.ftitle h2 {
+.fh2 {
   display: flex;
   align-items: center;
   gap: var(--bdc-space-2);
@@ -120,7 +123,7 @@
   font-weight: var(--bdc-w-black);
   font-size: var(--bdc-fs-xl);
 }
-.ftitle h2 svg {
+.fh2 svg {
   width: 24px;
   height: 24px;
   color: #ffb15c;

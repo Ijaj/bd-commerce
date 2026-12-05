@@ -55,7 +55,14 @@ export function ResultsView({
           </button>
         </span>
       </div>
-      <ProductGrid products={products} lang={lang} compact priorityCount={4} variant={view} withHearts />
+      <ProductGrid
+        products={products}
+        lang={lang}
+        compact
+        priorityCount={4}
+        variant={view}
+        withHearts
+      />
     </>
   );
 }

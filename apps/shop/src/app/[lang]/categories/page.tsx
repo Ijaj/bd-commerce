@@ -43,7 +43,12 @@ export default async function Page({ params }: LangProps) {
           {tree.map((root) => (
             <li key={root.id} className={`${s.catTile} bdc-tint-${tintFor(root.slug)}`}>
               {root.image ? (
-                <Img className={s.tileImg} image={root.image} alt="" sizes="(max-width: 767px) 50vw, 25vw" />
+                <Img
+                  className={s.tileImg}
+                  image={root.image}
+                  alt=""
+                  sizes="(max-width: 767px) 50vw, 25vw"
+                />
               ) : (
                 <span className={s.tileArt} aria-hidden="true">
                   <Icon name={categoryGlyph(root)} size={120} />

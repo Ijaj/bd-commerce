@@ -27,7 +27,7 @@ export function FlashSaleBlock({
     <section className={s.flash} aria-label={name}>
       <div className={s.fhead}>
         <div className={s.ftitle}>
-          <h2>
+          <h2 className={s.fh2}>
             <Icon name="bolt" size={24} />
             {name}
           </h2>
