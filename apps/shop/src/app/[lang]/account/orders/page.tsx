@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ErrorState } from '~/components/States';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
+import u from '~/features/account/ui.module.css';
 import { OrderList } from '~/features/orders/OrderList';
 import { dict } from '~/i18n';
 import { alternatesFor } from '~/i18n/routing';
@@ -30,14 +31,14 @@ export default async function Page({
     params: { query: { page: n } },
   });
   return (
-    <div className="wrap page">
+    <>
       <SessionSeed me={me} />
-      <h1 className="page-title">{d.listTitle}</h1>
+      <h1 className={u.title}>{d.listTitle}</h1>
       {r.response.ok && r.data ? (
         <OrderList lang={lang} data={r.data} basePath="/account/orders" />
       ) : (
         <ErrorState lang={lang} body={d.loadError} />
       )}
-    </div>
+    </>
   );
 }

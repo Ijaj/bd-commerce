@@ -29,26 +29,26 @@ export default async function Page({ params }: LangProps<{ returnNo: string }>) 
   });
   if (r.response.ok && r.data) {
     return (
-      <div className="wrap page">
+      <>
         <SessionSeed me={me} />
         <ReturnDetailView lang={lang} r={r.data} />
-      </div>
+      </>
     );
   }
   const missing = r.response.status === 404;
   return (
-    <div className="wrap page">
+    <>
       <SessionSeed me={me} />
       <ErrorState
         lang={lang}
         title={missing ? d.notFound : undefined}
         body={missing ? d.notFoundBody : d.loadError}
         action={
-          <Link className="btn btn-primary" href={href(lang, '/account/returns')}>
+          <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/account/returns')}>
             {d.back}
           </Link>
         }
       />
-    </div>
+    </>
   );
 }

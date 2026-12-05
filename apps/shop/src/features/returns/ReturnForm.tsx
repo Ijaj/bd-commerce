@@ -92,7 +92,7 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
                     <label htmlFor={`${cid}-q`}>{d.qty}</label>
                     <input
                       id={`${cid}-q`}
-                      className="input"
+                      className="bdc-input"
                       type="number"
                       inputMode="numeric"
                       min={1}
@@ -112,7 +112,7 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
                     <label htmlFor={`${cid}-r`}>{d.reasonLabel}</label>
                     <select
                       id={`${cid}-r`}
-                      className="input"
+                      className="bdc-input"
                       value={l.reason}
                       onChange={(e) =>
                         patch(it.orderItemId, { reason: e.target.value as ReturnReason })
@@ -129,7 +129,7 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
                     <label htmlFor={`${cid}-n`}>{d.noteLabel}</label>
                     <input
                       id={`${cid}-n`}
-                      className="input"
+                      className="bdc-input"
                       maxLength={500}
                       placeholder={d.notePlaceholder}
                       value={l.note}
@@ -144,7 +144,7 @@ export function ReturnForm({ lang, order }: { lang: Lang; order: OrderForReturn 
       </ul>
       {problem ? <Notice kind="error">{problem}</Notice> : null}
       <div className={s.actions}>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
           {busy ? d.sending : d.submit}
         </button>
       </div>

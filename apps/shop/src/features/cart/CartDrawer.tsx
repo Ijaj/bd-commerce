@@ -7,10 +7,10 @@ import { toast } from '~/components/v2/toast';
 import { dict, fmt, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { formatPrice, localizeDigits } from '~/lib/format';
+import s from './CartDrawer.module.css';
 import { CART_ADDED_EVENT, CART_DRAWER_EVENT, type CartAddedDetail } from './events';
 import { QtyStepper } from './QtyStepper';
 import { refreshCart, removeLine, setQty, useCart } from './store';
-import s from './CartDrawer.module.css';
 
 const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
@@ -54,9 +54,7 @@ export function CartDrawer({ lang }: { lang: Lang }) {
       } else {
         toast({
           tone: 'ok',
-          message: detail?.title
-            ? fmt(v.addedToastTitle, { title: detail.title })
-            : v.addedToast,
+          message: detail?.title ? fmt(v.addedToastTitle, { title: detail.title }) : v.addedToast,
           action: { label: v.viewCart, href: href(lang, '/cart') },
         });
       }
@@ -71,6 +69,7 @@ export function CartDrawer({ lang }: { lang: Lang }) {
     };
   }, [show, lang, v.addedToast, v.addedToastTitle, v.viewCart]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: only react to open/close
   useEffect(() => {
     if (!open) return;
     if (!cart) void refreshCart();
@@ -81,7 +80,6 @@ export function CartDrawer({ lang }: { lang: Lang }) {
       document.body.style.overflow = prev;
       returnTo.current?.focus?.();
     };
-    // biome-ignore lint/correctness/useExhaustiveDependencies: only react to open/close
   }, [open]);
 
   function onKeyDown(e: React.KeyboardEvent) {
@@ -120,7 +118,7 @@ export function CartDrawer({ lang }: { lang: Lang }) {
   const net = cart ? Math.max(cart.subtotalP - cart.discountP, 0) : 0;
 
   return (
-    <div onKeyDown={onKeyDown}>
+    <div>
       <div
         className={`bdc-overlay ${open ? 'is-open' : ''}`}
         onClick={close}
@@ -134,6 +132,7 @@ export function CartDrawer({ lang }: { lang: Lang }) {
         aria-modal="true"
         aria-label={v.drawerTitle}
         data-testid="cart-drawer"
+        onKeyDown={onKeyDown}
       >
         <div className="bdc-drawer__head">
           <b className={s.title}>
@@ -181,11 +180,7 @@ export function CartDrawer({ lang }: { lang: Lang }) {
                       <Img image={l.image} sizes="76px" alt="" tint={tintFor(l.slug)} />
                     </Link>
                     <div className={s.info}>
-                      <Link
-                        className={s.name}
-                        href={href(lang, `/p/${l.slug}`)}
-                        onClick={close}
-                      >
+                      <Link className={s.name} href={href(lang, `/p/${l.slug}`)} onClick={close}>
                         {title}
                       </Link>
                       {options ? <span className={s.sub}>{options}</span> : null}
@@ -267,7 +262,11 @@ export function CartDrawer({ lang }: { lang: Lang }) {
                   {v.viewCart}
                 </Link>
                 {blocked ? (
-                  <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/cart')} onClick={close}>
+                  <Link
+                    className="bdc-btn bdc-btn--primary"
+                    href={href(lang, '/cart')}
+                    onClick={close}
+                  >
                     {d.cart.blocked}
                   </Link>
                 ) : (

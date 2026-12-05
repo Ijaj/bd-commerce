@@ -20,7 +20,7 @@ export function LogoutButton({ lang }: { lang: Lang }) {
     router.refresh();
   }
   return (
-    <button type="button" className="btn btn-ghost" disabled={busy} onClick={logout}>
+    <button type="button" className="bdc-btn" disabled={busy} onClick={logout}>
       {dict(lang).account.logout}
     </button>
   );

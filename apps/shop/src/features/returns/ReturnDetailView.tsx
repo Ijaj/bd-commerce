@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import u from '~/features/account/ui.module.css';
 import { formatDateTime } from '~/features/orders/format';
 import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
@@ -19,7 +20,7 @@ export function ReturnDetailView({ lang, r }: { lang: Lang; r: CustomerReturn })
             {fmt(d.returnTitle, { no: localizeDigits(r.returnNo, lang) })}
           </h1>
           <p className={s.muted}>
-            <Link className="link" href={href(lang, `/account/orders/${r.orderNo}`)}>
+            <Link className={u.link} href={href(lang, `/account/orders/${r.orderNo}`)}>
               {fmt(d.forOrder, { no: localizeDigits(r.orderNo, lang) })}
             </Link>{' '}
             · {fmt(d.requestedOn, { date: formatDateTime(r.requestedAt, lang) })}
@@ -92,7 +93,7 @@ export function ReturnDetailView({ lang, r }: { lang: Lang; r: CustomerReturn })
       ) : null}
 
       <p>
-        <Link className="link" href={href(lang, '/account/returns')}>
+        <Link className={u.link} href={href(lang, '/account/returns')}>
           {d.back}
         </Link>
       </p>

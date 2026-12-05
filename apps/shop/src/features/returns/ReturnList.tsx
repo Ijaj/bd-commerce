@@ -16,7 +16,7 @@ export function ReturnList({ lang, data }: { lang: Lang; data: CustomerReturnLis
         title={d.listEmpty}
         body={d.listEmptyBody}
         action={
-          <Link className="btn btn-primary" href={href(lang, '/account/orders')}>
+          <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/account/orders')}>
             {d.viewOrders}
           </Link>
         }
@@ -54,7 +54,7 @@ export function ReturnList({ lang, data }: { lang: Lang; data: CustomerReturnLis
         <nav className={s.pager} aria-label={d.listTitle}>
           {data.page > 1 ? (
             <Link
-              className="btn btn-ghost btn-sm"
+              className="bdc-btn bdc-btn--sm"
               href={`${href(lang, '/account/returns')}?page=${data.page - 1}`}
             >
               {dict(lang).orders.prev}
@@ -70,7 +70,7 @@ export function ReturnList({ lang, data }: { lang: Lang; data: CustomerReturnLis
           </span>
           {data.page < pages ? (
             <Link
-              className="btn btn-ghost btn-sm"
+              className="bdc-btn bdc-btn--sm"
               href={`${href(lang, '/account/returns')}?page=${data.page + 1}`}
             >
               {dict(lang).orders.next}

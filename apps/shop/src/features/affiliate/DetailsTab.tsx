@@ -159,7 +159,7 @@ export function DetailsTab({
             </div>
           )}
           {msg ? <Notice kind={msg.kind}>{msg.text}</Notice> : null}
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
             {busy ? t.saving : t.save}
           </button>
         </form>

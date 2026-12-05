@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ErrorState } from '~/components/States';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
+import u from '~/features/account/ui.module.css';
 import { AffiliateView } from '~/features/affiliate/AffiliateView';
 import { dict } from '~/i18n';
 import { alternatesFor } from '~/i18n/routing';
@@ -23,14 +24,14 @@ export default async function Page({ params }: LangProps) {
   const { me, cookie } = await requireCustomer(lang, '/account/affiliate');
   const r = await serverApi({ cookie }).GET('/v1/customer/affiliate');
   return (
-    <div className="wrap page">
+    <>
       <SessionSeed me={me} />
-      <h1 className="page-title">{t.title}</h1>
+      <h1 className={u.title}>{t.title}</h1>
       {r.response.ok && r.data ? (
         <AffiliateView lang={lang} initial={r.data} />
       ) : (
         <ErrorState lang={lang} body={t.loadError} />
       )}
-    </div>
+    </>
   );
 }

@@ -1,10 +1,10 @@
-.drawer {
+.drawer:global(.bdc-drawer) {
   left: auto;
   right: 0;
   width: min(92vw, 420px);
   transform: translateX(102%);
 }
-.drawer:global(.is-open) {
+.drawer:global(.bdc-drawer.is-open) {
   transform: none;
 }
 .title {

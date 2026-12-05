@@ -65,7 +65,7 @@ export function ResetForm({ lang }: { lang: Lang }) {
     return (
       <div className={s.form}>
         <Notice kind="ok">{d.resetDone}</Notice>
-        <Link className="btn btn-primary" href={href(lang, '/login')}>
+        <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/login')}>
           {d.backToLogin}
         </Link>
       </div>
@@ -100,7 +100,7 @@ export function ResetForm({ lang }: { lang: Lang }) {
           autoComplete="new-password"
         />
         <div className={s.row}>
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
             {busy ? d.working : d.resetButton}
           </button>
           <button
@@ -140,7 +140,7 @@ export function ResetForm({ lang }: { lang: Lang }) {
         inputMode="tel"
         autoComplete="tel"
       />
-      <button type="submit" className="btn btn-primary" disabled={busy}>
+      <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
         {busy ? d.working : d.sendCode}
       </button>
     </form>

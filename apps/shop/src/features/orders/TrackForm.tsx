@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { Field, Notice } from '~/features/account/Field';
 import { call, normalizePhone } from '~/features/account/lib';
+import u from '~/features/account/ui.module.css';
 import { retryMinutes } from '~/features/checkout/errors';
 import { etaText } from '~/features/checkout/eta';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -123,7 +124,7 @@ export function TrackForm({
         <div className={s.formActions}>
           <button
             type="button"
-            className="btn btn-ghost"
+            className="bdc-btn"
             onClick={() => {
               setResult(null);
               setCancelled(false);
@@ -160,14 +161,14 @@ export function TrackForm({
           onChange={(e) => setPhone(e.target.value)}
         />
         {problem ? <Notice kind="error">{problem}</Notice> : null}
-        <button type="submit" className="btn btn-primary btn-block" disabled={busy}>
+        <button type="submit" className="bdc-btn bdc-btn--primary bdc-btn--block" disabled={busy}>
           {busy ? d.trackSearching : d.trackButton}
         </button>
       </form>
       {loggedIn ? null : (
         <p className={s.muted}>
           {d.trackLoginHint}{' '}
-          <Link className="link" href={href(lang, '/login')}>
+          <Link className={u.link} href={href(lang, '/login')}>
             {d.trackLogin}
           </Link>
         </p>

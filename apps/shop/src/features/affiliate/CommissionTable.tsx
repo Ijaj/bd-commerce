@@ -80,7 +80,7 @@ export function CommissionTable({
         <nav className={s.pager} aria-label={t.commissionsTitle}>
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
+            className="bdc-btn bdc-btn--sm"
             disabled={page <= 1}
             onClick={() => onPage(page - 1)}
           >
@@ -91,7 +91,7 @@ export function CommissionTable({
           </span>
           <button
             type="button"
-            className="btn btn-ghost btn-sm"
+            className="bdc-btn bdc-btn--sm"
             disabled={page >= pages}
             onClick={() => onPage(page + 1)}
           >

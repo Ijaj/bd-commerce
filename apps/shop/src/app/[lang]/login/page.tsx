@@ -5,6 +5,7 @@ import s from '~/features/account/account.module.css';
 import { LoginForm } from '~/features/account/LoginForm';
 import { safeNext } from '~/features/account/lib';
 import { getCustomer } from '~/features/account/server';
+import u from '~/features/account/ui.module.css';
 import { dict } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { type LangProps, routeParams } from '~/lib/lang';
@@ -36,7 +37,7 @@ export default async function Page({
         <LoginForm lang={lang} next={next} />
         <p className={s.foot}>
           {d.noAccount}{' '}
-          <Link className="link" href={`${href(lang, '/signup')}${qs}`}>
+          <Link className={u.link} href={`${href(lang, '/signup')}${qs}`}>
             {d.signupLink}
           </Link>
         </p>

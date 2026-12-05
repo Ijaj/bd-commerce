@@ -76,10 +76,7 @@ export function CartView({
     setError(d.updateError);
   }
 
-  const crumbs = [
-    { label: dict(lang).common.home, href: href(lang, '/') },
-    { label: d.title },
-  ];
+  const crumbs = [{ label: dict(lang).common.home, href: href(lang, '/') }, { label: d.title }];
   const ds = deliverySummary(site);
 
   if (!cart) {
@@ -177,7 +174,11 @@ export function CartView({
             </dl>
             {blocked ? (
               <>
-                <button type="button" className="bdc-btn bdc-btn--primary bdc-btn--lg bdc-btn--block" disabled>
+                <button
+                  type="button"
+                  className="bdc-btn bdc-btn--primary bdc-btn--lg bdc-btn--block"
+                  disabled
+                >
                   {d.checkout}
                 </button>
                 <p className={s.blocked} role="alert">

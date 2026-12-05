@@ -78,7 +78,7 @@ export function ProfileForm({ lang, me }: { lang: Lang; me: Me }) {
         </label>
         <select
           id="pref-lang"
-          className="input"
+          className="bdc-input"
           value={pref}
           onChange={(e) => setPref(e.target.value === 'bn' ? 'bn' : 'en')}
         >
@@ -87,7 +87,7 @@ export function ProfileForm({ lang, me }: { lang: Lang; me: Me }) {
         </select>
       </div>
       <div>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
           {busy ? d.working : d.saveProfile}
         </button>
       </div>

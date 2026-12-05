@@ -5,6 +5,7 @@ import { dict, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import type { CategoryNode } from '~/lib/types';
 import s from './CategoryMenu.module.css';
+import u from '~/features/account/ui.module.css';
 
 const url = (lang: Lang, c: CategoryNode) => href(lang, `/c/${c.slug}`);
 
@@ -29,7 +30,7 @@ export function CategoryMenu({ tree, lang }: { tree: CategoryNode[]; lang: Lang 
               <div className={s.fly}>
                 <div className={s.flyHead}>
                   <span>{pick(lang, c.nameEn, c.nameBn)}</span>
-                  <Link className="link" href={url(lang, c)}>
+                  <Link className={u.link} href={url(lang, c)}>
                     {dict(lang).common.viewAll}
                     <Icon name="chevR" size={14} />
                   </Link>

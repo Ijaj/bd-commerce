@@ -116,7 +116,7 @@ export function SignupForm({
           autoFocus
         />
         <div className={s.row}>
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
             {busy ? d.working : d.createButton}
           </button>
           <button
@@ -184,7 +184,7 @@ export function SignupForm({
         name="password"
         autoComplete="new-password"
       />
-      <button type="submit" className="btn btn-primary" disabled={busy}>
+      <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
         {busy ? d.working : otpRequired ? d.sendCode : d.createButton}
       </button>
     </form>

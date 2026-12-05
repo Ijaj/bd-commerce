@@ -28,7 +28,7 @@ export function LoadBox<T>({
     return (
       <div className={s.stateBox} role="alert">
         <p>{t.loadError}</p>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={reload}>
+        <button type="button" className="bdc-btn bdc-btn--sm" onClick={reload}>
           {t.retry}
         </button>
       </div>

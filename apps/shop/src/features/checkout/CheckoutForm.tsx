@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Breadcrumb } from '~/components/Breadcrumb';
+import { Icon } from '~/components/Icon';
 import { EmptyState } from '~/components/States';
 import { Field, Notice } from '~/features/account/Field';
 import { call, isEmail, normalizePhone } from '~/features/account/lib';
@@ -10,6 +12,7 @@ import type { Cart } from '~/features/cart/types';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { browserApi } from '~/lib/api-browser';
+import { formatPrice } from '~/lib/format';
 import type { Me } from '~/lib/types';
 import { AddressFields } from './AddressFields';
 import {
@@ -24,6 +27,7 @@ import { cartNoticeFor, checkoutError, rememberPlaced } from './errors';
 import { OtpBlock } from './OtpBlock';
 import { Summary } from './Summary';
 import type { Address, Quote } from './types';
+import u from '~/features/account/ui.module.css';
 
 type QuoteState =
   | { status: 'idle' }
@@ -119,14 +123,15 @@ export function CheckoutForm({
   if (!cart) return null;
   if (cart.items.length === 0) {
     return (
-      <div className="wrap page">
-        <h1 className="page-title">{d.title}</h1>
+      <div className={`bdc-wrap ${s.page}`}>
+        <h1 className={s.h1}>{d.title}</h1>
         <EmptyState
           lang={lang}
+          icon="cart"
           title={d.emptyTitle}
           body={d.emptyBody}
           action={
-            <Link className="btn btn-primary" href={href(lang, '/')}>
+            <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/')}>
               {d.toShop}
             </Link>
           }
@@ -251,9 +256,25 @@ export function CheckoutForm({
     router.replace(href(lang, `/order/${r.data.orderNo}`));
   }
 
+  const total = q?.grandTotalP ?? cart.subtotalP;
   return (
-    <div className="wrap page">
-      <h1 className="page-title">{d.title}</h1>
+    <div className={`bdc-wrap ${s.page}`}>
+      <StickyBodyFlag />
+      <Breadcrumb
+        lang={lang}
+        items={[
+          { label: dict(lang).common.home, href: href(lang, '/') },
+          { label: dict(lang).cart.title, href: href(lang, '/cart') },
+          { label: d.title },
+        ]}
+      />
+      <div className={s.head}>
+        <h1 className={s.h1}>{d.title}</h1>
+        <span className={s.secure}>
+          <Icon name="shield" size={16} className="bdc-ic bdc-ic--sm" />
+          {dict(lang).v2.cart.secure}
+        </span>
+      </div>
       <form className={s.layout} onSubmit={submit} noValidate>
         <div className={s.main}>
           <section className={s.card} aria-labelledby="co-contact">
@@ -274,7 +295,7 @@ export function CheckoutForm({
                 <p className={s.muted}>
                   {d.contactGuestIntro} {d.haveAccount}{' '}
                   <Link
-                    className="link"
+                    className={u.link}
                     href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, '/checkout'))}`}
                   >
                     {d.loginToFill}
@@ -414,36 +435,55 @@ export function CheckoutForm({
           </section>
         </div>
 
-        <Summary lang={lang} cart={cart} quote={q} quoting={quote.status === 'loading'}>
-          {cartBlocked || quoteProblem ? (
-            <p className={s.error} role="alert">
-              {quoteProblem ? d.problems[quoteProblem] : d.problems.CART_CHANGED}{' '}
-              <Link className="link" href={href(lang, '/cart')}>
-                {d.editCart}
-              </Link>
-            </p>
-          ) : null}
-          <div ref={errorRef} tabIndex={-1} className={s.errorBox}>
-            {formError ? <Notice kind="error">{formError}</Notice> : null}
-            {limitHit && !me ? (
-              <Link
-                className="link"
-                href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, '/checkout'))}`}
-              >
-                {d.loginToOrder}
-              </Link>
+        <div className={s.side}>
+          <Summary lang={lang} cart={cart} quote={q} quoting={quote.status === 'loading'}>
+            {cartBlocked || quoteProblem ? (
+              <p className={s.error} role="alert">
+                {quoteProblem ? d.problems[quoteProblem] : d.problems.CART_CHANGED}{' '}
+                <Link className={u.link} href={href(lang, '/cart')}>
+                  {d.editCart}
+                </Link>
+              </p>
             ) : null}
+            <div ref={errorRef} tabIndex={-1} className={s.errorBox}>
+              {formError ? <Notice kind="error">{formError}</Notice> : null}
+              {limitHit && !me ? (
+                <Link
+                  className={u.link}
+                  href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, '/checkout'))}`}
+                >
+                  {d.loginToOrder}
+                </Link>
+              ) : null}
+            </div>
+          </Summary>
+          <div className={s.placeBar}>
+            <span className={`${s.placeTotal} bdc-phone-only`}>
+              <span>{dict(lang).v2.cart.totalBar}</span>
+              <b>{formatPrice(total, lang)}</b>
+            </span>
+            <button
+              type="submit"
+              className={`bdc-btn bdc-btn--primary bdc-btn--lg ${s.placeBtn}`}
+              disabled={submitting || blocked}
+            >
+              {submitting ? d.placing : d.place}
+            </button>
+            <p className={s.placeHint}>{d.placeHint}</p>
           </div>
-          <button
-            type="submit"
-            className={`btn btn-primary btn-lg ${s.placeBtn}`}
-            disabled={submitting || blocked}
-          >
-            {submitting ? d.placing : d.place}
-          </button>
-          <p className={s.muted}>{d.placeHint}</p>
-        </Summary>
+        </div>
       </form>
     </div>
   );
+}
+
+/** Tells the bottom nav to hide: the place-order bar is sticky on phones (brief 4.9). */
+function StickyBodyFlag() {
+  useEffect(() => {
+    document.body.dataset.bdcSticky = '1';
+    return () => {
+      delete document.body.dataset.bdcSticky;
+    };
+  }, []);
+  return null;
 }

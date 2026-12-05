@@ -219,10 +219,20 @@
 .orow:last-child {
   border-bottom: 0;
 }
-.oroWList {
+.orowList {
   list-style: none;
   margin: 0;
   padding: 0;
+  overflow: hidden;
+}
+.orowList > li {
+  border-bottom: 1px solid var(--bdc-line);
+}
+.orowList > li:last-child {
+  border-bottom: 0;
+}
+.orowList .orow {
+  border-bottom: 0;
 }
 .orowId {
   font-family: ui-monospace, Menlo, monospace;
@@ -279,7 +289,7 @@
   color: var(--bdc-ink-3);
 }
 .status::before {
-  content: '';
+  content: "";
   width: 6px;
   height: 6px;
   flex: none;
@@ -477,7 +487,7 @@
   padding-bottom: 0;
 }
 .tlItem::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 15px;
   top: 32px;
@@ -514,7 +524,7 @@
   color: var(--bdc-on-primary);
 }
 .tlNow .tlDot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -6px;
   border-radius: 50%;
@@ -610,7 +620,7 @@
   isolation: isolate;
 }
 .referral::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: -40%;
   z-index: -1;
@@ -717,7 +727,7 @@
   padding: var(--bdc-space-12);
 }
 .authBrand::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: -40%;
   z-index: -1;
@@ -823,7 +833,7 @@
   border-color: var(--bdc-primary);
   box-shadow: 0 0 0 4px var(--bdc-primary-soft);
 }
-.otpBoxes input[data-filled='1'] {
+.otpBoxes input[data-filled="1"] {
   border-color: var(--bdc-primary);
   background: var(--bdc-primary-soft);
 }

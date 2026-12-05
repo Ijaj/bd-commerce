@@ -69,7 +69,7 @@ export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
                   <nav className={s.pager} aria-label={t.tabs.pay}>
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className="bdc-btn bdc-btn--sm"
                       disabled={page <= 1}
                       onClick={() => setPage(page - 1)}
                     >
@@ -83,7 +83,7 @@ export function PayoutsTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
                     </span>
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className="bdc-btn bdc-btn--sm"
                       disabled={page >= pages}
                       onClick={() => setPage(page + 1)}
                     >

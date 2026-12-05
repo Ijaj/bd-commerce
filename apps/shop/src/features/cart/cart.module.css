@@ -252,8 +252,8 @@
 .row dd.muted {
   font-size: var(--bdc-fs-xs);
 }
-.saveRow dd {
-  color: var(--bdc-accent-ink) !important;
+.row.saveRow dd {
+  color: var(--bdc-accent-ink);
 }
 .totalRow {
   display: flex;
@@ -302,7 +302,8 @@
   align-items: center;
   gap: var(--bdc-space-3);
   margin-inline: calc(-1 * var(--bdc-gutter));
-  padding: var(--bdc-space-3) var(--bdc-gutter) calc(var(--bdc-space-3) + env(safe-area-inset-bottom));
+  padding: var(--bdc-space-3) var(--bdc-gutter)
+    calc(var(--bdc-space-3) + env(safe-area-inset-bottom));
   background: var(--bdc-glass);
   -webkit-backdrop-filter: saturate(1.6) blur(14px);
   backdrop-filter: saturate(1.6) blur(14px);
