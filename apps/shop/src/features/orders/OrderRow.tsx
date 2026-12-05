@@ -21,7 +21,6 @@ export function OrderRow({
   basePath?: string;
 }) {
   const d = dict(lang).orders;
-  const more = o.itemCount - 1;
   return (
     <Link className={u.orow} href={href(lang, `${basePath}/${o.orderNo}`)}>
       <div>
@@ -33,17 +32,9 @@ export function OrderRow({
           <span className={u.thumb}>
             <Img image={o.firstImage} sizes="40px" alt="" />
           </span>
-          {more > 0 ? (
-            <span className={`${u.thumb} ${u.thumbMore}`}>
-              +{localizeDigits(more, lang)}
-              <span className="bdc-sr">
-                {' '}
-                {o.itemCount === 1
-                  ? d.item1
-                  : fmt(d.itemsN, { n: localizeDigits(o.itemCount, lang) })}
-              </span>
-            </span>
-          ) : null}
+          <span className={u.thumbLabel}>
+            {o.itemCount === 1 ? d.item1 : fmt(d.itemsN, { n: localizeDigits(o.itemCount, lang) })}
+          </span>
         </div>
       </div>
       <div className={u.orowRight}>

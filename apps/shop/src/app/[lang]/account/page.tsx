@@ -165,7 +165,9 @@ export default async function Page({ params }: LangProps) {
       <div className={u.cta2}>
         <section className={`${u.cardBox} ${u.cardPad} ${u.stack}`} aria-labelledby="acc-wallet">
           <div className={`${u.row} ${u.between}`}>
-            <b id="acc-wallet">{t.dash.couponWallet}</b>
+            <b className={u.b} id="acc-wallet">
+              {t.dash.couponWallet}
+            </b>
             <Link className={u.more} href={href(lang, '/account/coupons')}>
               {t.dash.viewAll}
             </Link>
@@ -190,7 +192,9 @@ export default async function Page({ params }: LangProps) {
         </section>
         <section className={`${u.cardBox} ${u.cardPad} ${u.stack}`} aria-labelledby="acc-prof">
           <div className={`${u.row} ${u.between}`}>
-            <b id="acc-prof">{t.dash.profileSection}</b>
+            <b className={u.b} id="acc-prof">
+              {t.dash.profileSection}
+            </b>
             <Link className={u.more} href={href(lang, '/account/profile')}>
               {d.profile}
             </Link>

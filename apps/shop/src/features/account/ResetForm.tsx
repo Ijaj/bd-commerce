@@ -7,6 +7,7 @@ import s from './account.module.css';
 import { customerApi } from './api';
 import { Field, Notice, PasswordField } from './Field';
 import { cleanCode, errorMessage, normalizePhone } from './lib';
+import { OtpField } from './OtpField';
 import { ResendRow } from './ResendRow';
 
 type Errs = Partial<Record<'phone' | 'password' | 'code', string>>;
@@ -77,17 +78,12 @@ export function ResetForm({ lang }: { lang: Lang }) {
       <form className={s.form} method="post" onSubmit={setNew} noValidate>
         <p className={s.intro}>{fmt(d.resetCodeIntro, { phone: sent.sentTo })}</p>
         {error ? <Notice kind="error">{error}</Notice> : null}
-        <Field
+        <OtpField
+          lang={lang}
           label={d.code}
-          className={s.code}
           error={errs.code}
           value={code}
           onChange={(e) => setCode(cleanCode(e.target.value))}
-          name="code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={12}
-          autoFocus
         />
         <PasswordField
           lang={lang}

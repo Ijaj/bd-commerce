@@ -6,6 +6,7 @@ import s from './account.module.css';
 import { customerApi } from './api';
 import { Field, Notice, PasswordField } from './Field';
 import { cleanCode, errorMessage, isEmail, normalizePhone } from './lib';
+import { OtpField } from './OtpField';
 import { ResendRow } from './ResendRow';
 import { setSessionMe } from './session';
 import { resetWishlist } from './wishlist-store';
@@ -102,18 +103,12 @@ export function SignupForm({
         <h2 className="sr-only">{d.codeTitle}</h2>
         <p className={s.intro}>{fmt(d.codeSent, { phone: sent.sentTo })}</p>
         {error ? <Notice kind="error">{error}</Notice> : null}
-        <Field
+        <OtpField
+          lang={lang}
           label={d.code}
-          className={s.code}
           error={errs.code}
           value={code}
           onChange={(e) => setCode(cleanCode(e.target.value))}
-          name="code"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={12}
-          // the code box is the only thing on this step; focusing it saves a tap
-          autoFocus
         />
         <div className={s.row}>
           <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>

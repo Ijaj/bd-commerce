@@ -164,7 +164,9 @@ export function OrderDetailView({
           </section>
 
           <section className={`${u.cardBox} ${u.cardPad} ${u.stackSm}`} aria-labelledby="od-ship">
-            <b id="od-ship">{d.shipTo}</b>
+            <b className={u.b} id="od-ship">
+              {d.shipTo}
+            </b>
             <address className={u.stackSm} style={{ fontStyle: 'normal' }}>
               <span>{o.shipTo.name}</span>
               <span>{o.shipTo.phone}</span>
@@ -183,7 +185,9 @@ export function OrderDetailView({
 
           {o.canCancel || canRequestReturn(ret) || wa ? (
             <section className={`${u.cardBox} ${u.cardPad} ${u.stackSm}`} aria-labelledby="od-help">
-              <b id="od-help">{t.changeTitle}</b>
+              <b className={u.b} id="od-help">
+                {t.changeTitle}
+              </b>
               {o.canCancel ? <p className={u.muted}>{t.changeBody}</p> : null}
               <div className={`${u.row} ${u.wrapRow}`}>
                 {canRequestReturn(ret) ? (
