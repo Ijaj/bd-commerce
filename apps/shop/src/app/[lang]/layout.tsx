@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Anek_Bangla, Bricolage_Grotesque, Hind_Siliguri, Inter } from 'next/font/google';
-import Script from 'next/script';
 import type { ReactNode } from 'react';
 import { AnnouncementBar } from '~/components/shell/AnnouncementBar';
 import { BottomNav } from '~/components/shell/BottomNav';
@@ -102,11 +101,11 @@ export default async function RootLayout({
 
   return (
     <html lang={lang} className={FONT_VARS} suppressHydrationWarning>
+      <head>
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static constant, no user input */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="bdc-root">
-        {/* beforeInteractive: emitted in <head> on the server, runs before first paint (no theme flash) */}
-        <Script id="bdc-theme" strategy="beforeInteractive">
-          {THEME_SCRIPT}
-        </Script>
         {site?.maintenance.enabled ? (
           <Maintenance lang={lang} site={site} />
         ) : (

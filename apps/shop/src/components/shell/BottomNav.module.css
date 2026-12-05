@@ -41,3 +41,7 @@
 :global(body[data-bdc-sticky]) .bnav {
   display: none;
 }
+/* the open menu drawer covers the nav completely (scrim alone left it visible beside the panel) */
+:global(body[data-bdc-menu]) .bnav {
+  visibility: hidden;
+}

@@ -63,9 +63,11 @@ export function MobileMenu({
     if (!open) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
+    document.body.dataset.bdcMenu = '1';
     closeBtn.current?.focus();
     return () => {
       document.body.style.overflow = prev;
+      delete document.body.dataset.bdcMenu;
       returnTo.current?.focus?.();
     };
   }, [open]);
