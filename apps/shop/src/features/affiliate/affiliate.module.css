@@ -1,12 +1,12 @@
 .wrap {
   display: flex;
   flex-direction: column;
-  gap: var(--s4);
+  gap: var(--bdc-space-4);
 }
 .tabs {
   display: flex;
   gap: 2px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--bdc-line);
   overflow-x: auto;
 }
 .tab {
@@ -16,23 +16,23 @@
   padding: 10px 14px;
   min-height: 44px;
   font: inherit;
-  color: var(--muted);
+  color: var(--bdc-ink-3);
   cursor: pointer;
   white-space: nowrap;
 }
 .tab[aria-selected="true"] {
-  color: var(--primary);
-  border-bottom-color: var(--primary);
+  color: var(--bdc-primary);
+  border-bottom-color: var(--bdc-primary);
 }
 .panel {
   display: flex;
   flex-direction: column;
-  gap: var(--s4);
+  gap: var(--bdc-space-4);
 }
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s3);
+  gap: var(--bdc-space-3);
 }
 @media (min-width: 720px) {
   .stats {
@@ -40,15 +40,15 @@
   }
 }
 .stat {
-  background: var(--surface);
-  border: var(--card-bd);
-  border-radius: var(--r);
-  box-shadow: var(--sh-1);
-  padding: var(--s3) var(--s4);
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-md);
+  box-shadow: var(--bdc-shadow-xs);
+  padding: var(--bdc-space-3) var(--bdc-space-4);
 }
 .statLabel {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--bdc-ink-3);
 }
 .statValue {
   font-size: 20px;
@@ -57,39 +57,39 @@
 }
 .statHint {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--bdc-ink-3);
 }
 .note {
-  border-left: 3px solid var(--success);
-  background: var(--surface-2);
-  padding: var(--s2) var(--s3);
-  border-radius: 0 var(--r) var(--r) 0;
+  border-left: 3px solid var(--bdc-accent-ink);
+  background: var(--bdc-surface-2);
+  padding: var(--bdc-space-2) var(--bdc-space-3);
+  border-radius: 0 var(--bdc-r-md) var(--bdc-r-md) 0;
   font-size: 13px;
   margin: 0;
 }
 .noteWarn {
-  border-left-color: var(--danger);
+  border-left-color: var(--bdc-sale);
 }
 .code {
   display: inline-block;
   font-family: ui-monospace, Menlo, monospace;
   font-weight: 700;
   letter-spacing: 0.06em;
-  background: var(--surface-2);
-  border: 1px dashed var(--primary);
-  color: var(--primary);
+  background: var(--bdc-surface-2);
+  border: 1px dashed var(--bdc-primary);
+  color: var(--bdc-primary);
   padding: 2px 10px;
-  border-radius: var(--r);
+  border-radius: var(--bdc-r-md);
 }
 .card {
-  background: var(--surface);
-  border: var(--card-bd);
-  border-radius: var(--r-lg);
-  box-shadow: var(--sh-1);
-  padding: var(--s4);
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
+  box-shadow: var(--bdc-shadow-xs);
+  padding: var(--bdc-space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--s3);
+  gap: var(--bdc-space-3);
 }
 .card h2,
 .card h3 {
@@ -98,7 +98,7 @@
 }
 .two {
   display: grid;
-  gap: var(--s4);
+  gap: var(--bdc-space-4);
   grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 860px) {
@@ -112,20 +112,20 @@
   display: block;
 }
 .barClicks {
-  fill: color-mix(in srgb, var(--primary) 55%, var(--surface));
+  fill: color-mix(in srgb, var(--bdc-primary) 55%, var(--bdc-surface));
 }
 .barOrders {
-  fill: var(--accent);
+  fill: var(--bdc-accent);
 }
 .axis {
-  fill: var(--muted);
+  fill: var(--bdc-ink-3);
   font-size: 10px;
 }
 .legend {
   display: flex;
-  gap: var(--s4);
+  gap: var(--bdc-space-4);
   font-size: 12px;
-  color: var(--muted);
+  color: var(--bdc-ink-3);
 }
 .dot {
   display: inline-block;
@@ -146,11 +146,11 @@
 .table td {
   text-align: left;
   padding: 8px 10px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--bdc-line);
   vertical-align: top;
 }
 .table th {
-  color: var(--muted);
+  color: var(--bdc-ink-3);
   font-weight: 400;
   white-space: nowrap;
 }
@@ -160,36 +160,36 @@
   white-space: nowrap;
 }
 .muted {
-  color: var(--muted);
+  color: var(--bdc-ink-3);
   font-size: 12px;
 }
 .badge {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: var(--badge-r);
-  background: var(--surface-2);
-  color: var(--text);
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink);
   font-size: 12px;
   white-space: nowrap;
 }
 .st_approved,
 .st_paid {
-  background: var(--success);
-  color: var(--on-success);
+  background: var(--bdc-accent-ink);
+  color: var(--bdc-on-accent);
 }
 .st_reversed {
-  background: var(--danger);
-  color: var(--on-sale);
+  background: var(--bdc-sale);
+  color: var(--bdc-on-sale);
 }
 .pager {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--s3);
+  gap: var(--bdc-space-3);
 }
 .linkRow {
   display: flex;
-  gap: var(--s2);
+  gap: var(--bdc-space-2);
   align-items: stretch;
 }
 .linkRow input {
@@ -203,16 +203,16 @@
 }
 .opt {
   display: flex;
-  gap: var(--s3);
+  gap: var(--bdc-space-3);
   align-items: flex-start;
-  border: 1px solid var(--border);
-  border-radius: var(--r);
-  padding: var(--s2) var(--s3);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-md);
+  padding: var(--bdc-space-2) var(--bdc-space-3);
   cursor: pointer;
 }
 .opt:has(input:checked) {
-  border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  border-color: var(--bdc-primary);
+  background: color-mix(in srgb, var(--bdc-primary) 8%, var(--bdc-surface));
 }
 .opt input {
   margin-top: 4px;
@@ -223,7 +223,7 @@
 }
 .grid {
   display: grid;
-  gap: var(--s3);
+  gap: var(--bdc-space-3);
   grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 560px) {
@@ -247,7 +247,7 @@
   font-size: 14px;
 }
 .kv dt {
-  color: var(--muted);
+  color: var(--bdc-ink-3);
 }
 .kv dd {
   margin: 0;
@@ -256,17 +256,17 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--s4);
+  gap: var(--bdc-space-4);
   max-width: 560px;
 }
 .stateBox {
-  padding: var(--s5) 0;
+  padding: var(--bdc-space-6) 0;
   text-align: center;
-  color: var(--muted);
+  color: var(--bdc-ink-3);
 }
 .dotClicks {
-  background: color-mix(in srgb, var(--primary) 55%, var(--surface));
+  background: color-mix(in srgb, var(--bdc-primary) 55%, var(--bdc-surface));
 }
 .dotOrders {
-  background: var(--accent);
+  background: var(--bdc-accent);
 }

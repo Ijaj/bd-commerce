@@ -3,6 +3,7 @@ import { type CartNotice, CartView } from '~/features/cart/CartView';
 import { cartCookie, getCart } from '~/features/cart/server';
 import { dict } from '~/i18n';
 import { alternatesFor } from '~/i18n/routing';
+import { getSite } from '~/lib/api';
 import { type LangProps, routeParams } from '~/lib/lang';
 
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> {
@@ -30,6 +31,8 @@ export default async function Page({
 }: LangProps & { searchParams: Promise<{ notice?: string }> }) {
   const { lang } = await routeParams(params);
   const { notice } = await searchParams;
-  const cart = await getCart(await cartCookie());
-  return <CartView lang={lang} initial={cart} notice={NOTICES.find((n) => n === notice)} />;
+  const [cart, site] = await Promise.all([getCart(await cartCookie()), getSite()]);
+  return (
+    <CartView lang={lang} initial={cart} site={site} notice={NOTICES.find((n) => n === notice)} />
+  );
 }

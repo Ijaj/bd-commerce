@@ -1,12 +1,13 @@
+import { Icon } from '~/components/Icon';
 import { ProductCard } from '~/components/ProductCard';
-import { dict, fmt, type Lang, pick } from '~/i18n';
-import { localizeDigits } from '~/lib/format';
-import { Countdown } from './Countdown';
-import { lowFlash } from './logic';
-import s from './promotions.module.css';
+import { Countdown } from '~/components/v2/Countdown';
+import { HScroll } from '~/components/v2/HScroll';
+import { WishlistHeart } from '~/features/account/WishlistHeart';
+import { dict, type Lang, pick } from '~/i18n';
+import s from './offers.module.css';
 import type { FlashSale } from './types';
 
-/** One flash sale: name, countdown (to end, or to start for upcoming) and its product cards. */
+/** One flash sale as a deep panel: name, LIVE dot + countdown (to end, or to start), flash cards. */
 export function FlashSaleBlock({
   sale,
   lang,
@@ -19,34 +20,44 @@ export function FlashSaleBlock({
   max?: number;
 }) {
   const t = dict(lang).promos;
+  const v = dict(lang).v2.listing;
   const name = pick(lang, sale.nameEn, sale.nameBn);
   const items = max ? sale.items.slice(0, max) : sale.items;
   return (
-    <section className={s.section} aria-label={name}>
-      <div className="sec-head">
-        <h2>{name}</h2>
-        <Countdown
-          endsAt={upcoming ? sale.startsAt : sale.endsAt}
-          lang={lang}
-          mode={upcoming ? 'starts' : 'ends'}
-        />
+    <section className={s.flash} aria-label={name}>
+      <div className={s.fhead}>
+        <div className={s.ftitle}>
+          <h2>
+            <Icon name="bolt" size={24} />
+            {name}
+          </h2>
+          {upcoming ? null : (
+            <span className="bdc-live">
+              <span className="bdc-live__dot" />
+              {v.flashLive}
+            </span>
+          )}
+        </div>
+        <div className={s.timer}>
+          <span>{upcoming ? v.startsIn : v.endsIn}</span>
+          <Countdown endsAt={upcoming ? sale.startsAt : sale.endsAt} lang={lang} size="lg" />
+        </div>
       </div>
-      <ul className={s.cards}>
-        {items.map((it) => (
-          <li key={it.variantId}>
+      <div className={s.frow}>
+        <HScroll ariaLabel={name} lang={lang} itemWidth="card">
+          {items.map((it) => (
             <ProductCard
+              key={it.variantId}
               product={it.productCard}
               lang={lang}
-              sizes="(max-width: 640px) 50vw, 200px"
+              sizes="(max-width: 767px) 44vw, 200px"
+              flash={upcoming ? null : { remaining: it.remaining, qtyLimit: it.qtyLimit }}
+              heart={<WishlistHeart productId={it.productCard.id} lang={lang} />}
             />
-            {!upcoming && lowFlash(it.remaining) ? (
-              <p className={s.flashLow}>
-                {fmt(t.offers.leftOf, { n: localizeDigits(it.remaining, lang) })}
-              </p>
-            ) : null}
-          </li>
-        ))}
-      </ul>
+          ))}
+        </HScroll>
+      </div>
+      {upcoming ? null : <span className="bdc-sr">{t.offers.flashTitle}</span>}
     </section>
   );
 }
