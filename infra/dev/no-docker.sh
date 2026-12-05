@@ -19,7 +19,8 @@ setup() {
   up_db
   su postgres -c "psql -qc \"CREATE ROLE bdc LOGIN SUPERUSER PASSWORD 'bdc_dev'\"" 2>/dev/null || true
   for d in bdc bdc_test; do su postgres -c "psql -qc 'CREATE DATABASE $d OWNER bdc'" 2>/dev/null || true; done
-  for d in bdc bdc_test; do
+  # template1 too, so test DBs created later by test/global-setup.ts inherit the shim.
+  for d in template1 bdc bdc_test; do
     psql "postgresql://bdc:bdc_dev@localhost:5432/$d" -q <<'SQL'
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 DO $$ BEGIN

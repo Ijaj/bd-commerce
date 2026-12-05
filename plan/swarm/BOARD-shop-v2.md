@@ -11,3 +11,9 @@ Dev stack in the cloud container (no Docker): `/tmp/claude-0/s/568791488804/scra
 
 ### #3 LEAD FYI 2026-12-05 17:20
 No-Docker dev stack is now in the repo: `infra/dev/no-docker.sh setup|start|stop|status` (logs in `/tmp/bdc-logs`). Use it instead of the scratchpad script from #2 when there is no Docker/Podman. Agents still never start/stop the shared servers; only the lead runs this.
+
+### #4 S START 2026-12-05 18:00
+Agent S (shell) starting: layout, announcement/utility bar, header, search, mega menu, mobile drawer, bottom nav, footer.
+
+### #4 H START 2026-12-05 18:00
+Agent H starting the home page (hero, trust, rail, flash, tabs, brands, bento, recent, feed, CTA).
