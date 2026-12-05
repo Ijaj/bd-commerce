@@ -7,6 +7,7 @@ import { Icon } from '~/components/Icon';
 import { EmptyState } from '~/components/States';
 import { Field, Notice } from '~/features/account/Field';
 import { call, isEmail, normalizePhone } from '~/features/account/lib';
+import u from '~/features/account/ui.module.css';
 import { clearLocalCart, setCart, useCart } from '~/features/cart/store';
 import type { Cart } from '~/features/cart/types';
 import { dict, type Lang } from '~/i18n';
@@ -27,7 +28,6 @@ import { cartNoticeFor, checkoutError, rememberPlaced } from './errors';
 import { OtpBlock } from './OtpBlock';
 import { Summary } from './Summary';
 import type { Address, Quote } from './types';
-import u from '~/features/account/ui.module.css';
 
 type QuoteState =
   | { status: 'idle' }

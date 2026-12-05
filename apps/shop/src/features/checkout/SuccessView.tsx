@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Icon } from '~/components/Icon';
 import { toast } from '~/components/v2/toast';
+import u from '~/features/account/ui.module.css';
 import { DiscountList } from '~/features/promotions/DiscountList';
 import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
@@ -10,7 +11,6 @@ import { formatPrice } from '~/lib/format';
 import s from './checkout.module.css';
 import { type PlacedOrder, recallPlaced } from './errors';
 import { etaText } from './eta';
-import u from '~/features/account/ui.module.css';
 
 /**
  * Thank-you page. Logged-in customers get the order from the API (`server`); a guest cannot, so

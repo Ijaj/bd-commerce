@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Icon } from '~/components/Icon';
 import { Img, tintFor } from '~/components/Img';
+import u from '~/features/account/ui.module.css';
 import type { Cart } from '~/features/cart/types';
 import { rejectText } from '~/features/promotions/logic';
 import { dict, fmt, type Lang, pick } from '~/i18n';
@@ -11,7 +12,6 @@ import { formatPrice, localizeDigits } from '~/lib/format';
 import s from './checkout.module.css';
 import { etaText } from './eta';
 import type { Quote } from './types';
-import u from '~/features/account/ui.module.css';
 
 /** Order summary: items, money breakdown from the live quote, then the action (place button). */
 export function Summary({
