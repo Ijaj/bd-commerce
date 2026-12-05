@@ -5,6 +5,13 @@ import { checkoutEn } from '~/features/checkout/strings.en';
 import { ordersEn } from '~/features/orders/strings.en';
 import { promosEn } from '~/features/promotions/strings.en';
 import { returnsEn } from '~/features/returns/strings.en';
+import { accountV2En } from '~/features/v2strings/account.en';
+import { cardV2En } from '~/features/v2strings/card.en';
+import { cartV2En } from '~/features/v2strings/cart.en';
+import { homeV2En } from '~/features/v2strings/home.en';
+import { listingV2En } from '~/features/v2strings/listing.en';
+import { productV2En } from '~/features/v2strings/product.en';
+import { shellV2En } from '~/features/v2strings/shell.en';
 /** English UI strings. Add keys by area; bn.ts must have the same shape (type-checked). */
 export const en = {
   shopName: 'ShopName',
@@ -203,6 +210,15 @@ export const en = {
   promos: promosEn,
   affiliate: affiliateEn,
   returns: returnsEn,
+  v2: {
+    shell: shellV2En,
+    card: cardV2En,
+    home: homeV2En,
+    product: productV2En,
+    listing: listingV2En,
+    cart: cartV2En,
+    account: accountV2En,
+  },
 };
 
 export type Dict = typeof en;

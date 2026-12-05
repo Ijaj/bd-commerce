@@ -5,6 +5,13 @@ import { checkoutBn } from '~/features/checkout/strings.bn';
 import { ordersBn } from '~/features/orders/strings.bn';
 import { promosBn } from '~/features/promotions/strings.bn';
 import { returnsBn } from '~/features/returns/strings.bn';
+import { accountV2Bn } from '~/features/v2strings/account.bn';
+import { cardV2Bn } from '~/features/v2strings/card.bn';
+import { cartV2Bn } from '~/features/v2strings/cart.bn';
+import { homeV2Bn } from '~/features/v2strings/home.bn';
+import { listingV2Bn } from '~/features/v2strings/listing.bn';
+import { productV2Bn } from '~/features/v2strings/product.bn';
+import { shellV2Bn } from '~/features/v2strings/shell.bn';
 import type { Dict } from './en';
 
 /** Bangla UI strings. Same shape as en.ts. */
@@ -198,4 +205,13 @@ export const bn: Dict = {
   promos: promosBn,
   affiliate: affiliateBn,
   returns: returnsBn,
+  v2: {
+    shell: shellV2Bn,
+    card: cardV2Bn,
+    home: homeV2Bn,
+    product: productV2Bn,
+    listing: listingV2Bn,
+    cart: cartV2Bn,
+    account: accountV2Bn,
+  },
 };

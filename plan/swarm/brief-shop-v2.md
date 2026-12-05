@@ -74,8 +74,18 @@ Existing feature strings files (`features/*/strings.{en,bn}.ts`) belong to the o
 - Wherever a board says `data-mantine-color-scheme`, the shop uses `html[data-theme]` (set by the existing theme script/cookie `bdc_theme`). Don't add the Mantine attribute.
 
 ### 4.2 Global primitives (`styles/v2/primitives.css`, imported in layout)
-Ported from `bdc.css` sections 2–8, 11, 12 (only `.bdc-wrap`, `.bdc-sechead*`, tint helpers `.bdc-tint-*`), 14, 21, 23, 25, 26, with the same selector mapping. Class names exactly as in `bdc.css`; use them by name:
-`bdc-wrap`, `bdc-mob`, `bdc-desk`, `bdc-sr` (visually hidden), `bdc-btn` + `--primary|--accent|--ghost|--outline|--sale|--lg|--sm|--block`, `bdc-ibtn` (+`__badge`, `__label`), `bdc-input`, `bdc-field`, `bdc-switch`, `bdc-seg` (+`__ind`), `bdc-chip` (+`is-active`), `bdc-swatches`, `bdc-pills`, `bdc-badge` + `--sale|--flash|--new|--pre|--up|--oos`, `bdc-live` (+`__dot`), `bdc-price` (+`__now|__was|__save|__pct`), `bdc-cd` (+`__d|__sep`), `bdc-overlay`, `bdc-drawer` (+`__head|__sec|__h`), `bdc-sheet`, `bdc-sechead` (+`__title|__eyebrow|__link`), `bdc-skel`, `bdc-crumbs`, `bdc-pager`, `bdc-empty`, `bdc-reveal`, `bdc-reveal-kids`, keyframes (`bdc-shimmer`, `bdc-pop`, `bdc-bump`, `bdc-pulse`, `bdc-fadeup`, `bdc-slide-in`, `bdc-sheet-up`). Check the file for exact modifier names before use. C owns fixes to this file after L0; others report issues on the board.
+Generated from `bdc.css` sections 2–8, 11, 12 (section basics + tint helpers only), 14, 21, 23, the primitive rules of 24, and 25–26 (script: same mapping as tokens). Class names exactly as in `bdc.css`; use them by name. Full list (grep the file for details):
+- layout/util: `bdc-root` (on `<body>`), `bdc-wrap`, `bdc-main`, `bdc-desk` (≥ 1100 px only), `bdc-mob` (< 1100 px only), `bdc-tab-up` (≥ 768 px only), `bdc-phone-only`, `bdc-sr`, `bdc-ic` (+`--sm|--lg`, for inline SVG), `bdc-num`, `bdc-hscroll`, `bdc-more`, `bdc-sechead` (+`__title|__sub`), `bdc-tint-{indigo,teal,amber,rose,sky,lime,violet,slate}` (set `--t-bg|--t-bg2|--t-fg`)
+- buttons: `bdc-btn` + `--primary|--accent|--sale|--ghost|--soft|--light|--on-deep|--lg|--sm|--block|--icon`; `bdc-ibtn` (+`__badge|__label`)
+- forms: `bdc-input`, `bdc-select`, `bdc-field`, `bdc-label`, `bdc-hint`, `bdc-check`, `bdc-ingroup` (+`__pre`), `bdc-otp`, `bdc-switch`, `bdc-lang` (+`--deep`)
+- chips etc.: `bdc-chip` (+`--coupon|--remove`, state `is-active`), `bdc-swatches`/`bdc-swatch`, `bdc-pills`/`bdc-pill`
+- badges: `bdc-badge` + `--sale|--flash|--new|--pre|--up|--oos|--cod|--warn|--outline`; `bdc-live` (+`__dot`)
+- price: `bdc-price` (+`--lg`, `__now|__was|__off|__save`)
+- countdown: `bdc-cd` (+`--mini|--light`, `__unit|__num|__d|__sep|__lbl`; digit tick classes `is-tick-a|is-tick-b`)
+- overlays: `bdc-overlay`, `bdc-drawer` (+`__head|__sec|__h|__prefs`), `bdc-sheet` (+`__grab|__head|__foot`), `bdc-tree` (+`__icon`)
+- states: `bdc-skel` (+`--media|--line|--btn`), `bdc-crumbs`, `bdc-pager`, `bdc-empty` (+`__art|__t|__s`), `bdc-loadmore` (+`__count|__track`)
+- motion: `bdc-reveal`, `bdc-reveal-kids` (CSS scroll-driven, progressive); keyframes `bdc-fade-up`, `bdc-shimmer`, `bdc-marquee`, `bdc-mesh`, `bdc-fill`, `bdc-ping`, `bdc-tick-a|b`, `bdc-bump-a|b`, `bdc-heart-pop`, `bdc-burst`, `bdc-morph`, `bdc-toast-in`, `bdc-grow`, `bdc-dots`, `bdc-condense`, `bdc-logo-shrink`. Reduced-motion block included.
+C owns fixes to this file after L0; others report issues on the board.
 
 ### 4.3 Component sections left for agents to port into CSS Modules
 `bdc.css` §9 announcement, §10 header/nav/mega → **S**; §13 product card (+list, compact), §20 toast → **C**; §12 hero, trust, rail, flash, stock bar, bento, tabs, §15 marquee, §16 promo split, §17 CTA → **H** (tabs/stock bar styles live in C's components; H only lays out); §18 footer, §19 bottom nav → **S**; §19 buy bar, §22 product page → **P**; second part listing, offers, CMS, states → **L**; cart, checkout, success → **K**; tracking timeline, account, auth → **A**. §27 (spec-sheet layout) is canvas-only: don't port.
@@ -84,7 +94,8 @@ Ported from `bdc.css` sections 2–8, 11, 12 (only `.bdc-wrap`, `.bdc-sechead*`,
 Import from `~/components/v2/<Name>`. Signatures are the contract; C fills the implementation and may add optional props but never removes or renames.
 
 ```ts
-// Reveal.tsx ('use client'): IntersectionObserver adds `is-in` once (threshold 0.12); stagger = children delay 60 ms each.
+// Reveal.tsx (server component): applies `bdc-reveal` (or `bdc-reveal-kids` with stagger). v2 reveal is pure CSS
+// (`animation-timeline: view()`, progressive enhancement, off under reduced motion): no JS, no `is-in` class.
 export function Reveal(p: { as?: 'section' | 'div' | 'ul'; stagger?: boolean; className?: string; id?: string;
   'aria-label'?: string; 'aria-labelledby'?: string; children: ReactNode }): JSX.Element
 // Skeleton.tsx (server-safe)
@@ -113,6 +124,7 @@ export function Toaster(p: { lang: Lang }): JSX.Element
 // TrustItems.tsx (server-safe): the 4 assurances (COD, delivery, returns, genuine) with icons; used by H (strip),
 // P (assurance row), K (cart note), S (footer). Delivery line uses lib/site.ts deliverySummary when available.
 export function TrustItems(p: { lang: Lang; site: SiteStatus | null; layout: 'strip' | 'row' | 'list' }): JSX.Element
+// (the L0 stub already has the final EN/BN copy for the 4 items; C styles it, S/H/P/K only place it)
 ```
 
 Existing components keep their current props; changes (owner C):
@@ -165,7 +177,11 @@ export async function getBrands(limit?: number): Promise<BrandCard[]>  // GET /v
 Existing loaders to reuse (don't duplicate): `getSite()` (`lib/api.ts`, cached 30 s, call it from any server component), `getHome`, `getCategoryTree`, `getFeedPage` (`features/home/data.ts`), `fetchListing`, `fetchProduct`, `fetchSimilar`, `fetchCategoryTree` (`features/browse/api.ts`), `fetchFlashSales`, `fetchPublicCoupons` (`features/promotions/api.ts`), cart store (`features/cart/store.ts`), `addToCart` (`features/browse/cart-actions.ts`).
 
 ### 4.8 Icons
-`components/Icon.tsx` gained every glyph from the boards' `<symbol id="g-…">` sprite and the UI icon set: name = symbol id without `g-` (`phone`, `laptop`, `tv`, `shirt`, `saree`, `pot`, …) plus UI icons (`search`, `cart`, `heart`, `user`, `menu`, `close`, `chevron-left|right|down`, `truck`, `cod`, `return`, `shield`, `whatsapp`, `facebook`, `instagram`, `youtube`, `tiktok`, `bolt`, `filter`, `grid`, `list`, `check`, `copy`, `share`, `tag`, `clock`, `location`, `mail`, `phone-call`). Use `IconName`; if one is missing, board NEED + inline SVG locally meanwhile.
+`components/Icon.tsx` (`<Icon name size? className? />`, `IconName`) now has the v2 set, taken from the boards' inline SVGs and the `g-*` category sprite:
+- UI: `search`, `cart`, `heart`, `user`, `menu`, `close`, `home`, `grid`, `list`, `filter`, `tag`, `bolt`, `sparkle`, `bell`, `clock`, `check`, `plus`, `minus`, `share`, `link`, `copy`, `mail`, `location`, `package`, `return`, `truck`, `cod`, `shield`, `verified`, `warning`, `help`, `ruler`, `sun`, `moon`, `phone-call`, `whatsapp`, `facebook`, `instagram`, `youtube`, `tiktok`, `chevron-left|right|down`, `arrow-right`.
+- category glyphs (sprite `g-*`): `smartphone` (= `g-phone`), `laptop`, `tv`, `shirt`, `saree`, `pot`, `kettle`, `iron`, `bulb`, `solar`, `inverter`, `headphones`, `watch`, `sofa`, `baby`, `bottle`, `beauty`, `apple`, `paw`.
+- pre-v2 names kept for existing callers: `phone` (handset), `chevR`, `chevL`, `chevD`, `pkg`, `undo`, `info`. New code uses the v2 names.
+No star icon on purpose (no ratings). Missing one → board NEED + inline SVG locally meanwhile.
 
 ### 4.9 Runtime seams (stubs exist; owners implement)
 | Seam | Contract | Owner | Users |
@@ -180,7 +196,7 @@ Existing loaders to reuse (don't duplicate): `getSite()` (`lib/api.ts`, cached 3
 | Wishlist | existing `features/account/wishlist-store.ts` + `WishlistHeart` | A (store), C (heart) | everyone |
 
 ### 4.10 Layout skeleton (L0 → S owns afterwards)
-`layout.tsx` renders, in order: `AnnouncementBar`, `UtilityBar`, `Header` (with mega menu on desktop), `<main id="main">`, `Footer`, `BottomNav`, `CartDrawer`, `Toaster`, mobile menu drawer, `RefCapture`, `ServiceWorkerRegister`, `SessionSeed`. Every shell component receives `{ lang, site }`. Pages render inside `<main>` and own their own `bdc-wrap` containers.
+`layout.tsx` (after L0): `<body className="bdc-root">`, then skip link, `AnnouncementBar`, `UtilityBar`, `Header`, `<main id="main">`, `Footer`, `BottomNav`, `CartDrawer` (stub, K), `MobileMenu` (`features/shell/MobileMenu.tsx`, stub, S), `Toaster`, `ServiceWorkerRegister`, `RefCapture`. Shell components still have their old props; S changes them so every shell component receives `{ lang, site }`. Pages render inside `<main>` and own their own `bdc-wrap` containers.
 
 ## 5. Backend contracts (V builds; frontend already typed them, all optional)
 
