@@ -82,7 +82,7 @@ export function CouponsSection({
   return (
     <section className={`${s.section} ${className ?? ''}`} aria-label={heading}>
       {headingEl()}
-      <ul className={s.coupons}>
+      <ul className={compact ? pd.couponList : s.coupons}>
         {items.map((c) => (
           <CouponCard key={c.id} coupon={c} lang={lang} nextPath={nextPath} />
         ))}

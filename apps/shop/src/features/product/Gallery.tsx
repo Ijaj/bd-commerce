@@ -46,7 +46,7 @@ export function Gallery({
   }
 
   return (
-    <div className={s.gal}>
+    <div className={`${s.gal} ${n < 2 ? s.galSolo : ''}`}>
       <div
         ref={stage}
         className={s.main}
