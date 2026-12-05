@@ -1,12 +1,14 @@
 import { BadRequestException, Controller, Get, Header, Param, Query, Req } from '@nestjs/common';
 import { ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import type { Request } from 'express';
+import { BrandsService } from './brands.service';
 import { FeedService } from './feed.service';
 import { HomeService } from './home.service';
 import { ListingService } from './listing.service';
 import { ProductCardService } from './product-card.service';
 import { ProductDetailService } from './product-detail.service';
 import {
+  BrandListQueryDto,
   CardsQueryDto,
   CategoryTreeDto,
   FeedDto,
@@ -16,6 +18,7 @@ import {
   ListingDto,
   ListQueryDto,
   ProductCardListDto,
+  PublicBrandListDto,
   PublicProductDetailDto,
   SimilarQueryDto,
   SitemapDto,
@@ -41,7 +44,15 @@ export class PublicController {
     private readonly search: SearchService,
     private readonly detail: ProductDetailService,
     private readonly cards: ProductCardService,
+    private readonly brands: BrandsService,
   ) {}
+
+  @Get('brands')
+  @Header('Cache-Control', 'public, max-age=300')
+  @ApiOkResponse({ type: PublicBrandListDto })
+  brandList(@Query() query: BrandListQueryDto): Promise<PublicBrandListDto> {
+    return this.brands.list(query.limit);
+  }
 
   @Get('categories/tree')
   @Header('Cache-Control', PUBLIC_CACHE)

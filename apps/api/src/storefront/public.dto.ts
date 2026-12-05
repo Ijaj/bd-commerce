@@ -292,3 +292,35 @@ export class SitemapDto extends createZodDto(
     categories: z.array(z.object({ slug: z.string(), updatedAt: z.iso.datetime() })),
   }),
 ) {}
+
+// --- brands --------------------------------------------------------------
+
+export class BrandListQueryDto extends createZodDto(
+  z.object({ limit: z.coerce.number().int().min(1).max(48).default(24) }),
+) {}
+
+export class PublicBrandCardDto extends createZodDto(
+  z.object({
+    id: z.uuid(),
+    slug: z.string(),
+    nameEn: z.string(),
+    nameBn: z.string().nullable(),
+    logo: imageSetSchema.nullable(),
+    productCount: z.number().int(),
+  }),
+) {}
+
+export class PublicBrandListDto extends createZodDto(
+  z.object({
+    items: z.array(
+      z.object({
+        id: z.uuid(),
+        slug: z.string(),
+        nameEn: z.string(),
+        nameBn: z.string().nullable(),
+        logo: imageSetSchema.nullable(),
+        productCount: z.number().int(),
+      }),
+    ),
+  }),
+) {}

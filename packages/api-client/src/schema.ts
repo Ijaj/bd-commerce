@@ -948,6 +948,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/public/brands": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["PublicController_brandList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/public/categories/tree": {
         parameters: {
             query?: never;
@@ -3875,10 +3891,34 @@ export interface components {
                     bn: string;
                 };
                 link: string | null;
+                endsAt: string | null;
             } | null;
             contact: {
                 hotline: string;
                 email: string;
+                whatsapp: string;
+                address: {
+                    en: string;
+                    bn: string;
+                };
+                social: {
+                    facebook: string;
+                    instagram: string;
+                    youtube: string;
+                    tiktok: string;
+                };
+            };
+            delivery: {
+                zones: {
+                    id: string;
+                    nameEn: string;
+                    nameBn: string | null;
+                    chargeP: number;
+                    etaMinDays: number;
+                    etaMaxDays: number;
+                    freeAboveP: number | null;
+                    isDefault: boolean;
+                }[];
             };
             customerOtpRequired: boolean;
             flags: {
@@ -4906,6 +4946,24 @@ export interface components {
             areaId?: number | null;
             line?: string;
             landmark?: string | null;
+        };
+        PublicBrandListDto: {
+            items: {
+                /** Format: uuid */
+                id: string;
+                slug: string;
+                nameEn: string;
+                nameBn: string | null;
+                logo: {
+                    alt: string | null;
+                    width: number;
+                    height: number;
+                    url320: string;
+                    url640: string;
+                    url1200: string;
+                } | null;
+                productCount: number;
+            }[];
         };
         CategoryTreeDto__schema0: {
             /** Format: uuid */
@@ -11437,6 +11495,27 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomerErrorDto"];
+                };
+            };
+        };
+    };
+    PublicController_brandList: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicBrandListDto"];
                 };
             };
         };

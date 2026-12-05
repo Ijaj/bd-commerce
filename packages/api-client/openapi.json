@@ -3367,6 +3367,39 @@
         ]
       }
     },
+    "/v1/public/brands": {
+      "get": {
+        "operationId": "PublicController_brandList",
+        "parameters": [
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 48,
+              "default": 24,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicBrandListDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "public"
+        ]
+      }
+    },
     "/v1/public/categories/tree": {
       "get": {
         "operationId": "PublicController_categoryTree",
@@ -13307,11 +13340,18 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "endsAt": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
                   }
                 },
                 "required": [
                   "text",
-                  "link"
+                  "link",
+                  "endsAt"
                 ]
               },
               {
@@ -13327,11 +13367,123 @@
               },
               "email": {
                 "type": "string"
+              },
+              "whatsapp": {
+                "type": "string"
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "en": {
+                    "type": "string"
+                  },
+                  "bn": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "en",
+                  "bn"
+                ]
+              },
+              "social": {
+                "type": "object",
+                "properties": {
+                  "facebook": {
+                    "type": "string"
+                  },
+                  "instagram": {
+                    "type": "string"
+                  },
+                  "youtube": {
+                    "type": "string"
+                  },
+                  "tiktok": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "facebook",
+                  "instagram",
+                  "youtube",
+                  "tiktok"
+                ]
               }
             },
             "required": [
               "hotline",
-              "email"
+              "email",
+              "whatsapp",
+              "address",
+              "social"
+            ]
+          },
+          "delivery": {
+            "type": "object",
+            "properties": {
+              "zones": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "nameEn": {
+                      "type": "string"
+                    },
+                    "nameBn": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "chargeP": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "etaMinDays": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "etaMaxDays": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "freeAboveP": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "isDefault": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "nameEn",
+                    "nameBn",
+                    "chargeP",
+                    "etaMinDays",
+                    "etaMaxDays",
+                    "freeAboveP",
+                    "isDefault"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "zones"
             ]
           },
           "customerOtpRequired": {
@@ -13361,6 +13513,7 @@
           "maintenance",
           "announcement",
           "contact",
+          "delivery",
           "customerOtpRequired",
           "flags"
         ]
@@ -19475,6 +19628,97 @@
             ]
           }
         }
+      },
+      "PublicBrandListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "nameEn": {
+                  "type": "string"
+                },
+                "nameBn": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "logo": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "alt": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "width": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "height": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        "url320": {
+                          "type": "string"
+                        },
+                        "url640": {
+                          "type": "string"
+                        },
+                        "url1200": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "alt",
+                        "width",
+                        "height",
+                        "url320",
+                        "url640",
+                        "url1200"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "productCount": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "id",
+                "slug",
+                "nameEn",
+                "nameBn",
+                "logo",
+                "productCount"
+              ]
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
       },
       "CategoryTreeDto__schema0": {
         "type": "object",
