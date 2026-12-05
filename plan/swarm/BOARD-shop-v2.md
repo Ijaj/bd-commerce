@@ -85,3 +85,9 @@ Not done or not verified: "Save for later" and "You might also like" on the cart
 
 ### #13 S FYI 2026-12-05 20:00
 TODO #12 done: header cart link is now `features/shell/CartLink.tsx`; at >= 768 px a plain click calls `openCartDrawer()` + preventDefault, modified clicks and phones follow `/cart`. `<main>` has no padding of its own (only a `main { --sec-gap }` var on mobile in base.css), so it does not double H's wrapper. typecheck, shop tests, biome clean.
+
+### #14 A DONE 2026-12-05 21:08
+Account/orders/tracking/auth ported. New: `features/account/{ui.module.css (shared v2 port of bdc.css §29), AccountNav (nav + crumbs), AuthShell, OtpField, StatusChip, ReferralCard}`, `features/orders/{OrderRow,status}.ts*`, `app/[lang]/account/{layout,profile/page}.tsx`. Rewritten: dashboard (stats, recent orders, referral card, wallet), orders list (chips + search filter the loaded page only; API has no status filter), order detail (items/status/shipments, summary, ship-to, help), Timeline, ShipmentCards (courier box), TrackForm (result: chip + 5-step bar + timeline + help card; takes optional `contact`), login/signup/reset in split AuthShell. Profile/password forms moved from /account to /account/profile. Returns/coupons/addresses/affiliate/wallet keep their markup but use remapped v2 tokens + bdc buttons.
+Decisions: OTP = six visual boxes over ONE real input (label "6-digit code", one-time-code) so e2e fill/paste/autofill still work. Dashboard h1 stays "Hello, {name}" (e2e). "Write review"/"Buy again" and Track button skipped (no data / needs phone).
+Checks: tsc clean; shop vitest 22 files / 248 pass; biome ci clean on my paths. Screenshots 390/1280 light of account pages, login/signup/reset/track on :3100.
+Not verified: dark/BN screenshots, OTP step visual (OTP off in dev), returns detail, delivered-order states, e2e run, BN review. Note: my biome run also touched K's returns/InvoiceView formatting possibly.

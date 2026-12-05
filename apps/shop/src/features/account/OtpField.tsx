@@ -1,5 +1,5 @@
 'use client';
-import { type ChangeEvent, type ReactNode, useId, useRef } from 'react';
+import { type ChangeEvent, type ReactNode, useEffect, useId, useRef } from 'react';
 import type { Lang } from '~/i18n';
 import { localizeDigits } from '~/lib/format';
 import u from './ui.module.css';
@@ -26,6 +26,8 @@ export function OtpField({
   const id = useId();
   const errId = `${id}-e`;
   const ref = useRef<HTMLInputElement>(null);
+  // the code box is the only thing on this step; focusing it saves a tap
+  useEffect(() => ref.current?.focus(), []);
   const cells: ReactNode[] = [];
   for (let i = 0; i < length; i++) {
     const ch = value[i];
@@ -44,7 +46,7 @@ export function OtpField({
       <label className="bdc-label" htmlFor={id}>
         <span className="bdc-sr">{label}</span>
       </label>
-      <div className={u.otp} onClick={() => ref.current?.focus()}>
+      <div className={u.otp}>
         <div className={u.otpCells}>{cells}</div>
         <input
           ref={ref}
@@ -56,8 +58,6 @@ export function OtpField({
           inputMode="numeric"
           autoComplete="one-time-code"
           maxLength={12}
-          // the code box is the only thing on this step; focusing it saves a tap
-          autoFocus
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errId : undefined}
         />
