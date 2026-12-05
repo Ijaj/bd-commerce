@@ -41,13 +41,13 @@ export function MegaMenu({ tree, lang }: { tree: CategoryNode[]; lang: Lang }) {
   const btn = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const cancel = () => {
+  const cancel = useCallback(() => {
     if (timer.current) clearTimeout(timer.current);
-  };
+  }, []);
   const close = useCallback(() => {
     cancel();
     setOpen(false);
-  }, []);
+  }, [cancel]);
   const show = () => {
     cancel();
     setOpen(true);
@@ -56,7 +56,16 @@ export function MegaMenu({ tree, lang }: { tree: CategoryNode[]; lang: Lang }) {
     cancel();
     timer.current = setTimeout(() => setOpen(false), 160);
   };
-  useEffect(() => cancel, []);
+  useEffect(() => cancel, [cancel]);
+  // Esc closes even when the menu is only hovered (focus still on the page)
+  useEffect(() => {
+    if (!open) return;
+    const on = (e: globalThis.KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+    };
+    document.addEventListener('keydown', on);
+    return () => document.removeEventListener('keydown', on);
+  }, [open, close]);
 
   const active = tree.find((c) => c.id === activeId) ?? tree[0];
   const onKey = (e: KeyboardEvent) => {

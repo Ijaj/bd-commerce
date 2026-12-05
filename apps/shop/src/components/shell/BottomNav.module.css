@@ -1,0 +1,43 @@
+.bnav {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--bdc-z-sticky);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bdc-glass);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--bdc-line);
+}
+.bnav a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  min-height: 58px;
+  font-size: var(--bdc-fs-2xs);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-ink-3);
+}
+.bnav a.on {
+  color: var(--bdc-primary-ink);
+}
+.bnav a.on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--bdc-primary);
+}
+.bnav :global(.bdc-ibtn__badge) {
+  top: 6px;
+  right: calc(50% - 22px);
+}
+/* a page with its own sticky bottom bar (buy bar, checkout bar) hides this nav */
+:global(body[data-bdc-sticky]) .bnav {
+  display: none;
+}

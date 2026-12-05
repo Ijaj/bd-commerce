@@ -1,6 +1,14 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import { type FocusEvent, type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import {
+  type FocusEvent,
+  type KeyboardEvent,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { Icon } from '~/components/Icon';
 import { type Lang, pick } from '~/i18n';
 import { formatPrice } from '~/lib/format';

@@ -54,7 +54,10 @@ export async function Header({ lang }: { lang: Lang; site?: SiteStatus | null })
         </div>
       </div>
       <div className={`bdc-wrap ${s.searchRow} bdc-mob`}>
-        <SearchBox lang={lang} labels={{ ...labels, placeholder: d.shell.searchPlaceholderShort }} />
+        <SearchBox
+          lang={lang}
+          labels={{ ...labels, placeholder: d.shell.searchPlaceholderShort }}
+        />
       </div>
       <NavBar lang={lang} tree={tree} />
     </StickyHeader>

@@ -11,6 +11,7 @@ import { Toaster } from '~/components/v2/Toaster';
 import { ServiceWorkerRegister } from '~/features/account/ServiceWorkerRegister';
 import { RefCapture } from '~/features/affiliate/RefCapture';
 import { CartDrawer } from '~/features/cart/CartDrawer';
+import { getCategoryTree } from '~/features/home/data';
 import { MobileMenu } from '~/features/shell/MobileMenu';
 import { dict } from '~/i18n';
 import { getSite } from '~/lib/api';
@@ -94,7 +95,7 @@ export default async function RootLayout({
   params,
 }: LangProps & { children: ReactNode }) {
   const { lang } = await routeParams(params);
-  const site = await getSite();
+  const [site, tree] = await Promise.all([getSite(), getCategoryTree()]);
   const d = dict(lang);
 
   return (
@@ -112,13 +113,13 @@ export default async function RootLayout({
               {d.skip}
             </a>
             <AnnouncementBar lang={lang} site={site} />
-            <UtilityBar lang={lang} hotline={site?.contact?.hotline} />
-            <Header lang={lang} />
+            <UtilityBar lang={lang} site={site} />
+            <Header lang={lang} site={site} />
             <main id="main">{children}</main>
-            <Footer lang={lang} contact={site?.contact} />
+            <Footer lang={lang} site={site} />
             <BottomNav lang={lang} />
             <CartDrawer lang={lang} />
-            <MobileMenu lang={lang} site={site} />
+            <MobileMenu lang={lang} site={site} tree={tree} />
             <Toaster lang={lang} />
             <ServiceWorkerRegister />
             <RefCapture />

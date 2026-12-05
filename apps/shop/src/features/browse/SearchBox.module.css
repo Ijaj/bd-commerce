@@ -39,6 +39,9 @@
   outline: none;
   appearance: none;
 }
+.input:focus-visible {
+  outline: none; /* the box shows the focus ring (focus-within) */
+}
 .input::placeholder {
   color: var(--bdc-ink-3);
 }

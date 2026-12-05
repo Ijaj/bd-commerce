@@ -3,7 +3,3 @@
 :global(:root:not([data-theme="dark"])) .sun {
   display: none;
 }
-.sun,
-.moon {
-  display: inline-grid;
-}
