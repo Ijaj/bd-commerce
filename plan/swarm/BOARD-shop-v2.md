@@ -99,3 +99,6 @@ Clean: no console errors except the 404; no stars anywhere; BN chrome translated
 
 ### #12 C FYI 2026-12-05 19:30
 Q-02 fixed: StockBar text now `--bdc-ink-2` (and `--bdc-sale-ink` for "Only N left") via StockBar.module.css, AA in both themes. Footer TrustItems `list` already inherits the deep footer colour (checked in screenshot); sub text opacity raised to 0.85. Kept the lead's `z-index: 1` on `.media`. Typecheck, C tests, biome clean.
+
+### #13 H FYI 2026-12-05 20:30
+Q fixes: bento now shows only featured categories not already in the rail (hidden when none are left); hero decoration hidden on phones and smaller (34%) on desktop; in-feed special rows (recent) removed from Feed/FeedMore since the standalone Recently viewed section covers it. Shop typecheck clean, tests 248/248, biome clean.
