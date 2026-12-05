@@ -96,11 +96,7 @@ export default async function RootLayout({
   params,
 }: LangProps & { children: ReactNode }) {
   const { lang } = await routeParams(params);
-  const [site, tree, pages] = await Promise.all([
-    getSite(),
-    getCategoryTree(),
-    fetchFooterPages(),
-  ]);
+  const [site, tree, pages] = await Promise.all([getSite(), getCategoryTree(), fetchFooterPages()]);
   const d = dict(lang);
 
   return (

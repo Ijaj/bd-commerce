@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { Icon } from '~/components/Icon';
 import { Img } from '~/components/Img';
+import u from '~/features/account/ui.module.css';
 import { dict, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import type { CategoryNode } from '~/lib/types';
 import s from './CategoryMenu.module.css';
-import u from '~/features/account/ui.module.css';
 
 const url = (lang: Lang, c: CategoryNode) => href(lang, `/c/${c.slug}`);
 
