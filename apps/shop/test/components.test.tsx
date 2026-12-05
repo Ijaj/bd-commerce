@@ -41,7 +41,7 @@ const card: Card = {
 };
 
 describe('ProductCard', () => {
-  it('renders EN with price, old price, discount, rating and sold', () => {
+  it('renders EN with price, old price, discount and sold (no rating)', () => {
     render(<ProductCard product={card} lang="en" />);
     expect(screen.getByRole('link', { name: 'Blue Panjabi' })).toHaveAttribute(
       'href',
@@ -50,7 +50,7 @@ describe('ProductCard', () => {
     expect(screen.getByText('৳1,250')).toBeInTheDocument();
     expect(screen.getByText('৳1,500')).toBeInTheDocument();
     expect(screen.getByText('-17%')).toBeInTheDocument();
-    expect(screen.getByText('4.5', { exact: false })).toBeInTheDocument();
+    expect(screen.queryByText('4.5', { exact: false })).not.toBeInTheDocument();
     expect(screen.getByText('1.2k sold')).toBeInTheDocument();
     expect(screen.getByText('New')).toBeInTheDocument();
   });

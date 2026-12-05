@@ -30,14 +30,26 @@ function Box({
 }
 
 /** Nothing to show (empty list/cart/wishlist). Pass an `action` (e.g. a continue-shopping link). */
-export function EmptyState({ lang, title, body, action, icon = 'package' }: Props & { lang: Lang }) {
+export function EmptyState({
+  lang,
+  title,
+  body,
+  action,
+  icon = 'package',
+}: Props & { lang: Lang }) {
   return (
     <Box title={title ?? dict(lang).states.emptyTitle} body={body} action={action} icon={icon} />
   );
 }
 
 /** Recoverable failure. */
-export function ErrorState({ lang, title, body, action, icon = 'warning' }: Props & { lang: Lang }) {
+export function ErrorState({
+  lang,
+  title,
+  body,
+  action,
+  icon = 'warning',
+}: Props & { lang: Lang }) {
   const d = dict(lang).states;
   return (
     <Box

@@ -67,7 +67,13 @@ export function ProductCard({
         <Link className={s.miniName} href={url} title={title}>
           {title}
         </Link>
-        <Price lang={lang} priceP={p.priceP} compareAtP={p.compareAtP} discountPct={null} size="sm" />
+        <Price
+          lang={lang}
+          priceP={p.priceP}
+          compareAtP={p.compareAtP}
+          discountPct={null}
+          size="sm"
+        />
       </article>
     );
   }

@@ -29,7 +29,11 @@ export function ProductGrid({
   withHearts?: boolean;
 }) {
   const heartFor = (p: ProductCardData) =>
-    renderHeart ? renderHeart(p) : withHearts ? <WishlistHeart productId={p.id} lang={lang} /> : null;
+    renderHeart ? (
+      renderHeart(p)
+    ) : withHearts ? (
+      <WishlistHeart productId={p.id} lang={lang} />
+    ) : null;
   return (
     <ul className={`${s.grid} ${compact ? s.compact : ''} ${variant === 'list' ? s.list : ''}`}>
       {products.map((p, i) => (

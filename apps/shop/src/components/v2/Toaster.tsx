@@ -79,7 +79,12 @@ export function Toaster({ lang }: { lang: Lang }) {
                 {x.action.label}
               </Link>
             ) : null}
-            <button type="button" className={s.close} aria-label={t.dismiss} onClick={() => remove(x.id)}>
+            <button
+              type="button"
+              className={s.close}
+              aria-label={t.dismiss}
+              onClick={() => remove(x.id)}
+            >
               <Icon name="close" size={16} />
             </button>
           </div>

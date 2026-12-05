@@ -37,10 +37,10 @@ export function TrustItems({
 
   if (layout === 'row') {
     return (
-      <ul className={`bdc-assure ${s.reset}`} data-layout="row">
+      <ul className={`${s.assure} ${s.reset}`} data-layout="row">
         {items.map((x) => (
-          <li key={x.icon} className="bdc-assure__item">
-            <Icon name={x.icon} size={20} className="bdc-ic" />
+          <li key={x.icon} className={s.assureItem}>
+            <Icon name={x.icon} size={20} />
             <span>
               <b>{x.t}</b>
               {x.s}
@@ -66,15 +66,15 @@ export function TrustItems({
     );
   }
   return (
-    <ul className={`bdc-trust ${s.reset} ${s.strip}`} data-layout="strip">
+    <ul className={`${s.strip} ${s.reset}`} data-layout="strip">
       {items.map((x) => (
-        <li key={x.icon} className="bdc-trust__item">
-          <span className="bdc-trust__icon">
+        <li key={x.icon} className={s.stripItem}>
+          <span className={s.stripIcon}>
             <Icon name={x.icon} size={20} />
           </span>
           <span>
-            <span className="bdc-trust__t">{x.t}</span>
-            <span className={`bdc-trust__s ${s.block}`}>{x.s}</span>
+            <span className={s.stripT}>{x.t}</span>
+            <span className={s.stripS}>{x.s}</span>
           </span>
         </li>
       ))}

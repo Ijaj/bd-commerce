@@ -1,7 +1,7 @@
 import { Icon } from '~/components/Icon';
 import { dict, type Lang } from '~/i18n';
-import s from './FlashTag.module.css';
 import { Countdown } from './Countdown';
+import s from './FlashTag.module.css';
 
 /** Card line under the price while a flash price is live: Flash badge + "Ends in 02:03:04". */
 export function FlashTag({ endsAt, lang }: { endsAt: string; lang: Lang }) {

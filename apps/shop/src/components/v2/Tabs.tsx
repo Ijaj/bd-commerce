@@ -53,13 +53,7 @@ export function Tabs({
       aria-label={ariaLabel}
       tabIndex={-1}
       onKeyDown={onKey}
-      className={[
-        s.tabs,
-        variant === 'line' ? s.line : '',
-        className,
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={[s.tabs, variant === 'line' ? s.line : '', className].filter(Boolean).join(' ')}
       style={{ '--n': tabs.length, '--i': index } as CSSProperties}
     >
       {variant === 'pill' ? <span className={s.ind} aria-hidden="true" /> : null}
