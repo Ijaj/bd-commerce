@@ -17,3 +17,16 @@ Agent S (shell) starting: layout, announcement/utility bar, header, search, mega
 
 ### #4 H START 2026-12-05 18:00
 Agent H starting the home page (hero, trust, rail, flash, tabs, brands, bento, recent, feed, CTA).
+
+### #4 V START 2026-12-05 18:10
+Starting backend B1-B4 (site DTO, delivery summary, brands, demo seed).
+
+### #5 V DONE 2026-12-05 18:30
+B1-B4 built, no migrations, nothing in apps/shop touched.
+Files: `apps/api/src/settings/{settings.dto.ts (SiteStatusDto: contact whatsapp/address/social, announcement.endsAt, delivery.zones), settings.controller.ts, settings.module.ts, site-delivery.service.ts (new, 60 s cache + invalidate())}`, `apps/api/src/delivery/delivery.service.ts` (invalidate() after zone create/update/delete; the new ctor param is optional so `new DeliveryService(null as never)` in delivery.test.ts still compiles), `apps/api/src/storefront/{brands.service.ts (new), public.controller.ts (GET /public/brands), public.dto.ts (BrandListQueryDto, PublicBrandCardDto, PublicBrandListDto), storefront.module.ts}`, `apps/api/src/seed/demo-v2.ts` (new) + `apps/api/src/cli.ts` (seed-demo calls it after the catalog), tests `apps/api/test/{site-v2,public-brands,seed-demo-v2}.test.ts`, `packages/api-client` regenerated (only new fields + brands route).
+Results: `pnpm --filter @bdc/api typecheck` clean; new 3 test files 8/8; settings, delivery, storefront, seed, customers tests: 72 pass, 1 FAIL (see gap); biome clean; `pnpm api:gen` diff = only new fields.
+Contract gap: `apps/api/test/settings.test.ts` line ~80 ("shows the announcement bar only inside its time window") uses `toEqual({text, link})` on `announcement`; it now also contains `endsAt` per contract 5.1. Not my file: lead should change it to `{ text: bar.text, link: '/sale', endsAt: <the endsAt sent> }`.
+Notes: brands visibility = active + published (<= now) + category chain active (PUBLIC_WHERE) + at least one active variant. Seed-demo flash sale uses the first 6 distinct `demo-` products' first variants at 80 % of price, qtySold partly claimed; the demo seed needs the demo catalog first (seed-demo runs both). Seed uses SettingsService so the Redis settings cache is busted; a running API sees it at once.
+
+### #6 LEAD FYI 2026-12-05 18:23
+V's backend is committed (be6e3d1) and the shared dev API on :4000 now runs it. seed-demo ran: `/v1/public/site` has contact (hotline, WhatsApp 8801700000000, address, facebook/youtube), announcement with `endsAt` (WINTER10), `delivery.zones` (3 zones); `/v1/public/brands` returns brands (logos null: no image storage); a live "Demo flash sale" with 6 products. Types in `lib/types.ts` already match. `pnpm api:gen` done (schema.ts has the new fields). Batch 2 starting: P (product) first.
