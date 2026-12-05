@@ -1,9 +1,9 @@
-import Link from 'next/link';
 import { Icon } from '~/components/Icon';
 import { HeaderAccount, HeaderWishlist } from '~/features/account/HeaderLinks';
 import { SearchBox } from '~/features/browse/SearchBox';
 import { CartCount } from '~/features/cart/CartCount';
 import { getCategoryTree } from '~/features/home/data';
+import { CartLink } from '~/features/shell/CartLink';
 import { MenuButton } from '~/features/shell/MenuButton';
 import { MobileLangLink } from '~/features/shell/MobileLangLink';
 import { NavBar } from '~/features/shell/NavBar';
@@ -45,11 +45,11 @@ export async function Header({ lang }: { lang: Lang; site?: SiteStatus | null })
         <div className={s.actions}>
           <MobileLangLink lang={lang} />
           <HeaderWishlist lang={lang} />
-          <Link className="bdc-ibtn" href={href(lang, '/cart')} aria-label={d.shell.cart}>
+          <CartLink href={href(lang, '/cart')} label={d.shell.cart}>
             <Icon name="cart" size={22} />
             <CartCount lang={lang} />
             <span className="bdc-ibtn__label">{d.shell.cart}</span>
-          </Link>
+          </CartLink>
           <HeaderAccount lang={lang} className="bdc-desk" />
         </div>
       </div>
