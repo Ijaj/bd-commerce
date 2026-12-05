@@ -6,8 +6,7 @@ import { getFeedPage } from './data';
 import s from './Feed.module.css';
 import { FeedMore } from './FeedMore';
 import { HomeGrid } from './HomeGrid';
-import { chunk, FEED_LIMIT, rowKind } from './logic';
-import { SpecialRow } from './SpecialRow';
+import { chunk, FEED_LIMIT } from './logic';
 
 /**
  * "Just for you" feed. A new random seed per request (Q16), so this is the only dynamic part of
@@ -43,7 +42,6 @@ export async function Feed({ lang, every }: { lang: Lang; every: number }) {
       {groups.map((g, i) => (
         <div key={g[0]?.id} className={s.group}>
           <HomeGrid products={g} lang={lang} priorityCount={i === 0 ? 6 : 0} />
-          <SpecialRow kind={rowKind(i)} lang={lang} recentTitle={labels.recent} />
         </div>
       ))}
       <FeedMore

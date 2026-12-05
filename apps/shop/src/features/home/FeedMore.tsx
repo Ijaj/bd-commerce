@@ -5,8 +5,7 @@ import { formatNumber } from '~/lib/format';
 import type { ProductCard } from '~/lib/types';
 import s from './Feed.module.css';
 import { HomeGrid } from './HomeGrid';
-import { chunk, FEED_LIMIT, rowKind } from './logic';
-import { SpecialRow } from './SpecialRow';
+import { chunk, FEED_LIMIT } from './logic';
 import type { FeedPage } from './types';
 
 export type FeedLabels = {
@@ -96,12 +95,9 @@ export function FeedMore({
 
   return (
     <>
-      {groups.map((g, i) => (
+      {groups.map((g) => (
         <div key={g[0]?.id} className={s.group}>
           <HomeGrid products={g} lang={lang} />
-          {g.length === every ? (
-            <SpecialRow kind={rowKind(firstSlot + i)} lang={lang} recentTitle={labels.recent} />
-          ) : null}
         </div>
       ))}
       <div className={s.more}>

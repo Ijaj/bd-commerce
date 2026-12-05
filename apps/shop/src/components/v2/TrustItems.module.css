@@ -76,6 +76,7 @@
   font-size: var(--bdc-fs-sm);
 }
 .list {
+  color: inherit;
   display: grid;
   gap: var(--bdc-space-3);
   list-style: none;
@@ -99,5 +100,5 @@
   font-weight: var(--bdc-w-bold);
 }
 .sub {
-  opacity: 0.75;
+  opacity: 0.85;
 }

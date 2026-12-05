@@ -91,6 +91,7 @@
   margin-top: 4px;
 }
 .art {
+  display: none;
   position: absolute;
   right: -10%;
   top: -8%;
@@ -250,7 +251,8 @@
     max-width: 30ch;
   }
   .art {
-    width: 44%;
+    display: block;
+    width: 34%;
     right: 2%;
     top: auto;
     bottom: -8%;

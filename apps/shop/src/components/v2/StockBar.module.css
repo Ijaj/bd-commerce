@@ -4,3 +4,10 @@
 .sm :global(.bdc-stock__bar) {
   height: 4px;
 }
+.stock :global(.bdc-stock__txt) {
+  color: var(--bdc-ink-2);
+  font-size: var(--bdc-fs-xs);
+}
+.stock :global(.bdc-stock__txt b) {
+  color: var(--bdc-sale-ink);
+}

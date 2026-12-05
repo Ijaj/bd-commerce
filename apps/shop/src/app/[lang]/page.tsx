@@ -51,6 +51,9 @@ export default async function Page({ params }: LangProps) {
   ]);
   const slides = home?.slides ?? [];
   const featured = home?.featuredCategories ?? [];
+  const railItems = tree.length > 0 ? tree : featured;
+  const railIds = new Set(railItems.slice(0, 10).map((c) => c.id));
+  const bentoItems = featured.filter((c) => !railIds.has(c.id));
   const every = home?.feedRowEvery ?? DEFAULT_ROW_EVERY;
 
   const ld = [
@@ -83,11 +86,11 @@ export default async function Page({ params }: LangProps) {
       <section className="bdc-wrap" aria-label={t.trustLabel}>
         <TrustItems lang={lang} site={site} layout="strip" />
       </section>
-      <CategoryRail items={tree.length > 0 ? tree : featured} lang={lang} />
+      <CategoryRail items={railItems} lang={lang} />
       <HomeFlashStrip lang={lang} />
       <PickedTabs lang={lang} initial={picked} />
       <Brands brands={brands} lang={lang} />
-      <FeaturedBento items={featured} lang={lang} />
+      <FeaturedBento items={bentoItems} lang={lang} />
       <RecentSection lang={lang} />
       <Reveal as="section" className="bdc-wrap" aria-labelledby="h-feed">
         <SectionHead id="h-feed" title={t.moreTitle} />
