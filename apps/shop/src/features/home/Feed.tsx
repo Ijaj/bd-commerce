@@ -1,11 +1,11 @@
 import { connection } from 'next/server';
-import { ProductGrid } from '~/components/ProductGrid';
 import { EmptyState } from '~/components/States';
-import { WishlistHeart } from '~/features/account/WishlistHeart';
+import { GridSkeleton } from '~/components/v2/Skeleton';
 import { dict, type Lang } from '~/i18n';
 import { getFeedPage } from './data';
 import s from './Feed.module.css';
 import { FeedMore } from './FeedMore';
+import { HomeGrid } from './HomeGrid';
 import { chunk, FEED_LIMIT, rowKind } from './logic';
 import { SpecialRow } from './SpecialRow';
 
@@ -41,13 +41,8 @@ export async function Feed({ lang, every }: { lang: Lang; every: number }) {
   return (
     <>
       {groups.map((g, i) => (
-        <div key={g[0]?.id}>
-          <ProductGrid
-            products={g}
-            lang={lang}
-            priorityCount={i === 0 ? 6 : 0}
-            renderHeart={(p) => <WishlistHeart productId={p.id} lang={lang} />}
-          />
+        <div key={g[0]?.id} className={s.group}>
+          <HomeGrid products={g} lang={lang} priorityCount={i === 0 ? 6 : 0} />
           <SpecialRow kind={rowKind(i)} lang={lang} recentTitle={labels.recent} />
         </div>
       ))}
@@ -68,8 +63,11 @@ export async function Feed({ lang, every }: { lang: Lang; every: number }) {
 /** Shown while the feed streams in. */
 export function FeedSkeleton({ lang }: { lang: Lang }) {
   return (
-    <div className={s.more} role="status">
-      <span className="sr-only">{dict(lang).common.loading}</span>
-    </div>
+    <>
+      <span className="sr-only" role="status">
+        {dict(lang).common.loading}
+      </span>
+      <GridSkeleton count={12} />
+    </>
   );
 }

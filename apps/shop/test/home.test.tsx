@@ -93,7 +93,7 @@ describe('Carousel', () => {
     const imgs = container.querySelectorAll('picture img');
     expect(imgs[0]?.getAttribute('loading')).toBe('eager');
     expect(imgs[1]?.getAttribute('loading')).toBe('lazy');
-    expect(container.querySelector('source')?.getAttribute('media')).toBe('(max-width: 640px)');
+    expect(container.querySelector('source')?.getAttribute('media')).toBe('(max-width: 767px)');
     expect(container.querySelectorAll('[inert]')).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'Slide title 1' })).toHaveAttribute('href', '/c/a');
   });
@@ -102,7 +102,7 @@ describe('Carousel', () => {
     render(<Carousel slides={[slide(1), slide(2), slide(3)]} lang="en" labels={labels} />);
     const dot = (i: number) => screen.getByRole('button', { name: `Go to ${i}` });
     expect(dot(1)).toHaveAttribute('aria-current', 'true');
-    act(() => void vi.advanceTimersByTime(5100));
+    act(() => void vi.advanceTimersByTime(6100));
     expect(dot(2)).toHaveAttribute('aria-current', 'true');
 
     const region = screen.getByRole('region', { name: 'Promotions' });

@@ -14,14 +14,14 @@
   flex-wrap: wrap;
   align-items: center;
 }
-.head :global([role='tablist']) {
+.head :global([role="tablist"]) {
   width: 100%;
 }
 @media (min-width: 768px) {
   .head :global(.bdc-sechead) {
     flex-wrap: nowrap;
   }
-  .head :global([role='tablist']) {
+  .head :global([role="tablist"]) {
     width: auto;
   }
 }

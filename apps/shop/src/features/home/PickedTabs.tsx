@@ -7,8 +7,8 @@ import { Tabs } from '~/components/v2/Tabs';
 import { dict, type Lang } from '~/i18n';
 import type { ProductCard } from '~/lib/types';
 import { HomeGrid } from './HomeGrid';
-import s from './Picked.module.css';
 import { PICKED_QUERY, type TabId } from './logic';
+import s from './Picked.module.css';
 
 type Slot = { status: 'loading' | 'ready' | 'error'; items: ProductCard[] };
 

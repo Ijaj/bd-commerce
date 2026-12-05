@@ -9,7 +9,7 @@
   isolation: isolate;
 }
 .flash::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: -40%;
   z-index: -1;
@@ -72,6 +72,8 @@
   color: var(--bdc-on-deep-2);
   order: 3;
   flex-basis: 100%;
+  flex-wrap: wrap;
+  white-space: nowrap;
 }
 .more {
   color: #fff;

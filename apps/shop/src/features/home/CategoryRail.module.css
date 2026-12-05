@@ -72,6 +72,7 @@
   .rail {
     grid-auto-flow: row;
     grid-template-columns: repeat(var(--n, 10), minmax(0, 1fr));
+    max-width: calc(var(--n, 10) * 132px);
     overflow: visible;
     margin-inline: 0;
     padding-inline: 0;

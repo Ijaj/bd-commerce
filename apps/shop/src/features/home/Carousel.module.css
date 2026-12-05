@@ -61,7 +61,7 @@
   cursor: pointer;
 }
 .bar::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 6px;
   right: 6px;
@@ -125,7 +125,7 @@
   position: relative;
 }
 .btn::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -4px;
 }

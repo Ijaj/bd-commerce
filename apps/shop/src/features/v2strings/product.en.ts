@@ -1,6 +1,34 @@
-/** v2 strings for agent P (brief-shop-v2 §4.5). Read as `dict(lang).v2.product`. Replace `_` with real keys. */
+/** v2 strings for agent P (brief-shop-v2 §4.5). Read as `dict(lang).v2.product`. */
 export const productV2En = {
-  _: '',
+  flashDeal: 'Flash deal',
+  endsIn: 'Ends in',
+  vatNote: 'Price includes VAT',
+  added: 'Added',
+  addedAria: 'Added to cart',
+  soldCount: '{n} sold',
+  moreAbout: 'More about this product',
+  noDescription: 'No description yet.',
+  deliveryTitle: 'Delivery',
+  deliveryDays: '{min}–{max} days',
+  deliveryDay: '{n} day',
+  deliveryDaysSame: '{n} days',
+  deliveryRow: '{charge} · {days}',
+  free: 'Free',
+  deliveryFreeOver: 'Free delivery on orders over {amt}',
+  deliveryFreeOverSub: 'Applies in zones with free delivery',
+  deliveryStatic: 'Delivery across Bangladesh',
+  deliveryStaticSub: 'Fee and time are shown at checkout',
+  warrantyTile: 'Warranty',
+  stockOutHint: 'Out of stock',
+  buyBar: 'Buy bar',
+  copyLinkLabel: 'Copy link',
+  shareOnFacebook: 'Share on Facebook',
+  shareOnWhatsapp: 'Share on WhatsApp',
+  tagsLabel: 'Tags',
+  viewAllSimilar: 'See all',
+  limitLeft: 'You can buy up to {n} at this price',
+  selected: 'selected',
+  chosenValue: '{name}: {value}',
 };
 
 export type ProductV2Dict = typeof productV2En;

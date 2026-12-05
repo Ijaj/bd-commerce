@@ -9,6 +9,9 @@
 .grid > li {
   min-width: 0;
 }
+.grid > li > * {
+  height: 100%;
+}
 @media (max-width: 767.98px) {
   .capped > li:nth-child(n + 9) {
     display: none;
