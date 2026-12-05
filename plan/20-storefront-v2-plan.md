@@ -47,53 +47,35 @@ Not doing (frontend works around them): ratings/reviews (step 8), add-to-cart fr
 
 After B1–B3: `pnpm api:gen`, API tests for the new fields, update doc 19 and the dev manual settings table.
 
-## 4. Frontend build (port of `shop-v2`)
+## 4. Build as a swarm with fixed contracts (no agent waits)
 
-Rules for every task: open the matching v2 board first (`Main` = Home 1280 light); CSS Modules + `--bdc-*` tokens, no new runtime dependencies; EN and BN strings in the feature's `strings.*.ts`; motion off under `prefers-reduced-motion`; no layout shift (fixed aspect ratios); keep existing data fetching, routes, SEO and tests working (update tests where markup changes).
+Full contracts, file ownership, rules and per-agent acceptance: **`plan/swarm/brief-shop-v2.md`**; board `plan/swarm/BOARD-shop-v2.md`.
 
-### Wave 0: foundation (lead or one Sonnet agent; everything else depends on it)
-1. **Tokens:** replace `apps/shop/src/styles/tokens.css` with v2 tokens from `shop-v2/Tokens.dc.html` / `bdc.css` (light + dark on `data-mantine-color-scheme`). Map old token names that other code still uses.
-2. **Fonts:** `next/font/google` (self-hosted at build, no runtime request) for Bricolage Grotesque, Inter, Hind Siliguri, Anek Bangla; BN routes switch the body/display font.
-3. **Split `bdc.css`:** global base (reset, `bdc-wrap`, `bdc-sechead`, buttons, chips, badges, inputs) in `styles/base.css`; component rules move into each component's `.module.css` during waves 1–3. Track progress with a checklist of `bdc.css` sections.
-4. **Motion helpers:** `Reveal` (IntersectionObserver adds `is-in` once, staggered children), shimmer `Skeleton`, `HScroll` (snap scroller with arrows on desktop), `Tabs` with sliding indicator, `Countdown` (ticking digits, LIVE dot), toast store.
+How waiting is removed:
+- **L0 (lead, before any agent):** v2 tokens + fonts, global primitive classes (`bdc-btn`, `bdc-chip`, `bdc-badge`, `bdc-price`, `bdc-drawer`, …), every icon, hand-written types for B1–B3 (all optional), helpers `lib/site.ts` / `lib/brands.ts` (fail soft), `shop_contact` registry change, **stubs with final props** for all shared components (`Reveal`, `Skeleton`, `SectionHead`, `HScroll`, `Tabs`, `Countdown`, `StockBar`, `toast`/`Toaster`, `TrustItems`, cart drawer + events, menu), one strings file per agent wired into `dict(lang).v2.*`, and the layout skeleton with everything mounted.
+- **Exclusive file ownership** per agent; cross-agent behaviour goes through window events and body attributes fixed in the brief (`bdc:cart-added`, `bdc:cart-drawer`, `bdc:menu`, `bdc:toast`, `body[data-bdc-sticky]`).
+- **Frontend never waits for the backend:** new API fields are optional and every UI has a fallback (static delivery copy, brand chips, hidden WhatsApp/social).
+- Contract problems go on the board with a local workaround; only the lead changes a contract.
 
-### Wave 1 (2 Sonnet agents in parallel)
-- **S1 Shell:** announcement bar (dismissible, countdown when `endsAt`), utility bar (hotline, WhatsApp, track order, language, theme), header that condenses on scroll, desktop category mega-menu (`categories/tree`, icons), mobile drawer (tree + prefs), bottom nav with badges, footer (B1 contact + social, CMS links from `/public/pages`, payment/courier logos, language), toasts. Boards: any page header/footer, `Components-*`.
-- **S2 Components:** product card in every state (default, sale, flash with claimed bar, new, pre-order with date, upcoming, out of stock, skeleton; hover zoom + lift, wishlist heart burst, "N sold" from `soldCount`, no stars, no quick-add), price block, badges, section header, empty/error states, breadcrumb, pagination/load more. Boards: `Components-*`, `States-*`.
-
-### Wave 2 (3 Sonnet agents in parallel)
-- **S3 Home** (`Main`, `Home-390-*`): hero carousel (progress indicators, swipe; desktop side tiles reuse slides 2–3), trust strip (B2 fees/times), category rail (`featuredCategories`, icons), flash block (`/public/flash-sales`, countdown, claimed bars, scroller), "Picked for you" tabbed rails (New / Popular / On sale via `GET /public/products?sort=`), featured category tiles (category `banner`), Top brands (B3 or chips), recently viewed, "More to explore" feed + load more, WhatsApp + account CTAs. **Fallbacks:** no slides → gradient hero with static copy and CTAs to `/offers` and `/categories`; no flash → block hidden; no recently viewed → hidden. Home must look complete on an empty, freshly seeded shop.
-- **S4 Product page** (`Product-*`): gallery (thumbs, swipe + dots on mobile, hover zoom on desktop, count, badges), info (brand row, title, no stars, `soldCount`, tags), price card with savings, flash deal strip, colour swatches + size pills (sold-out disabled), stock bar at ≤ 5, add/buy with cart-badge bounce and button → qty stepper, product coupons, delivery block (B2), assurance row (COD, returns, genuine, warranty text), accordions (description, specs incl. dimensions, warranty), share row, similar products scroller, **sticky buy bar on mobile**, pre-order date.
-- **S5 Listing family** (`Listing-*`, `Offers-*`, `Page-*`): category page (category banner + subcategory rail with icons, filter sidebar → bottom sheet on mobile, active-filter chips, result count, sort, skeleton on change, empty state; hide the rating filter and `sort=rating`), search (same + suggestions dropdown restyle), `/categories`, `/offers`, `/wishlist`, CMS page template, 404.
-
-### Wave 3 (2 Sonnet agents)
-- **S6 Cart and checkout** (`Cart-*`, `CartDrawer-*`, `Checkout-*`, `Success-*`): cart drawer on add-to-cart, cart page, coupon box + suggestions, summary with B2 delivery note, numbered calm checkout with sticky place-order bar on mobile, free-delivery progress from `freeDeliveryRemainingP` (checkout only), success page.
-- **S7 Account and auth** (`Account-*`, `Orders-*`, `OrderDetail-*`, `Tracking-*`, `Auth-*`): dashboard cards, orders, order detail (item images, zone name), tracking stepper with courier link, returns/addresses/coupons/affiliate restyle, login/signup/reset split layout, OTP boxes with auto-advance.
-
-### Wave 4: verify and re-rate (Haiku agent for screenshots, lead for the verdict)
-- Seeded data **with photos** (`seed-demo` + `seed-images`, needs image storage up) and B4 content.
-- Screenshot every page at 390 and 1280, light, dark and BN; compare side by side with the matching v2 board; fix list goes back to the owning agent (SendMessage).
-- Checks: Lighthouse mobile on home and product (LCP = hero, CLS < 0.05), reduced-motion, keyboard focus, AA contrast in both themes.
-- Tests: shop unit tests, `cd e2e && pnpm test:e2e` (selectors may change), typecheck, `pnpm biome ci .`.
-- Re-rate with the same 8 criteria. **Done = average ≥ 8 and no criterion below 7.**
+| Agent | Model | Area |
+|---|---|---|
+| V | Sonnet | backend B1–B4 |
+| S | Sonnet | shell (layout, header, mega menu, search, drawer, footer, bottom nav) |
+| C | Sonnet | shared components (card, price, countdown, tabs, scroller, reveal, toast, states) |
+| H | Sonnet | home |
+| P | Sonnet | product page |
+| L | Sonnet | category, search, categories, offers, wishlist, CMS, 404/error |
+| K | Sonnet | cart, cart drawer, checkout, success, invoice |
+| A | Sonnet | account, orders, returns, coupons, affiliate, tracking, auth |
+| Q | Haiku | screenshots + mismatch report (last) |
 
 ## 5. Order, size and cost
 
-| Wave | Agents | Depends on | Rough size |
-|---|---|---|---|
-| B1–B4 | lead | none | small (half a session) |
-| 0 Foundation | 1 Sonnet (or lead) | none | medium |
-| 1 Shell + components | 2 Sonnet | 0 | medium each |
-| 2 Home / product / listing | 3 Sonnet | 1 | large (home, product), medium |
-| 3 Cart+checkout / account+auth | 2 Sonnet | 1 | medium each |
-| 4 Verify | 1 Haiku + lead | 2, 3 | medium |
-
-Waves 2 and 3 can overlap (max 3–4 agents at once, swarm playbook in CLAUDE.md). Brief + board per wave: `plan/swarm/brief-shop-v2*.md`, `BOARD-shop-v2.md`. Commit per wave, push, check CI.
-
-**Shortcut if budget is tight:** waves 0, 1 and 2 plus B1/B2 already move home, product, mobile, trust and footer, the criteria that score lowest. Expected ≈ 8.0 without wave 3; wave 3 makes the whole shop consistent (cart and account would otherwise keep the old look).
+Max 4 agents at once (usage limit). Batch 1: V, S, C, H. Batch 2: P, L, K, A, each starting as soon as a slot frees: they build on the stubs, not on batch-1 output. Q runs after all are done; fix rounds go back to the owners via SendMessage. Lead after each batch: `pnpm api:gen`, typecheck all apps, all tests, `pnpm biome ci .`, e2e, commit per area, push, CI.
 
 ## 6. Risks
-- `bdc.css` is global and large: porting it as one global file is faster but breaks the CSS Modules rule and risks clashes with existing modules. Plan splits it per component (more work, cleaner).
+- `bdc.css` is large: generic primitives become one global file (L0, `bdc-` prefix, no clash with modules); component sections are ported into CSS Modules by their owners.
+- The v2 boards don't render standalone: `support.js` (Claude Design runtime) is missing from `shop-v2/`, so lists show `{{…}}`. Agents read the markup + the board script + `bdc.css`. Re-exporting with `support.js` would let agents compare screenshots directly.
 - v2 boards may use data the API lacks beyond §2: each agent checks fields against `packages/api-client/src/schema.ts` and doc 19, and reports anything new on the board instead of inventing it.
 - e2e selectors tied to old markup: keep `data-testid`s / accessible names stable where possible.
 - Web fonts add weight on slow mobile data: subset, `display: swap`, preload only the display face.
