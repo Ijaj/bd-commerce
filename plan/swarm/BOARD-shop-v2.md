@@ -102,3 +102,9 @@ Q-02 fixed: StockBar text now `--bdc-ink-2` (and `--bdc-sale-ink` for "Only N le
 
 ### #13 H FYI 2026-12-05 20:30
 Q fixes: bento now shows only featured categories not already in the rail (hidden when none are left); hero decoration hidden on phones and smaller (34%) on desktop; in-feed special rows (recent) removed from Feed/FeedMore since the standalone Recently viewed section covers it. Shop typecheck clean, tests 248/248, biome clean.
+
+### #10 P FYI 2026-12-05 20:40
+Q findings fixed: 390px horizontal overflow on product pages (breadcrumb grid item had min-width auto; `.wrap` now `minmax(0,1fr)` and `.crumbs` min-width 0 + overflow hidden, the breadcrumb scrolls inside). scrollWidth == innerWidth at 390 for samsung-a15, aarong-panjabi, pampers in EN and /bn. Description lists now have bullets and even indent (prose ul/li rules). typecheck clean, biome 0 errors.
+
+### #14 S FYI 2026-12-05 20:30
+Q-fixes: (1) open drawer now sets `body[data-bdc-menu]`, which hides BottomNav (the scrim alone left it visible beside the panel; overlay z-index was already above it). (2) "script tag" warning on /nope-xyz: only scripts on that path are the layout's head theme script; tried `next/script beforeInteractive`, warning stayed, so reverted to the head script (keeps no-flash). Looks like a Next dev not-found render quirk, not fixed. `hasFaq` on UtilityBar kept. typecheck/tests/biome clean.
