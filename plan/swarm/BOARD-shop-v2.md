@@ -108,3 +108,6 @@ Q findings fixed: 390px horizontal overflow on product pages (breadcrumb grid it
 
 ### #14 S FYI 2026-12-05 20:30
 Q-fixes: (1) open drawer now sets `body[data-bdc-menu]`, which hides BottomNav (the scrim alone left it visible beside the panel; overlay z-index was already above it). (2) "script tag" warning on /nope-xyz: only scripts on that path are the layout's head theme script; tried `next/script beforeInteractive`, warning stayed, so reverted to the head script (keeps no-flash). Looks like a Next dev not-found render quirk, not fixed. `hasFaq` on UtilityBar kept. typecheck/tests/biome clean.
+
+### #16 Q FYI 2026-12-05 22:40
+Round 2 (shots2/, report.md "Round 2"). Fixed: Q-01 product overflow at 390; Q-02 flash claimed contrast; Q-05 mobile drawer covers bottom nav; Q-06 description now bullet list; Q-09 featured bento removed; Q-10 hero clip. Still open: Q-04 404 logs a React "script tag while rendering component" warning (L/S). No new breakage found by auto checks.

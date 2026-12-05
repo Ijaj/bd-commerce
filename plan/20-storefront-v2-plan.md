@@ -86,3 +86,23 @@ Max 4 agents at once (usage limit). Batch 1: V, S, C, H. Batch 2: P, L, K, A, ea
 - **D2 → C102.** All four backend changes: B1, B2, B3, B4.
 - **D3 → C103.** "Get deals first" becomes a "Create an account" CTA.
 - **D4 → C104.** Full plan, waves 0–4.
+
+## 8. Result (session 18, 2026-12-05)
+
+Built by the swarm (V, S, C, H, P, L, K, A + Q; board `plan/swarm/BOARD-shop-v2.md`), one fix round after Q's review. Checks: typecheck 4 apps clean, shop 248 / admin 276 / portal 29 tests, biome clean on new code, e2e 32/32.
+
+Re-rating from Q's round-2 screenshots (demo data, still no product photos):
+
+| Criterion | Before | After |
+|---|---|---|
+| Visual consistency and brand | 8 | 9 |
+| Typography and hierarchy | 7 | 8.5 |
+| Category / listing | 7.5 | 8.5 |
+| Product page | 7 | 8 |
+| Home / merchandising | 4 | 8 |
+| Mobile experience | 6 | 8.5 |
+| Trust signals (BD) | 5 | 9 |
+| Footer and info | 5 | 8.5 |
+| **Average** | **6.2** | **≈ 8.5** |
+
+Open: real product photos (needs image storage + `seed-images`), native Bangla review of all v2 strings, Lighthouse/CLS not measured, dev-only React "script tag" warning on 404 (check in a prod build), flash `qtyLimit` not in the product API (card shows "Only N left" instead of % claimed), featured-category bento hidden while featured = top-level categories, no "Save for later"/"You might also like" on cart, success page lists no items (`PlacedOrder` has none), referral card shows to non-affiliates (invite), account `orders`/`account` CSS modules have unused classes, `features/home/CategoryMenu` unused (delete), old `features/promotions/Countdown.tsx` still used by FlashBox/CartView.

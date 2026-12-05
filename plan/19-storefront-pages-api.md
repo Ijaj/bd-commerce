@@ -24,7 +24,8 @@ Prices are integer **paisa** (`…P` fields, e.g. `priceP`); format with `format
 - `GET /v1/public/feed` (server first page, client "load more") → product cards.
 - `GET /v1/public/products/cards?ids=` → recently viewed / special rows (ids from localStorage).
 - `GET /v1/public/flash-sales` → `{live[], upcoming[]}` for the flash strip and countdown.
-- `GET /v1/public/site` → announcement bar (null outside its time window), contact, flags, maintenance.
+- `GET /v1/public/site` → announcement bar (null outside its time window, `endsAt` for a countdown), contact (hotline, email, whatsapp, address{en,bn}, social{facebook,instagram,youtube,tiktok}), `delivery.zones[]` (nameEn/nameBn, chargeP, etaMinDays/etaMaxDays, freeAboveP, isDefault; C102 B2), flags, maintenance.
+- `GET /v1/public/brands?limit=` → brands with active products: slug, nameEn/nameBn, logo (image set or null), productCount (C102 B3). Links go to `/search?brand=<slug>`.
 - Tabbed rails like "New arrivals" or "Popular" are possible without backend work: `GET /v1/public/products?sort=newest|popular&limit=`.
 
 ## Catalog, content and auth pages
@@ -45,7 +46,7 @@ Files: `app/[lang]/layout.tsx`, `components/shell/{AnnouncementBar,Header,Utilit
 
 | Part | Data / API | Fields shown | Actions |
 |---|---|---|---|
-| Layout site status | server `GET /v1/public/site` (`getSite`, revalidate 30; fails open to null) | `maintenance.enabled`, `maintenance.message{en,bn}`, `announcement{text{en,bn},link}` (null when outside window), `contact{hotline,email}`, `flags.*`, `customerOtpRequired` | none |
+| Layout site status | server `GET /v1/public/site` (`getSite`, revalidate 30; fails open to null) | `maintenance.enabled`, `maintenance.message{en,bn}`, `announcement{text{en,bn},link}` (null when outside window), `contact{hotline,email,whatsapp?,address?,social?}`, `delivery.zones[]`, `flags.*`, `customerOtpRequired` | none |
 | Maintenance | from site | when `maintenance.enabled`, the whole shell (header, footer, nav) is replaced by a logo + title + message | none |
 | AnnouncementBar | from site | `announcement.text` (lang pick); link `/...` internal or external | link if `announcement.link` set |
 | UtilityBar (desktop only) | from site | hotline (`contact.hotline`) | `tel:` link; "Track order" -> `/track`; language and theme toggles |
