@@ -2,9 +2,34 @@
   width: 100%;
   height: auto;
   object-fit: cover;
-  background: var(--surface-2);
+  background: var(--bdc-surface-2);
 }
 .ph {
+  position: relative;
   width: 100%;
-  background: linear-gradient(145deg, var(--ph-a), var(--ph-b));
+  overflow: hidden;
+  background: var(--t-bg);
+  color: var(--t-fg);
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    opacity var(--bdc-dur-4) var(--bdc-ease-out),
+    transform var(--bdc-dur-4) var(--bdc-ease-out);
+}
+.layerB {
+  background: var(--t-bg2);
+  opacity: 0;
+}
+.glyph {
+  width: 46%;
+  height: 46%;
+  stroke-width: 1;
+  transition: transform var(--bdc-dur-4) var(--bdc-ease-out);
+}
+.layerB .glyph {
+  transform: rotate(-10deg) scale(0.86);
 }

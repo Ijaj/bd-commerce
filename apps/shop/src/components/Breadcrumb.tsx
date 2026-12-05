@@ -8,7 +8,7 @@ export type Crumb = { label: string; href?: string };
 /** Breadcrumb trail. The last item is the current page (bold, Q113) and is not a link. Pass full hrefs (use `href(lang, ...)`). */
 export function Breadcrumb({ items, lang }: { items: Crumb[]; lang: Lang }) {
   return (
-    <nav className={s.bc} aria-label={dict(lang).shell.breadcrumb}>
+    <nav className={`${s.bc}`} aria-label={dict(lang).shell.breadcrumb}>
       <ol>
         {items.map((c, i) => {
           const last = i === items.length - 1;
@@ -24,7 +24,7 @@ export function Breadcrumb({ items, lang }: { items: Crumb[]; lang: Lang }) {
               ) : (
                 <Link href={c.href}>{c.label}</Link>
               )}
-              {last ? null : <Icon name="chevR" size={12} className={s.sep} />}
+              {last ? null : <Icon name="chevron-right" size={14} className={s.sep} />}
             </li>
           );
         })}

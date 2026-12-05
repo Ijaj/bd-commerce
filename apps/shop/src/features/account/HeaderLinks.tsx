@@ -3,30 +3,30 @@ import { localizeDigits } from '@bdc/i18n';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { Icon } from '~/components/Icon';
-import s from '~/components/shell/Header.module.css';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { useSession } from './session';
 import { ensureWishlistIds, useWishlistIds } from './wishlist-store';
 
-/** Header "Login" link that becomes the customer's first name once the session is known. */
-export function HeaderAccount({ lang }: { lang: Lang }) {
+/** Header "Login" icon button; shows the customer's first name once the session is known (label from 1100 px). */
+export function HeaderAccount({ lang, className }: { lang: Lang; className?: string }) {
   const d = dict(lang).shell;
   const { me } = useSession();
   const first = me?.name.trim().split(/\s+/)[0];
   return (
     <Link
+      className={`bdc-ibtn ${className ?? ''}`}
       href={href(lang, me ? '/account' : '/login')}
       aria-label={me ? `${d.account}: ${me.name}` : d.login}
     >
-      <Icon name="user" size={24} />
-      <span className={s.lbl}>{first || d.login}</span>
+      <Icon name="user" size={22} />
+      <span className="bdc-ibtn__label">{first || d.login}</span>
     </Link>
   );
 }
 
-/** Header wishlist link with a count badge (logged-in customers only). */
-export function HeaderWishlist({ lang }: { lang: Lang }) {
+/** Header wishlist icon button with a count badge (logged-in customers only). */
+export function HeaderWishlist({ lang, className }: { lang: Lang; className?: string }) {
   const d = dict(lang).shell;
   const { me } = useSession();
   const ids = useWishlistIds();
@@ -35,15 +35,19 @@ export function HeaderWishlist({ lang }: { lang: Lang }) {
     if (userId) void ensureWishlistIds();
   }, [userId]);
   return (
-    <Link href={href(lang, '/wishlist')} aria-label={d.wishlist}>
-      <Icon name="heart" size={24} />
-      <span className={s.lbl}>{d.wishlist}</span>
+    <Link
+      className={`bdc-ibtn ${className ?? ''}`}
+      href={href(lang, '/wishlist')}
+      aria-label={d.wishlist}
+    >
+      <Icon name="heart" size={22} />
       {ids.size > 0 ? (
-        <span className={s.cnt}>
-          <span className="sr-only">{d.wishlist}: </span>
+        <span className="bdc-ibtn__badge">
+          <span className="bdc-sr">{d.wishlist}: </span>
           {localizeDigits(ids.size, lang)}
         </span>
       ) : null}
+      <span className="bdc-ibtn__label">{d.wishlist}</span>
     </Link>
   );
 }

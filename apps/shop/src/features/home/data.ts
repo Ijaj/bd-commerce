@@ -1,6 +1,7 @@
 import type { Lang } from '~/i18n';
 import { API_URL, apiGet } from '~/lib/api';
-import type { CategoryNode } from '~/lib/types';
+import type { CategoryNode, ProductCard } from '~/lib/types';
+import { PICKED_QUERY, type TabId } from './logic';
 import type { FeedPage, HomeData } from './types';
 
 /** Slides + featured categories. Cached 60 s; fails soft so the feed can still render. */
@@ -39,5 +40,17 @@ export async function getFeedPage(
     return res.ok ? ((await res.json()) as FeedPage) : null;
   } catch {
     return null;
+  }
+}
+
+/** First "Picked for you" tab, server-rendered (cached 60 s with the page). [] on any error. */
+export async function getPicked(tab: TabId): Promise<ProductCard[]> {
+  try {
+    const res = await apiGet<{ items: ProductCard[] }>('/v1/public/products', PICKED_QUERY[tab], {
+      revalidate: 60,
+    });
+    return res?.items ?? [];
+  } catch {
+    return [];
   }
 }

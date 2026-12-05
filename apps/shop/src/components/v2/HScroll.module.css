@@ -1,0 +1,73 @@
+.wrap {
+  position: relative;
+  min-width: 0;
+}
+.row:focus-visible {
+  outline: 2px solid var(--bdc-primary);
+  outline-offset: -2px;
+  border-radius: var(--bdc-r-md);
+}
+/* column widths per item type (phone, tablet, desktop) */
+.row[data-item="compact"] {
+  grid-auto-columns: 28%;
+}
+.row[data-item="chip"] {
+  grid-auto-columns: max-content;
+}
+.row[data-item="tile"] {
+  grid-auto-columns: 76px;
+}
+@media (min-width: 768px) {
+  .row[data-item="compact"] {
+    grid-auto-columns: 17%;
+  }
+  .row[data-item="tile"] {
+    grid-auto-columns: 92px;
+  }
+}
+/* desktop: the base primitive stops scrolling at 1100px; keep it scrollable (prev/next buttons) */
+@media (min-width: 1100px) {
+  .row {
+    overflow-x: auto;
+  }
+  .row[data-item="compact"] {
+    grid-auto-columns: calc((100% - 7 * var(--bdc-space-4)) / 8);
+  }
+  .row[data-item="tile"] {
+    grid-auto-columns: 112px;
+  }
+}
+.nav {
+  display: none;
+  position: absolute;
+  top: 38%;
+  z-index: 4;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  box-shadow: var(--bdc-shadow-md);
+  cursor: pointer;
+  transition: transform var(--bdc-dur-2) var(--bdc-ease-spring);
+}
+.nav:hover {
+  transform: scale(1.08);
+}
+.nav:focus-visible {
+  outline: 2px solid var(--bdc-primary);
+  outline-offset: 2px;
+}
+.prev {
+  left: -14px;
+}
+.next {
+  right: -14px;
+}
+@media (min-width: 1024px) {
+  .nav:not([hidden]) {
+    display: grid;
+  }
+}

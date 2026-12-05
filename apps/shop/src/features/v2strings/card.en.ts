@@ -1,6 +1,37 @@
-/** v2 strings for agent C (brief-shop-v2 §4.5). Read as `dict(lang).v2.card`. Replace `_` with real keys. */
+/** v2 strings for agent C (brief-shop-v2 §4.5). Read as `dict(lang).v2.card`. */
 export const cardV2En = {
-  _: '',
+  save: 'You save {amt}',
+  was: 'Was',
+  flash: 'Flash',
+  claimed: '{n}% claimed',
+  onlyLeft: 'Only {n} left',
+  endsIn: 'Ends in',
+  startsIn: 'Starts in',
+  ended: 'Offer ended',
+  live: 'Live',
+  days: 'days',
+  hours: 'hrs',
+  minutes: 'min',
+  seconds: 'sec',
+  dayShort: 'd',
+  scrollPrev: 'Scroll left',
+  scrollNext: 'Scroll right',
+  toasts: 'Notifications',
+  dismiss: 'Dismiss',
+  loading: 'Loading',
+  wishlistAdded: 'Saved to wishlist',
+  couponOff: 'off',
+  trust: {
+    cod: 'Cash on delivery',
+    codSub: 'Pay when it arrives',
+    fast: 'Fast delivery',
+    fastDefault: 'Delivery all over Bangladesh',
+    fastFrom: 'From {charge} · {min}–{max} days',
+    returns: 'Easy returns',
+    returnsSub: 'See our returns policy',
+    genuine: '100% genuine',
+    genuineSub: 'Sourced from brands',
+  },
 };
 
 export type CardV2Dict = typeof cardV2En;

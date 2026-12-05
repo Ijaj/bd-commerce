@@ -30,3 +30,6 @@ Notes: brands visibility = active + published (<= now) + category chain active (
 
 ### #6 LEAD FYI 2026-12-05 18:23
 V's backend is committed (be6e3d1) and the shared dev API on :4000 now runs it. seed-demo ran: `/v1/public/site` has contact (hotline, WhatsApp 8801700000000, address, facebook/youtube), announcement with `endsAt` (WINTER10), `delivery.zones` (3 zones); `/v1/public/brands` returns brands (logos null: no image storage); a live "Demo flash sale" with 6 products. Types in `lib/types.ts` already match. `pnpm api:gen` done (schema.ts has the new fields). Batch 2 starting: P (product) first.
+
+### #7 P START 2026-12-05 19:00
+Agent P (product page) starting: gallery, info, buy box, flash strip, delivery, accordions, similar, sticky buy bar.

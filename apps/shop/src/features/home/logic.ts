@@ -64,3 +64,67 @@ export function parseRecent(raw: string | null, max = 12): string[] {
 export function jsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+export const TINTS = ['indigo', 'teal', 'amber', 'rose', 'sky', 'lime', 'violet', 'slate'] as const;
+export const tintAt = (i: number) => `bdc-tint-${TINTS[i % TINTS.length]}`;
+
+export type Glyph =
+  | 'smartphone'
+  | 'laptop'
+  | 'tv'
+  | 'shirt'
+  | 'saree'
+  | 'pot'
+  | 'kettle'
+  | 'iron'
+  | 'bulb'
+  | 'solar'
+  | 'inverter'
+  | 'headphones'
+  | 'watch'
+  | 'sofa'
+  | 'baby'
+  | 'bottle'
+  | 'beauty'
+  | 'apple'
+  | 'paw'
+  | 'grid';
+
+const GLYPHS: [RegExp, Glyph][] = [
+  [/phone|mobile|tablet/, 'smartphone'],
+  [/laptop|computer|pc\b/, 'laptop'],
+  [/\btv\b|television|monitor/, 'tv'],
+  [/saree|sari|ethnic/, 'saree'],
+  [/fashion|cloth|wear|shirt|panjabi|men|women|apparel/, 'shirt'],
+  [/kitchen|cook|pot\b|appliance/, 'pot'],
+  [/kettle|blender/, 'kettle'],
+  [/iron\b/, 'iron'],
+  [/light|bulb|led\b|lamp/, 'bulb'],
+  [/solar|panel/, 'solar'],
+  [/inverter|ips|battery|power/, 'inverter'],
+  [/audio|headphone|speaker|earbud/, 'headphones'],
+  [/watch|wearable/, 'watch'],
+  [/furniture|sofa|home|living|decor/, 'sofa'],
+  [/baby|kid|toy|diaper|child/, 'baby'],
+  [/bottle|drink|beverage/, 'bottle'],
+  [/beauty|cosmetic|skin|care|health/, 'beauty'],
+  [/grocer|food|fruit|snack/, 'apple'],
+  [/pet|cat|dog/, 'paw'],
+  [/electro|gadget/, 'smartphone'],
+];
+
+/** Icon glyph for a category (the API sends only uploaded icon images, so we guess from the name). */
+export function glyphFor(slug: string, nameEn: string): Glyph {
+  const key = `${slug} ${nameEn}`.toLowerCase();
+  for (const [re, g] of GLYPHS) if (re.test(key)) return g;
+  return 'grid';
+}
+
+export type TabId = 'new' | 'popular' | 'under';
+export const PICKED_LIMIT = 12;
+/** Query per "Picked for you" tab (maxPrice is paisa: ৳1,000). */
+export const PICKED_QUERY: Record<TabId, Record<string, string>> = {
+  new: { sort: 'newest', limit: String(PICKED_LIMIT) },
+  popular: { sort: 'popular', limit: String(PICKED_LIMIT) },
+  under: { sort: 'popular', maxPrice: '100000', limit: String(PICKED_LIMIT) },
+};
