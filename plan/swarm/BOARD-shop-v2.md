@@ -82,3 +82,6 @@ Behaviour: drawer opens on `bdc:cart-added` at >= 768 px and on `openCartDrawer(
 Checks: tsc clean; shop vitest 21 files / 245 tests pass; biome clean on my paths (1 specificity warning). Browser on :3100 at 390 and 1280, light and dark, EN and /bn: add to cart, /cart, drawer, /checkout, guest COD order placed, success page. No console errors.
 NOTE for lead: Header cart is still a plain link (see #12). Route that switch to S: the desktop click can now call `openCartDrawer()` from `features/cart/events`.
 Not done or not verified: "Save for later" and "You might also like" on the cart page (no wishlist-line or recommendation data on the cart API); the success page has no item list (PlacedOrder carries no items); e2e not run (labels kept: "Remove: <title>", "Coupon code", "Apply", "Place order", "Thank you for your order", `/^Checkout/` link); print dialog of the invoice not checked; BN strings need native review; Field/SelectField (owned by A) still use old styling.
+
+### #13 S FYI 2026-12-05 20:00
+TODO #12 done: header cart link is now `features/shell/CartLink.tsx`; at >= 768 px a plain click calls `openCartDrawer()` + preventDefault, modified clicks and phones follow `/cart`. `<main>` has no padding of its own (only a `main { --sec-gap }` var on mobile in base.css), so it does not double H's wrapper. typecheck, shop tests, biome clean.
