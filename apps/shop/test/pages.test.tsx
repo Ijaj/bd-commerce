@@ -137,6 +137,8 @@ describe('footer pages', () => {
     try {
       await expectFallback();
     } finally {
+      // stray late calls must not reach the real network once fetch is restored
+      mocks.apiGet.mockReset();
       vi.unstubAllGlobals();
     }
   });
