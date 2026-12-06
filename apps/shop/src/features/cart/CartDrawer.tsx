@@ -10,6 +10,7 @@ import { formatPrice, localizeDigits } from '~/lib/format';
 import s from './CartDrawer.module.css';
 import { CART_ADDED_EVENT, CART_DRAWER_EVENT, type CartAddedDetail } from './events';
 import { QtyStepper } from './QtyStepper';
+import { SaveForLater } from './SaveForLater';
 import { refreshCart, removeLine, setQty, useCart } from './store';
 
 const FOCUSABLE =
@@ -210,6 +211,12 @@ export function CartDrawer({ lang }: { lang: Lang }) {
                         )}
                         <span className={s.price}>{formatPrice(l.unitPriceP * l.qty, lang)}</span>
                       </div>
+                      <SaveForLater
+                        line={l}
+                        lang={lang}
+                        className={s.saveLater}
+                        disabled={busy === l.variantId}
+                      />
                     </div>
                     <button
                       type="button"

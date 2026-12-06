@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { fetchSimilar } from '~/features/browse/api';
 import { type CartNotice, CartView } from '~/features/cart/CartView';
 import { cartCookie, getCart } from '~/features/cart/server';
 import { dict } from '~/i18n';
@@ -32,7 +33,15 @@ export default async function Page({
   const { lang } = await routeParams(params);
   const { notice } = await searchParams;
   const [cart, site] = await Promise.all([getCart(await cartCookie()), getSite()]);
+  const first = cart?.items[0];
+  const similar = first ? await fetchSimilar(first.slug) : [];
   return (
-    <CartView lang={lang} initial={cart} site={site} notice={NOTICES.find((n) => n === notice)} />
+    <CartView
+      lang={lang}
+      initial={cart}
+      site={site}
+      similar={similar}
+      notice={NOTICES.find((n) => n === notice)}
+    />
   );
 }

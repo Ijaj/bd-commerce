@@ -668,3 +668,47 @@
     stroke-dashoffset: 0;
   }
 }
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: var(--bdc-space-3);
+  align-items: center;
+  padding-block: var(--bdc-space-3);
+  border-bottom: 1px solid var(--bdc-line);
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.itemThumb {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--bdc-r-md);
+  overflow: hidden;
+  background: var(--bdc-surface-2);
+}
+.itemInfo {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.itemName {
+  color: var(--bdc-ink);
+  font-weight: var(--bdc-w-semibold, 600);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.itemSub {
+  color: var(--bdc-ink-3);
+  font-size: var(--bdc-fs-xs);
+}
+.itemTotal {
+  font-family: var(--bdc-font-display);
+  white-space: nowrap;
+}
