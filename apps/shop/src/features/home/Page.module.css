@@ -1,0 +1,15 @@
+/* home page rhythm: sections stack with the shared section gap (board `.bdc-main`) */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bdc-section-gap);
+  padding-block: var(--bdc-space-4) var(--bdc-section-gap);
+}
+.page > * {
+  min-width: 0;
+}
+@media (max-width: 767.98px) {
+  .page {
+    padding-top: var(--bdc-space-2);
+  }
+}

@@ -17,10 +17,13 @@ export function WishlistHeart({
   productId,
   lang,
   className,
+  size = 'md',
 }: {
   productId: string;
   lang: Lang;
   className?: string;
+  /** "lg" = outlined 44px button for the product page. */
+  size?: 'md' | 'lg';
 }) {
   const router = useRouter();
   const { me } = useSession();
@@ -54,13 +57,14 @@ export function WishlistHeart({
   return (
     <button
       type="button"
-      className={`${s.heart} ${on ? s.on : ''} ${className ?? ''}`}
+      className={`${s.heart} ${size === 'lg' ? s.lg : ''} ${on ? s.on : ''} ${className ?? ''}`}
       aria-pressed={on}
       aria-label={label}
       title={label}
       onClick={toggle}
+      data-on={on ? '' : undefined}
     >
-      <Icon name="heart" size={20} />
+      <Icon name="heart" size={size === 'lg' ? 22 : 19} />
     </button>
   );
 }

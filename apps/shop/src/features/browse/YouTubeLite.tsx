@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
+import s from '~/features/product/product.module.css';
 import { PlayIcon } from './icons';
-import s from './Product.module.css';
 
 /** Q26 video: a thumbnail until clicked, then the privacy-enhanced iframe (no YouTube JS on load). */
 export function YouTubeLite({

@@ -1,0 +1,27 @@
+.note {
+  display: grid;
+  justify-items: center;
+  gap: var(--bdc-space-3);
+  padding: var(--bdc-space-10) var(--bdc-space-4);
+  border: 1px dashed var(--bdc-line-strong);
+  border-radius: var(--bdc-r-lg);
+  color: var(--bdc-ink-3);
+  text-align: center;
+}
+
+/* board `.bdc-sechead--tabs`: tabs drop under the title on phones */
+.head :global(.bdc-sechead) {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.head :global([role="tablist"]) {
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .head :global(.bdc-sechead) {
+    flex-wrap: nowrap;
+  }
+  .head :global([role="tablist"]) {
+    width: auto;
+  }
+}

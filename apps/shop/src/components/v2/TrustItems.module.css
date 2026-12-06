@@ -1,0 +1,104 @@
+.reset {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bdc-space-2);
+}
+@media (min-width: 768px) {
+  .strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.stripItem {
+  display: flex;
+  align-items: center;
+  gap: var(--bdc-space-3);
+  min-width: 0;
+  padding: var(--bdc-space-3);
+  border-radius: var(--bdc-r-md);
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+}
+@media (min-width: 1100px) {
+  .stripItem {
+    padding: var(--bdc-space-4);
+  }
+}
+.stripIcon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--bdc-r-sm);
+  background: var(--bdc-accent-soft);
+  color: var(--bdc-accent-ink);
+}
+.stripT {
+  display: block;
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-bold);
+  line-height: var(--bdc-lh-snug);
+}
+.stripS {
+  display: block;
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
+  line-height: var(--bdc-lh-snug);
+}
+.assure {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--bdc-space-2);
+}
+.assureItem {
+  display: flex;
+  align-items: center;
+  gap: var(--bdc-space-2);
+  min-width: 0;
+  padding: var(--bdc-space-3);
+  border-radius: var(--bdc-r-md);
+  background: var(--bdc-surface-2);
+  font-size: var(--bdc-fs-xs);
+  line-height: var(--bdc-lh-snug);
+  color: var(--bdc-ink-2);
+}
+.assureItem svg {
+  color: var(--bdc-accent-ink);
+}
+.assureItem b {
+  display: block;
+  color: var(--bdc-ink);
+  font-size: var(--bdc-fs-sm);
+}
+.list {
+  color: inherit;
+  display: grid;
+  gap: var(--bdc-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.listItem {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--bdc-space-3);
+  font-size: var(--bdc-fs-xs);
+  line-height: var(--bdc-lh-snug);
+}
+.listItem svg {
+  margin-top: 2px;
+  opacity: 0.85;
+}
+.listItem b {
+  display: block;
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-bold);
+}
+.sub {
+  opacity: 0.85;
+}

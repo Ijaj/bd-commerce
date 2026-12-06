@@ -3,13 +3,14 @@ import { AuthModule } from '../auth/auth.module';
 import { MaintenanceMiddleware } from './maintenance.middleware';
 import { SettingsController, SiteController } from './settings.controller';
 import { SettingsService } from './settings.service';
+import { SiteDeliveryService } from './site-delivery.service';
 
 @Global()
 @Module({
   imports: [AuthModule],
   controllers: [SettingsController, SiteController],
-  providers: [SettingsService],
-  exports: [SettingsService],
+  providers: [SettingsService, SiteDeliveryService],
+  exports: [SettingsService, SiteDeliveryService],
 })
 export class SettingsModule implements NestModule {
   configure(consumer: MiddlewareConsumer) {

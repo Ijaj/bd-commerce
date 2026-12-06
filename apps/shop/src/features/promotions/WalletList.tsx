@@ -33,7 +33,7 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
       <div className={s.walletEmpty}>
         <p>{t.wallet.empty}</p>
         <p className={s.facts}>{t.wallet.emptyBody}</p>
-        <Link className="btn btn-primary" href={href(lang, '/offers')}>
+        <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/offers')}>
           {t.wallet.browse}
         </Link>
       </div>
@@ -68,7 +68,7 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
                 <div className={s.couponAct}>
                   <button
                     type="button"
-                    className="btn btn-ghost"
+                    className="bdc-btn"
                     disabled={busy === c.couponId}
                     onClick={() => uncollect(c.couponId)}
                   >

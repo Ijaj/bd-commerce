@@ -1,0 +1,37 @@
+import type { CardV2Dict } from './card.en';
+
+/** Bangla twin of card.en.ts (same keys; typecheck enforces it). */
+export const cardV2Bn: CardV2Dict = {
+  save: 'আপনি বাঁচাচ্ছেন {amt}',
+  was: 'আগের দাম',
+  flash: 'ফ্ল্যাশ',
+  claimed: '{n}% বিক্রি',
+  onlyLeft: 'মাত্র {n}টি বাকি',
+  endsIn: 'শেষ হবে',
+  startsIn: 'শুরু হবে',
+  ended: 'অফার শেষ',
+  live: 'লাইভ',
+  days: 'দিন',
+  hours: 'ঘণ্টা',
+  minutes: 'মিনিট',
+  seconds: 'সেকেন্ড',
+  dayShort: 'দিন',
+  scrollPrev: 'বামে স্ক্রল করুন',
+  scrollNext: 'ডানে স্ক্রল করুন',
+  toasts: 'নোটিফিকেশন',
+  dismiss: 'বন্ধ করুন',
+  loading: 'লোড হচ্ছে',
+  wishlistAdded: 'উইশলিস্টে রাখা হয়েছে',
+  couponOff: 'ছাড়',
+  trust: {
+    cod: 'ক্যাশ অন ডেলিভারি',
+    codSub: 'হাতে পেয়ে টাকা দিন',
+    fast: 'দ্রুত ডেলিভারি',
+    fastDefault: 'সারা দেশে ডেলিভারি',
+    fastFrom: '{charge} থেকে · {min}–{max} দিন',
+    returns: 'সহজ রিটার্ন',
+    returnsSub: 'নীতিমালা অনুযায়ী',
+    genuine: '১০০% আসল পণ্য',
+    genuineSub: 'ব্র্যান্ড থেকে সংগ্রহ',
+  },
+};

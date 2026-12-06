@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { Breadcrumb } from '~/components/Breadcrumb';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
 import { WishlistGrid } from '~/features/account/WishlistGrid';
+import s from '~/features/browse/Page.module.css';
 import { dict } from '~/i18n';
-import { alternatesFor } from '~/i18n/routing';
+import { alternatesFor, href } from '~/i18n/routing';
 import { ApiHttpError, serverApi } from '~/lib/api';
 import { type LangProps, routeParams } from '~/lib/lang';
 import type { ProductCard } from '~/lib/types';
@@ -25,9 +27,19 @@ export default async function Page({ params }: LangProps) {
   const items: ProductCard[] = r.data.items;
 
   return (
-    <div className="wrap page">
+    <div className={`bdc-wrap ${s.page}`}>
       <SessionSeed me={me} />
-      <h1 className="page-title">{dict(lang).account.wishlistTitle}</h1>
+      <Breadcrumb
+        lang={lang}
+        items={[
+          { label: dict(lang).common.home, href: href(lang, '/') },
+          { label: dict(lang).account.wishlistTitle },
+        ]}
+      />
+      <header className={s.pageTitle}>
+        <h1 className={s.title}>{dict(lang).account.wishlistTitle}</h1>
+        <p className={s.sub}>{dict(lang).v2.listing.wishlistSub}</p>
+      </header>
       <WishlistGrid lang={lang} items={items} />
     </div>
   );

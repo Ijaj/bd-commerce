@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { Icon } from '~/components/Icon';
 import { call } from '~/features/account/lib';
 import { ensureSession, useSession } from '~/features/account/session';
+import pd from '~/features/product/product.module.css';
 import type { Lang } from '~/i18n';
 import { browserApi } from '~/lib/api-browser';
 import { CouponCard } from './CouponCard';
@@ -21,6 +23,7 @@ export function CouponsSection({
   heading,
   empty,
   className,
+  compact = false,
 }: {
   lang: Lang;
   slug?: string;
@@ -30,6 +33,8 @@ export function CouponsSection({
   /** Shown when there is nothing; omit to render nothing at all. */
   empty?: string;
   className?: string;
+  /** Product page: small heading in the v2 style instead of the section heading. */
+  compact?: boolean;
 }) {
   const [items, setItems] = useState<PublicCoupon[] | null>(initial ?? null);
   const { me } = useSession();
@@ -54,23 +59,30 @@ export function CouponsSection({
   }, [slug, userId]);
 
   if (!items) return null;
+  const headingEl = () =>
+    compact ? (
+      <h2 className={pd.couponHead}>
+        <Icon name="tag" size={18} />
+        {heading}
+      </h2>
+    ) : (
+      <div className="sec-head">
+        <h2>{heading}</h2>
+      </div>
+    );
   if (items.length === 0) {
     if (!empty) return null;
     return (
       <section className={`${s.section} ${className ?? ''}`} aria-label={heading}>
-        <div className="sec-head">
-          <h2>{heading}</h2>
-        </div>
+        {headingEl()}
         <p className={s.facts}>{empty}</p>
       </section>
     );
   }
   return (
     <section className={`${s.section} ${className ?? ''}`} aria-label={heading}>
-      <div className="sec-head">
-        <h2>{heading}</h2>
-      </div>
-      <ul className={s.coupons}>
+      {headingEl()}
+      <ul className={compact ? pd.couponList : s.coupons}>
         {items.map((c) => (
           <CouponCard key={c.id} coupon={c} lang={lang} nextPath={nextPath} />
         ))}

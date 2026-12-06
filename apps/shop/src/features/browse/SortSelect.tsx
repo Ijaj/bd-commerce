@@ -27,7 +27,13 @@ export function SortSelect({
       ))}
       <label className={className}>
         <span>{label}</span>
-        <select name="sort" defaultValue={value} onChange={() => form.current?.requestSubmit()}>
+        <select
+          className="bdc-select"
+          aria-label={label}
+          name="sort"
+          defaultValue={value}
+          onChange={() => form.current?.requestSubmit()}
+        >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -36,7 +42,7 @@ export function SortSelect({
         </select>
       </label>
       <noscript>
-        <button type="submit" className="btn btn-sm btn-ghost">
+        <button type="submit" className="bdc-btn bdc-btn--sm">
           {apply}
         </button>
       </noscript>

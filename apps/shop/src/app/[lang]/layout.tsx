@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Hind_Siliguri, Poppins } from 'next/font/google';
+import { Anek_Bangla, Bricolage_Grotesque, Hind_Siliguri, Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { AnnouncementBar } from '~/components/shell/AnnouncementBar';
 import { BottomNav } from '~/components/shell/BottomNav';
@@ -7,28 +7,51 @@ import { Footer } from '~/components/shell/Footer';
 import { Header } from '~/components/shell/Header';
 import { Maintenance } from '~/components/shell/Maintenance';
 import { UtilityBar } from '~/components/shell/UtilityBar';
+import { Toaster } from '~/components/v2/Toaster';
 import { ServiceWorkerRegister } from '~/features/account/ServiceWorkerRegister';
 import { RefCapture } from '~/features/affiliate/RefCapture';
+import { CartDrawer } from '~/features/cart/CartDrawer';
+import { getCategoryTree } from '~/features/home/data';
+import { fetchFooterPages } from '~/features/pages/data';
+import { MobileMenu } from '~/features/shell/MobileMenu';
 import { dict } from '~/i18n';
 import { getSite } from '~/lib/api';
 import { SITE_URL } from '~/lib/env';
 import { type LangProps, routeParams } from '~/lib/lang';
 import '~/styles/tokens.css';
 import '~/styles/base.css';
+import '~/styles/v2/tokens.css';
+import '~/styles/v2/primitives.css';
 
-// Fonts per brand D. Q113: regular weight, 700 only for h1, current breadcrumb and logo. Font choice may change later (owner).
-const poppins = Poppins({
+// Fonts per shop-v2 (C101): Bricolage Grotesque (display) + Inter (body); Bangla: Anek Bangla (display) + Hind Siliguri (body).
+// Self-hosted by next/font at build time. Variables are read by styles/v2/tokens.css (--bdc-font-*).
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['400', '700', '800'],
-  variable: '--font-poppins',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-bricolage',
   display: 'swap',
+});
+const inter = Inter({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+const anek = Anek_Bangla({
+  subsets: ['bengali', 'latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-anek',
+  display: 'swap',
+  preload: false,
 });
 const hind = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
-  weight: ['400', '700'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-hind',
   display: 'swap',
+  preload: false,
 });
+const FONT_VARS = [bricolage, inter, anek, hind].map((f) => f.variable).join(' ');
 
 // No `dynamicParams = false` here: child segments inherit it and Next 16 then 404s every
 // /p/[slug] not built ahead. Unknown languages 404 via routeParams() instead.
@@ -73,16 +96,16 @@ export default async function RootLayout({
   params,
 }: LangProps & { children: ReactNode }) {
   const { lang } = await routeParams(params);
-  const site = await getSite();
+  const [site, tree, pages] = await Promise.all([getSite(), getCategoryTree(), fetchFooterPages()]);
   const d = dict(lang);
 
   return (
-    <html lang={lang} className={`${poppins.variable} ${hind.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={FONT_VARS} suppressHydrationWarning>
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static constant, no user input */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>
+      <body className="bdc-root">
         {site?.maintenance.enabled ? (
           <Maintenance lang={lang} site={site} />
         ) : (
@@ -91,11 +114,14 @@ export default async function RootLayout({
               {d.skip}
             </a>
             <AnnouncementBar lang={lang} site={site} />
-            <UtilityBar lang={lang} hotline={site?.contact?.hotline} />
-            <Header lang={lang} />
+            <UtilityBar lang={lang} site={site} hasFaq={pages.some((p) => p.slug === 'faq')} />
+            <Header lang={lang} site={site} />
             <main id="main">{children}</main>
-            <Footer lang={lang} contact={site?.contact} />
+            <Footer lang={lang} site={site} />
             <BottomNav lang={lang} />
+            <CartDrawer lang={lang} />
+            <MobileMenu lang={lang} site={site} tree={tree} />
+            <Toaster lang={lang} />
             <ServiceWorkerRegister />
             <RefCapture />
           </>

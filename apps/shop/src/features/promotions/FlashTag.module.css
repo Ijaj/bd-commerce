@@ -1,0 +1,13 @@
+.tag {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bdc-space-2);
+  min-height: 24px;
+  pointer-events: none;
+}
+.cd {
+  color: var(--bdc-sale-ink);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-semibold);
+}

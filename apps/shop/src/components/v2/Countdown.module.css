@@ -1,0 +1,20 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bdc-space-3);
+}
+.group {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.days {
+  font-size: var(--bdc-fs-xs);
+}
+.lightMini.lightMini :global(.bdc-cd__d) {
+  background: var(--bdc-ink);
+  color: var(--bdc-bg);
+}
+.lightMini.lightMini :global(.bdc-cd__sep) {
+  color: var(--bdc-ink-3);
+}

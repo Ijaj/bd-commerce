@@ -57,14 +57,14 @@ export function LinksTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
           <div className={s.linkRow}>
             <input
               id="af-out"
-              className="input"
+              className="bdc-input"
               readOnly
               value={link ?? ''}
               onFocus={(e) => e.currentTarget.select()}
             />
             <button
               type="button"
-              className="btn btn-primary"
+              className="bdc-btn bdc-btn--primary"
               disabled={!link}
               onClick={() => link && void copy(link)}
             >
@@ -88,7 +88,7 @@ export function LinksTab({ lang, me }: { lang: Lang; me: AffiliateMe }) {
           <span className={s.code}>{code}</span>
         </div>
         <p className={s.muted}>{t.codeBody}</p>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => void copy(code)}>
+        <button type="button" className="bdc-btn bdc-btn--sm" onClick={() => void copy(code)}>
           {t.copyCode}
         </button>
       </section>

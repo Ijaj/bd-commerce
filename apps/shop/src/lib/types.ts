@@ -62,16 +62,50 @@ export type Me = {
 
 export type Localized = { en: string; bn: string };
 
-/** GET /v1/public/site. `contact` is requested on the board; optional until the API returns it. */
+/** Shop contact (`shop_contact` setting). Fields beyond hotline/email arrive with B1 (C102); empty = hide. */
+export type ShopContact = {
+  hotline: string;
+  email: string;
+  /** Digits incl. country code, e.g. '8801700000000'. */
+  whatsapp?: string;
+  address?: Localized;
+  social?: { facebook?: string; instagram?: string; youtube?: string; tiktok?: string };
+};
+
+/** One delivery zone as shown on product/cart pages (B2, C102). */
+export type DeliveryZoneSummary = {
+  id: string;
+  nameEn: string;
+  nameBn: string | null;
+  chargeP: number;
+  etaMinDays: number;
+  etaMaxDays: number;
+  /** null = never free, 0 = always free, else free when subtotal >= this. */
+  freeAboveP: number | null;
+  isDefault: boolean;
+};
+
+/** GET /v1/public/site. Optional fields: older API builds omit them (UI must fall back). */
 export type SiteStatus = {
   maintenance: { enabled: boolean; message: Localized };
-  announcement: { text: Localized; link: string | null } | null;
+  announcement: { text: Localized; link: string | null; endsAt?: string | null } | null;
   flags: {
     online_payments_enabled: boolean;
     advance_payments_enabled: boolean;
     preorders_enabled: boolean;
   };
-  contact?: { hotline: string; email: string };
+  contact?: ShopContact;
   /** False on test deployments where signup skips the SMS code (C100). Absent = required. */
   customerOtpRequired?: boolean;
+  delivery?: { zones: DeliveryZoneSummary[] };
+};
+
+/** GET /v1/public/brands item (B3, C102). */
+export type BrandCard = {
+  id: string;
+  slug: string;
+  nameEn: string;
+  nameBn: string | null;
+  logo: ImageSet | null;
+  productCount: number;
 };

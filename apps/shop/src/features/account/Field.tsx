@@ -25,7 +25,7 @@ export function Field({ label, hideLabel, hint, error, className, ...input }: Pr
       <input
         {...input}
         id={id}
-        className={`input ${error ? s.invalid : ''} ${className ?? ''}`}
+        className={`bdc-input ${error ? s.invalid : ''} ${className ?? ''}`}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
       />
@@ -67,7 +67,7 @@ export function PasswordField({
           {...input}
           id={id}
           type={shown ? 'text' : 'password'}
-          className={`input ${error ? s.invalid : ''}`}
+          className={`bdc-input ${error ? s.invalid : ''}`}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy || undefined}
         />

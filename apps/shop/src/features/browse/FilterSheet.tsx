@@ -1,7 +1,6 @@
 'use client';
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Icon } from '~/components/Icon';
-import { FilterIcon } from './icons';
 import s from './Listing.module.css';
 
 /**
@@ -55,11 +54,12 @@ export function FilterSheet({
         {...(open ? { role: 'dialog', 'aria-modal': true } : {})}
         onChange={(e) => {
           // desktop: apply on change; the sheet waits for its "Show results" button
-          if (window.matchMedia('(min-width: 1024px)').matches) {
+          if (window.matchMedia('(min-width: 1100px)').matches) {
             (e.target as HTMLElement).closest('form')?.requestSubmit();
           }
         }}
       >
+        <div className={s.grab} aria-hidden="true" />
         <div className={s.sheetHead}>
           <h2>{labels.filters}</h2>
           <button type="button" className={s.iconBtn} onClick={close} aria-label={labels.close}>
@@ -73,12 +73,12 @@ export function FilterSheet({
           <button
             ref={openerRef}
             type="button"
-            className={`btn btn-ghost ${s.filterBtn}`}
+            className={`bdc-btn ${s.filterBtn}`}
             aria-haspopup="dialog"
             aria-expanded={open}
             onClick={() => setOpen(true)}
           >
-            <FilterIcon />
+            <Icon name="filter" size={18} />
             <span>{labels.filter}</span>
             {activeCount > 0 ? <span className={s.fc}>{activeCount}</span> : null}
           </button>
