@@ -19287,6 +19287,12 @@
                     "null"
                   ]
                 },
+                "flashClaimedPct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
                 "ratingAvg": {
                   "type": "number"
                 },
@@ -19333,6 +19339,7 @@
                 "compareAtP",
                 "discountPct",
                 "flashEndsAt",
+                "flashClaimedPct",
                 "ratingAvg",
                 "ratingCount",
                 "soldCount",
@@ -20244,6 +20251,18 @@
                     "null"
                   ]
                 },
+                "flashClaimedPct": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "ratingAvg": {
                   "type": "number"
                 },
@@ -20291,6 +20310,7 @@
                 "compareAtP",
                 "discountPct",
                 "flashEndsAt",
+                "flashClaimedPct",
                 "ratingAvg",
                 "ratingCount",
                 "soldCount",
@@ -20555,6 +20575,18 @@
                     "null"
                   ]
                 },
+                "flashClaimedPct": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
                 "ratingAvg": {
                   "type": "number"
                 },
@@ -20602,6 +20634,7 @@
                 "compareAtP",
                 "discountPct",
                 "flashEndsAt",
+                "flashClaimedPct",
                 "ratingAvg",
                 "ratingCount",
                 "soldCount",
@@ -21176,6 +21209,18 @@
                 "null"
               ]
             },
+            "flashClaimedPct": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
             "ratingAvg": {
               "type": "number"
             },
@@ -21223,6 +21268,7 @@
             "compareAtP",
             "discountPct",
             "flashEndsAt",
+            "flashClaimedPct",
             "ratingAvg",
             "ratingCount",
             "soldCount",
@@ -21529,6 +21575,11 @@
                           "minimum": -9007199254740991,
                           "maximum": 9007199254740991
                         },
+                        "limit": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
                         "perCustomerLimit": {
                           "anyOf": [
                             {
@@ -21545,6 +21596,7 @@
                       "required": [
                         "endsAt",
                         "remaining",
+                        "limit",
                         "perCustomerLimit"
                       ]
                     },
@@ -38766,6 +38818,18 @@
                               "null"
                             ]
                           },
+                          "flashClaimedPct": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "ratingAvg": {
                             "type": "number"
                           },
@@ -38813,6 +38877,7 @@
                           "compareAtP",
                           "discountPct",
                           "flashEndsAt",
+                          "flashClaimedPct",
                           "ratingAvg",
                           "ratingCount",
                           "soldCount",
@@ -38990,6 +39055,18 @@
                               "null"
                             ]
                           },
+                          "flashClaimedPct": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
                           "ratingAvg": {
                             "type": "number"
                           },
@@ -39037,6 +39114,7 @@
                           "compareAtP",
                           "discountPct",
                           "flashEndsAt",
+                          "flashClaimedPct",
                           "ratingAvg",
                           "ratingCount",
                           "soldCount",

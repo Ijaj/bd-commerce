@@ -18,6 +18,7 @@ const SALE_ACTIVE = sql`(v.sale_price_p IS NOT NULL AND v.sale_price_p < v.price
  */
 const FLASH_BY_PRODUCT = sql`(
   SELECT DISTINCT ON (fv.product_id) fv.product_id, fi.flash_price_p AS fp,
+    fi.qty_limit AS qty_limit, fi.qty_sold AS qty_sold,
     GREATEST(coalesce(fv.compare_at_p, 0), fv.price_p) AS compare
   FROM flash_sale_items fi
   JOIN flash_sales fs ON fs.id = fi.flash_sale_id

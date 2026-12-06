@@ -30,6 +30,8 @@ export type ProductCard = {
   discountPct: number | null;
   /** Set while priceP is a live flash price: the countdown target. */
   flashEndsAt?: string | null;
+  /** Share of the flash stock already sold (0-100) while flashEndsAt is set. */
+  flashClaimedPct?: number | null;
   ratingAvg: number;
   ratingCount: number;
   soldCount: number;

@@ -195,7 +195,11 @@ describe('StockBar', () => {
     rerender(<StockBar remaining={0} total={0} lang="en" />);
     expect(container.firstChild).toBeNull();
     rerender(<StockBar remaining={30} total={40} lang="bn" />);
-    expect(screen.getByText('২৫% বিক্রি')).toBeInTheDocument();
+    expect(screen.getByText('২৫% বিক্রি হয়েছে')).toBeInTheDocument();
+  });
+  it('prefers the server claimed percent', () => {
+    render(<StockBar claimedPct={37} lang="en" size="sm" />);
+    expect(screen.getByText('37% claimed')).toBeInTheDocument();
   });
 });
 

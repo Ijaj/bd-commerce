@@ -143,9 +143,20 @@ export function ProductCard({
         <div className={s.foot}>
           <Price lang={lang} priceP={p.priceP} compareAtP={p.compareAtP} discountPct={null} />
           {flash ? (
-            <StockBar remaining={flash.remaining} total={flash.qtyLimit} lang={lang} size="sm" />
+            <StockBar
+              remaining={flash.remaining}
+              total={flash.qtyLimit}
+              claimedPct={p.flashClaimedPct ?? null}
+              lang={lang}
+              size="sm"
+            />
           ) : p.flashEndsAt ? (
-            <FlashTag endsAt={p.flashEndsAt} lang={lang} />
+            <>
+              <FlashTag endsAt={p.flashEndsAt} lang={lang} />
+              {p.flashClaimedPct != null ? (
+                <StockBar claimedPct={p.flashClaimedPct} lang={lang} size="sm" />
+              ) : null}
+            </>
           ) : null}
         </div>
       </div>
