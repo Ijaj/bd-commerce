@@ -144,15 +144,6 @@
 .tile svg {
   color: var(--bdc-primary);
 }
-.tileText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.tileHint {
-  font-size: 12px;
-  color: var(--bdc-ink-3);
-}
 @media (min-width: 720px) {
   .home {
     grid-template-columns: 1fr 1fr;
@@ -161,12 +152,6 @@
     grid-column: 1 / -1;
     grid-template-columns: repeat(3, 1fr);
   }
-}
-.wishTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--bdc-space-3);
 }
 .remove {
   display: inline-grid;

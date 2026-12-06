@@ -9,21 +9,6 @@
   flex-direction: column;
   gap: var(--bdc-space-3);
 }
-.orderRow {
-  display: grid;
-  grid-template-columns: 64px 1fr auto;
-  gap: var(--bdc-space-3);
-  align-items: center;
-  padding: var(--bdc-space-3);
-  background: var(--bdc-surface);
-  border: 1px solid var(--bdc-line);
-  box-shadow: var(--bdc-shadow-xs);
-  border-radius: var(--bdc-r-lg);
-  transition: border-color 0.15s;
-}
-.orderRow:hover {
-  border-color: var(--bdc-primary);
-}
 .thumb {
   display: block;
   width: 64px;
@@ -38,16 +23,6 @@
   height: 100%;
   object-fit: cover;
 }
-.orderText,
-.orderSide {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-.orderSide {
-  align-items: flex-end;
-}
 .badge {
   display: inline-block;
   padding: 3px 11px;
@@ -57,24 +32,6 @@
   color: var(--bdc-ink);
   font-size: 12px;
   white-space: nowrap;
-}
-.st_delivered,
-.st_completed {
-  background: color-mix(in srgb, var(--bdc-accent-ink) 14%, var(--bdc-surface));
-  color: var(--bdc-accent-ink);
-  border-color: color-mix(in srgb, var(--bdc-accent-ink) 40%, transparent);
-}
-.st_cancelled,
-.st_delivery_failed,
-.st_failed {
-  background: color-mix(in srgb, var(--bdc-sale) 12%, var(--bdc-surface));
-  color: var(--bdc-sale);
-}
-.st_shipped,
-.st_partially_shipped,
-.st_processing {
-  background: color-mix(in srgb, var(--bdc-primary) 12%, var(--bdc-surface));
-  color: var(--bdc-primary);
 }
 .pager {
   display: flex;
@@ -102,13 +59,6 @@
   grid-template-columns: 1fr;
   gap: var(--bdc-space-4);
   align-items: start;
-}
-.colMain,
-.colSide {
-  display: flex;
-  flex-direction: column;
-  gap: var(--bdc-space-4);
-  min-width: 0;
 }
 .card {
   display: flex;
@@ -144,9 +94,6 @@
   gap: 2px;
   min-width: 0;
   overflow-wrap: anywhere;
-}
-.itemName:hover {
-  color: var(--bdc-primary);
 }
 .rows {
   margin: 0;
@@ -227,22 +174,8 @@
 .current .dot::after {
   content: none;
 }
-.stepText {
-  display: flex;
-  flex-direction: column;
-}
-.current .stepText > span:first-child {
-  color: var(--bdc-primary);
-}
 
 /* track */
-.trackWrap {
-  max-width: 480px;
-  margin: var(--bdc-space-8) auto;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bdc-space-4);
-}
 .form {
   display: flex;
   flex-direction: column;
@@ -252,12 +185,6 @@
   border: 1px solid var(--bdc-line);
   border-radius: var(--bdc-r-lg);
   box-shadow: var(--bdc-shadow-xs);
-}
-.trackFacts {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--bdc-space-2);
 }
 
 /* addresses */
@@ -370,23 +297,6 @@
   padding: var(--bdc-space-3);
   background: var(--bdc-surface-2);
   border-radius: var(--bdc-r-lg);
-}
-.shipmentHead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--bdc-space-3);
-  flex-wrap: wrap;
-  width: 100%;
-}
-.shipmentFacts {
-  margin: 0;
-  width: 100%;
-}
-.shipmentItems {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 .cancelReason {
   display: flex;
