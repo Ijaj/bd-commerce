@@ -17,7 +17,8 @@ describe('public site payload (storefront v2)', () => {
   });
   beforeEach(async () => {
     await resetDb(app);
-    await prisma.deliveryZone.deleteMany();
+    // orders from earlier test files reference zones (RESTRICT FK): clear them with the zones
+    await prisma.$executeRawUnsafe('TRUNCATE delivery_zones CASCADE');
     app.get(SiteDeliveryService).invalidate();
   });
   afterAll(() => app.close());
