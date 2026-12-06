@@ -3,6 +3,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { availableQty, effectivePrice } from '../../storefront/pricing';
 import { ProductCardService } from '../../storefront/product-card.service';
 import type { ProductCard } from '../../storefront/public.dto';
+import { claimedPct } from './flash-core';
 
 const DAY_MS = 86_400_000;
 const UPCOMING_DAYS = 7;
@@ -68,6 +69,8 @@ export class FlashPublicService {
           compareAtP: price.compareAtP,
           discountPct: price.discountPct,
           flashEndsAt: live && price.source === 'flash' ? s.endsAt.toISOString() : null,
+          flashClaimedPct:
+            live && price.source === 'flash' ? claimedPct(i.qtySold, i.qtyLimit) : null,
         };
         return [
           {

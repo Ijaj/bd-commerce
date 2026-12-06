@@ -233,6 +233,16 @@ export function CheckoutForm({
       etaMinDays: q.zone.etaMinDays,
       etaMaxDays: q.zone.etaMaxDays,
       zoneName: lang === 'bn' && q.zone.nameBn ? q.zone.nameBn : q.zone.nameEn,
+      items: (cart?.items ?? []).map((l) => ({
+        title: l.titleEn,
+        titleBn: l.titleBn,
+        options: l.optionsTextEn,
+        optionsBn: l.optionsTextBn,
+        qty: l.qty,
+        lineTotalP: l.unitPriceP * l.qty,
+        slug: l.slug,
+        image: l.image,
+      })),
       discounts: q.appliedCoupons.map((c) => ({
         name: c.name,
         code: c.code,

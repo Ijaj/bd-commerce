@@ -98,7 +98,8 @@ export default async function Page({ params }: LangProps) {
     },
   ];
 
-  const showReferral = affMe ? affMe.programEnabled !== false : false;
+  // C106: the referral card is for joined affiliates only; others see nothing here.
+  const showReferral = affMe?.joined === true && affMe.programEnabled !== false;
   const refLink = affMe?.joined && affMe.code ? buildLink('/', SITE_URL, affMe.code) : null;
 
   return (

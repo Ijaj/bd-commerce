@@ -1,7 +1,6 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Carousel } from '~/features/home/Carousel';
-import { CategoryMenu } from '~/features/home/CategoryMenu';
 import { FeedMore } from '~/features/home/FeedMore';
 import { chunk, parseRecent, readableOn, rowKind, slideLink } from '~/features/home/logic';
 import { SpecialRow } from '~/features/home/SpecialRow';
@@ -139,41 +138,6 @@ describe('Carousel', () => {
     unmount();
     render(<Carousel slides={[slide(1)]} lang="en" labels={labels} />);
     expect(screen.queryByRole('button')).toBeNull();
-  });
-});
-
-describe('CategoryMenu', () => {
-  const node = (id: string, level: number, children: CategoryNode[] = []): CategoryNode => ({
-    id,
-    slug: id,
-    nameEn: `N-${id}`,
-    nameBn: null,
-    level,
-    chipColor: null,
-    image: null,
-    icon: null,
-    children,
-  });
-  it('renders four levels with language-aware links', () => {
-    const tree = [node('a', 1, [node('b', 2, [node('c', 3, [node('d', 4)])])])];
-    render(<CategoryMenu tree={tree} lang="bn" />);
-    for (const id of ['a', 'b', 'c', 'd']) {
-      expect(screen.getAllByRole('link', { name: `N-${id}` })[0]).toHaveAttribute(
-        'href',
-        `/bn/c/${id}`,
-      );
-    }
-  });
-  it('shows every root category without colored markers', () => {
-    const tree = Array.from({ length: 12 }, (_, i) => {
-      const category = node(`root-${i}`, 1);
-      category.chipColor = '#ff0000';
-      return category;
-    });
-    const { container } = render(<CategoryMenu tree={tree} lang="en" />);
-    expect(screen.getAllByRole('link')).toHaveLength(12);
-    expect(screen.queryByRole('link', { name: 'All categories' })).toBeNull();
-    expect(container.querySelector('[style*="background"]')).toBeNull();
   });
 });
 

@@ -9,20 +9,20 @@ import { lowFlash } from './logic';
 /**
  * Product page flash strip, rendered as the first child of the price card: dark "Flash deal" band with the
  * ticking countdown, then scarcity ("only N left"), the claimed bar (when the total is known) and the
- * per-customer limit. `qtyLimit` (total units at the flash price) is optional: the product API does not send
- * it yet, so the claimed bar only shows when a caller passes it.
+ * per-customer limit. `limit` (total units at the flash price) comes from the product API; without it
+ * the claimed bar is skipped and only "only N left" shows.
  */
 export function FlashBox({
   flash,
   lang,
 }: {
-  flash: { endsAt: string; remaining: number; perCustomerLimit: number | null; qtyLimit?: number };
+  flash: { endsAt: string; remaining: number; perCustomerLimit: number | null; limit?: number };
   lang: Lang;
 }) {
   const t = dict(lang).promos.flash;
   const v = dict(lang).v2.product;
   const low = lowFlash(flash.remaining);
-  const showBar = !!flash.qtyLimit && flash.qtyLimit > 0;
+  const showBar = !!flash.limit && flash.limit > 0;
   return (
     <>
       <div className={s.deal}>
@@ -38,7 +38,7 @@ export function FlashBox({
       {showBar || low || flash.perCustomerLimit ? (
         <div className={s.dealFacts}>
           {showBar ? (
-            <StockBar remaining={flash.remaining} total={flash.qtyLimit ?? 0} lang={lang} />
+            <StockBar remaining={flash.remaining} total={flash.limit ?? 0} lang={lang} />
           ) : null}
           {low && !showBar ? (
             <p className={s.dealLow}>

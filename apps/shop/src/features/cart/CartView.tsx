@@ -4,18 +4,23 @@ import { useEffect, useState } from 'react';
 import { Breadcrumb } from '~/components/Breadcrumb';
 import { Icon } from '~/components/Icon';
 import { Img, tintFor } from '~/components/Img';
+import { ProductCard } from '~/components/ProductCard';
 import { EmptyState } from '~/components/States';
+import { HScroll } from '~/components/v2/HScroll';
+import { SectionHead } from '~/components/v2/SectionHead';
 import { TrustItems } from '~/components/v2/TrustItems';
 import { Notice } from '~/features/account/Field';
+import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { CartCoupons } from '~/features/promotions/CartCoupons';
 import { FlashTag } from '~/features/promotions/FlashTag';
 import { dict, fmt, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { formatPrice, localizeDigits } from '~/lib/format';
 import { deliverySummary } from '~/lib/site';
-import type { SiteStatus } from '~/lib/types';
+import type { ProductCard as Card, SiteStatus } from '~/lib/types';
 import s from './cart.module.css';
 import { QtyStepper } from './QtyStepper';
+import { SaveForLater } from './SaveForLater';
 import { refreshCart, removeLine, setCart, setQtyResult, useCart } from './store';
 import type { Cart, CartLine, CartNotice } from './types';
 
@@ -31,11 +36,14 @@ export function CartView({
   initial,
   notice,
   site = null,
+  similar = [],
 }: {
   lang: Lang;
   initial: Cart | null;
   notice?: CartNotice;
   site?: SiteStatus | null;
+  /** Similar products of the first cart line (max 8 shown, minus what is already in the cart). */
+  similar?: Card[];
 }) {
   const d = dict(lang).cart;
   const v = dict(lang).v2.cart;
@@ -116,6 +124,8 @@ export function CartView({
   const countLabel =
     cart.count === 1 ? d.item1 : fmt(d.items, { n: localizeDigits(cart.count, lang) });
   const net = Math.max(cart.subtotalP - cart.discountP, 0);
+  const inCart = new Set(cart.items.map((l) => l.productId));
+  const suggestions = similar.filter((c) => !inCart.has(c.id)).slice(0, 8);
 
   return (
     <div className={`bdc-wrap ${s.page}`}>
@@ -203,6 +213,21 @@ export function CartView({
           </div>
         </div>
       </div>
+      {suggestions.length > 0 ? (
+        <section className={s.also} aria-label={d.alsoLike}>
+          <SectionHead title={d.alsoLike} id="cart-also-h" />
+          <HScroll ariaLabel={d.alsoLike} lang={lang}>
+            {suggestions.map((c) => (
+              <ProductCard
+                key={c.id}
+                product={c}
+                lang={lang}
+                heart={<WishlistHeart productId={c.id} lang={lang} />}
+              />
+            ))}
+          </HScroll>
+        </section>
+      ) : null}
       <div className={`${s.checkbar} bdc-phone-only`}>
         <span className={s.checkTotal}>
           <span>
@@ -334,6 +359,7 @@ function Line({
           <span>{d.remove}</span>
           <span className="sr-only">: {title}</span>
         </button>
+        <SaveForLater line={l} lang={lang} className={s.remove} disabled={busy} />
       </div>
     </li>
   );

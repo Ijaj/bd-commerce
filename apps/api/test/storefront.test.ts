@@ -743,6 +743,8 @@ describe('public storefront api', () => {
       expect(card.flashEndsAt).toBe(sale.endsAt.toISOString());
       const plain = res.body.items.find((i: { slug: string }) => i.slug === 'plain');
       expect(plain.flashEndsAt).toBeNull();
+      expect(card.flashClaimedPct).toBe(0);
+      expect(plain.flashClaimedPct).toBeNull();
       expect(slugs(await get('/v1/public/products?sort=price_asc').expect(200))).toEqual([
         'fl',
         'plain',
@@ -802,12 +804,14 @@ describe('public storefront api', () => {
       expect(v1.flash).toEqual({
         endsAt: sale.endsAt.toISOString(),
         remaining: 3,
+        limit: 4,
         perCustomerLimit: null,
       });
       const list = await get('/v1/public/products').expect(200);
       expect(list.body.items[0]).toMatchObject({
         priceP: 400,
         flashEndsAt: sale.endsAt.toISOString(),
+        flashClaimedPct: 25,
       });
       const cards = await get(`/v1/public/products/cards?ids=${list.body.items[0].id}`).expect(200);
       expect(cards.body[0].priceP).toBe(400);

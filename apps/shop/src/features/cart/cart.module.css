@@ -350,3 +350,8 @@
     top: 150px;
   }
 }
+.also {
+  display: grid;
+  gap: var(--bdc-space-3);
+  margin-block-start: var(--bdc-space-6);
+}
