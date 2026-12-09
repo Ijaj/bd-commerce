@@ -5,7 +5,7 @@ export const cardV2Bn: CardV2Dict = {
   save: 'আপনি বাঁচাচ্ছেন {amt}',
   was: 'আগের দাম',
   flash: 'ফ্ল্যাশ',
-  claimed: '{n}% বিক্রি',
+  claimed: '{n}% বিক্রি হয়েছে',
   onlyLeft: 'মাত্র {n}টি বাকি',
   endsIn: 'শেষ হবে',
   startsIn: 'শুরু হবে',

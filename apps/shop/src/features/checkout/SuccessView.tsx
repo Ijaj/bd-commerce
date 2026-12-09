@@ -2,12 +2,13 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Icon } from '~/components/Icon';
+import { Img, tintFor } from '~/components/Img';
 import { toast } from '~/components/v2/toast';
 import u from '~/features/account/ui.module.css';
 import { DiscountList } from '~/features/promotions/DiscountList';
-import { dict, fmt, type Lang } from '~/i18n';
+import { dict, fmt, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
-import { formatPrice } from '~/lib/format';
+import { formatPrice, localizeDigits } from '~/lib/format';
 import s from './checkout.module.css';
 import { type PlacedOrder, recallPlaced } from './errors';
 import { etaText } from './eta';
@@ -140,6 +141,41 @@ export function SuccessView({
             </Link>
           </div>
         </section>
+
+        {order.items && order.items.length > 0 ? (
+          <section className={s.box} aria-labelledby="co-items">
+            <h2 id="co-items" className={s.boxTitle}>
+              {d.items}
+            </h2>
+            <ul className={s.items}>
+              {order.items.map((it) => {
+                const opts = pick(lang, it.options ?? '', it.optionsBn);
+                return (
+                  <li key={`${it.slug}:${it.options ?? ''}`} className={s.item}>
+                    <Link
+                      className={s.itemThumb}
+                      href={href(lang, `/p/${it.slug}`)}
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <Img image={it.image} sizes="64px" alt="" tint={tintFor(it.slug)} />
+                    </Link>
+                    <div className={s.itemInfo}>
+                      <Link className={s.itemName} href={href(lang, `/p/${it.slug}`)}>
+                        {pick(lang, it.title, it.titleBn)}
+                      </Link>
+                      {opts ? <span className={s.itemSub}>{opts}</span> : null}
+                      <span className={s.itemSub}>
+                        {fmt(d.qtyX, { n: localizeDigits(it.qty, lang) })}
+                      </span>
+                    </div>
+                    <b className={s.itemTotal}>{formatPrice(it.lineTotalP, lang)}</b>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ) : null}
 
         <DiscountList rows={order.discounts ?? []} lang={lang} />
 

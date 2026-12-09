@@ -3,9 +3,11 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import { cleanCode } from '~/features/account/lib';
 import { OtpField } from '~/features/account/OtpField';
+import { ReferralCard } from '~/features/account/ReferralCard';
 import { OrderList } from '~/features/orders/OrderList';
 import { inFilter, progressStep, statusTone } from '~/features/orders/status';
 import type { OrderList as OrderListData } from '~/features/orders/types';
+import { dict } from '~/i18n';
 
 vi.mock('next/link', () => ({
   default: ({ href, children, ...p }: { href: string; children: React.ReactNode }) => (
@@ -83,5 +85,30 @@ describe('OtpField', () => {
     expect(input).toHaveAttribute('autocomplete', 'one-time-code');
     fireEvent.change(input, { target: { value: '১২৩৪৫৬৭' } });
     expect(input).toHaveValue('123456');
+  });
+});
+
+describe('ReferralCard (C106)', () => {
+  const title = dict('en').v2.account.dash.referTitle;
+
+  it('renders nothing for a non-affiliate (no link)', () => {
+    const { container } = render(
+      <ReferralCard lang="en" joinHref="/account/affiliate" link={null} stats={null} />,
+    );
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByText(title)).toBeNull();
+  });
+
+  it('shows the tracked link and numbers for a joined affiliate', () => {
+    render(
+      <ReferralCard
+        lang="en"
+        joinHref="/account/affiliate"
+        link="https://bdcommerce.example/?ref=MONI11"
+        stats={{ clicks: 4, orders: 1, paidP: 50000 }}
+      />,
+    );
+    expect(screen.getByText(title)).toBeInTheDocument();
+    expect(screen.getByText('bdcommerce.example/?ref=MONI11')).toBeInTheDocument();
   });
 });

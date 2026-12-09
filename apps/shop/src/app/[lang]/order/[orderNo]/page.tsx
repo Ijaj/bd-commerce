@@ -35,6 +35,16 @@ export default async function Page({ params }: LangProps<{ orderNo: string }>) {
         etaMinDays: o.zone.etaMinDays,
         etaMaxDays: o.zone.etaMaxDays,
         zoneName: lang === 'bn' && o.zone.nameBn ? o.zone.nameBn : o.zone.nameEn,
+        items: o.items
+          .filter((x) => x.qty - x.qtyCancelled > 0)
+          .map((x) => ({
+            title: x.title,
+            options: x.optionsText,
+            qty: x.qty - x.qtyCancelled,
+            lineTotalP: x.lineTotalP,
+            slug: x.slug,
+            image: x.image,
+          })),
         discounts: o.discounts.map((x) => ({
           name: x.name,
           code: x.code,

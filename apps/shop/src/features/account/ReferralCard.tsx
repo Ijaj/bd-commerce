@@ -6,7 +6,7 @@ import { dict, type Lang } from '~/i18n';
 import { formatPrice, localizeDigits } from '~/lib/format';
 import u from './ui.module.css';
 
-/** Dark "Refer & earn" card. Joined affiliates get their tracked link + numbers, others a join button. */
+/** Dark "Refer & earn" card, for joined affiliates only (C106): their tracked link + numbers. Renders nothing without a link. */
 export function ReferralCard({
   lang,
   joinHref,
@@ -30,6 +30,7 @@ export function ReferralCard({
       // clipboard blocked: the link stays visible to copy by hand
     }
   }
+  if (!link) return null;
   return (
     <section className={u.referral} aria-labelledby="acc-ref">
       <div>
@@ -39,15 +40,13 @@ export function ReferralCard({
         </h2>
         <p className={u.referralP}>{t.referBody}</p>
       </div>
-      {link ? (
-        <div className={u.referralLink}>
-          <span dir="ltr">{link.replace(/^https?:\/\//, '')}</span>
-          <button type="button" className="bdc-btn bdc-btn--light bdc-btn--sm" onClick={copy}>
-            <Icon name="copy" size={16} />
-            {copied ? t.referCopied : t.referCopy}
-          </button>
-        </div>
-      ) : null}
+      <div className={u.referralLink}>
+        <span dir="ltr">{link.replace(/^https?:\/\//, '')}</span>
+        <button type="button" className="bdc-btn bdc-btn--light bdc-btn--sm" onClick={copy}>
+          <Icon name="copy" size={16} />
+          {copied ? t.referCopied : t.referCopy}
+        </button>
+      </div>
       {stats ? (
         <div className={u.referralNums}>
           <div>
@@ -65,7 +64,7 @@ export function ReferralCard({
         </div>
       ) : null}
       <Link className="bdc-btn bdc-btn--light" href={joinHref} style={{ justifySelf: 'start' }}>
-        {link ? t.referOpen : t.referJoin}
+        {t.referOpen}
       </Link>
     </section>
   );

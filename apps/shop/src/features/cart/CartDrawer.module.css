@@ -187,3 +187,21 @@
     transition: none;
   }
 }
+.saveLater {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bdc-primary-ink);
+  font: inherit;
+  font-size: var(--bdc-fs-xs);
+  text-decoration: none;
+  cursor: pointer;
+}
+.saveLater:hover:not(:disabled) {
+  text-decoration: underline;
+}

@@ -4883,6 +4883,7 @@ export interface components {
                 compareAtP: number | null;
                 discountPct: number | null;
                 flashEndsAt: string | null;
+                flashClaimedPct: number | null;
                 ratingAvg: number;
                 ratingCount: number;
                 soldCount: number;
@@ -5063,6 +5064,7 @@ export interface components {
                 compareAtP: number | null;
                 discountPct: number | null;
                 flashEndsAt: string | null;
+                flashClaimedPct: number | null;
                 ratingAvg: number;
                 ratingCount: number;
                 soldCount: number;
@@ -5120,6 +5122,7 @@ export interface components {
                 compareAtP: number | null;
                 discountPct: number | null;
                 flashEndsAt: string | null;
+                flashClaimedPct: number | null;
                 ratingAvg: number;
                 ratingCount: number;
                 soldCount: number;
@@ -5233,6 +5236,7 @@ export interface components {
             compareAtP: number | null;
             discountPct: number | null;
             flashEndsAt: string | null;
+            flashClaimedPct: number | null;
             ratingAvg: number;
             ratingCount: number;
             soldCount: number;
@@ -5297,6 +5301,7 @@ export interface components {
                 flash: {
                     endsAt: string;
                     remaining: number;
+                    limit: number;
                     perCustomerLimit: number | null;
                 } | null;
                 available: number;
@@ -8642,6 +8647,7 @@ export interface components {
                         compareAtP: number | null;
                         discountPct: number | null;
                         flashEndsAt: string | null;
+                        flashClaimedPct: number | null;
                         ratingAvg: number;
                         ratingCount: number;
                         soldCount: number;
@@ -8685,6 +8691,7 @@ export interface components {
                         compareAtP: number | null;
                         discountPct: number | null;
                         flashEndsAt: string | null;
+                        flashClaimedPct: number | null;
                         ratingAvg: number;
                         ratingCount: number;
                         soldCount: number;

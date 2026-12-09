@@ -1,13 +1,45 @@
 .stock {
+  display: grid;
+  gap: 4px;
   min-width: 0;
+}
+.stock :global(.bdc-stock__bar) {
+  position: relative;
+  height: 6px;
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-sale-soft);
+  overflow: hidden;
+}
+.stock :global(.bdc-stock__bar i) {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--bdc-sale-glow), var(--bdc-sale));
+}
+.stock :global(.bdc-stock__bar i::after) {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translateX(-100%);
+  animation: bdc-shimmer 2.2s var(--bdc-ease-in-out) infinite;
 }
 .sm :global(.bdc-stock__bar) {
   height: 4px;
 }
 .stock :global(.bdc-stock__txt) {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  font-weight: var(--bdc-w-semibold);
   color: var(--bdc-ink-2);
   font-size: var(--bdc-fs-xs);
 }
 .stock :global(.bdc-stock__txt b) {
   color: var(--bdc-sale-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stock :global(.bdc-stock__bar i::after) {
+    display: none;
+  }
 }

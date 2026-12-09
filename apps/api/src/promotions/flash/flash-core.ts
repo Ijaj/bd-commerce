@@ -12,6 +12,9 @@ export interface ActiveFlash {
   endsAt: Date;
   /** Units still sellable at the flash price. */
   remaining: number;
+  /** Units put on sale / already sold, for the "% claimed" bar. */
+  qtyLimit: number;
+  qtySold: number;
   perCustomerLimit: number | null;
 }
 
@@ -42,6 +45,8 @@ export async function activeFlashFor(db: Db, variantIds: string[], now: Date) {
       flashPriceP: r.flashPriceP,
       endsAt: r.flashSale.endsAt,
       remaining,
+      qtyLimit: r.qtyLimit,
+      qtySold: r.qtySold,
       perCustomerLimit: r.perCustomerLimit,
     });
   }
@@ -102,4 +107,10 @@ export async function releaseFlash(tx: Db, orderId: string) {
           WHERE order_id = ${orderId}::uuid AND flash_sale_item_id IS NOT NULL
           GROUP BY flash_sale_item_id) x
     WHERE f.id = x.id`;
+}
+
+/** Share of the flash stock already sold, 0-100 (null when there is no flash item). */
+export function claimedPct(qtySold: number, qtyLimit: number) {
+  if (qtyLimit <= 0) return 100;
+  return Math.min(100, Math.max(0, Math.round((100 * qtySold) / qtyLimit)));
 }
