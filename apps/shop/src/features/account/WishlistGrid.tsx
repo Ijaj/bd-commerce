@@ -30,10 +30,11 @@ export function WishlistGrid({ lang, items }: { lang: Lang; items: ProductCard[]
     return (
       <EmptyState
         lang={lang}
+        icon="heart"
         title={d.wishlistEmpty}
         body={d.wishlistEmptyBody}
         action={
-          <Link className="btn btn-primary" href={href(lang, '/')}>
+          <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/')}>
             {d.keepShopping}
           </Link>
         }

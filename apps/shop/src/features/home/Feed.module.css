@@ -1,24 +1,21 @@
-.feed {
-  margin-top: var(--sec-gap);
-  margin-bottom: var(--sec-gap);
-}
 .more {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--s3);
-  margin-top: var(--s6);
+  gap: var(--bdc-space-3);
+  margin-top: var(--bdc-space-8);
 }
-.more :global(.btn) {
+.more :global(.bdc-btn) {
   min-width: 220px;
-  padding-block: 12px;
 }
 .count,
 .err {
-  color: var(--muted);
+  color: var(--bdc-ink-3);
+  font-size: var(--bdc-fs-sm);
 }
 .err {
-  color: var(--danger);
+  color: var(--bdc-sale-ink);
 }
-@media (max-width: 640px) {
+.group + .group {
+  margin-top: var(--bdc-space-4);
 }

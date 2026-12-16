@@ -1,6 +1,7 @@
 'use client';
 import { toEnDigits } from '@bdc/i18n';
 import { useEffect, useState } from 'react';
+import { Icon } from '~/components/Icon';
 import { dict, type Lang } from '~/i18n';
 import { localizeDigits } from '~/lib/format';
 import s from './cart.module.css';
@@ -44,7 +45,7 @@ export function QtyStepper({
         disabled={disabled || qty <= 1}
         onClick={() => onChange(qty - 1)}
       >
-        −
+        <Icon name="minus" size={16} />
       </button>
       <input
         type="text"
@@ -69,7 +70,7 @@ export function QtyStepper({
         disabled={disabled || qty >= max}
         onClick={() => onChange(qty + 1)}
       >
-        +
+        <Icon name="plus" size={16} />
       </button>
     </div>
   );

@@ -20,6 +20,7 @@ import { ObjectStorage } from './media/object-storage';
 import { PrismaService } from './prisma/prisma.service';
 import { ReturnsCompletionService } from './returns/returns-completion.service';
 import { seedDemoCatalog } from './seed/demo-catalog';
+import { seedDemoV2 } from './seed/demo-v2';
 import { SettingsService } from './settings/settings.service';
 import { ShipmentSyncService } from './shipments/shipment-sync.service';
 import { StaffService } from './staff/staff.service';
@@ -59,6 +60,7 @@ async function run([command, ...args]: string[]) {
       console.log(`2FA reset for ${reset.email}; all their sessions were signed out.`);
     } else if (command === 'seed-demo') {
       await seedDemoCatalog(app.get(PrismaService));
+      await seedDemoV2(app.get(PrismaService), app.get(SettingsService));
     } else if (command === 'seed-images') {
       console.log(await seedImages(app.get(PrismaService), app.get(ObjectStorage)));
     } else if (command === 'alpha-settings') {

@@ -1,72 +1,65 @@
-import Link from 'next/link';
+import { Icon } from '~/components/Icon';
 import { HeaderAccount, HeaderWishlist } from '~/features/account/HeaderLinks';
 import { SearchBox } from '~/features/browse/SearchBox';
 import { CartCount } from '~/features/cart/CartCount';
+import { getCategoryTree } from '~/features/home/data';
+import { CartLink } from '~/features/shell/CartLink';
+import { MenuButton } from '~/features/shell/MenuButton';
+import { MobileLangLink } from '~/features/shell/MobileLangLink';
+import { NavBar } from '~/features/shell/NavBar';
+import { StickyHeader } from '~/features/shell/StickyHeader';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import { Icon } from '../Icon';
+import type { SiteStatus } from '~/lib/types';
 import s from './Header.module.css';
-import { LangToggle } from './LangToggle';
 import { Logo } from './Logo';
-import { ThemeToggle } from './ThemeToggle';
 
 /**
- * Sticky header. Desktop: logo, search, wishlist/cart/account. Mobile: logo + toggles + cart, then search.
+ * v2 header: mobile = menu button, logo, language, wishlist, cart, then a search row; desktop = logo, big search,
+ * icon buttons with labels, then the category row with the mega menu.
  */
-export function Header({ lang }: { lang: Lang }) {
-  const d = dict(lang).shell;
-  const b = dict(lang).browse;
-  const searchLabels = {
-    placeholder: d.searchPlaceholder,
-    search: d.search,
+export async function Header({ lang }: { lang: Lang; site?: SiteStatus | null }) {
+  const d = dict(lang);
+  const b = d.browse;
+  const tree = await getCategoryTree();
+  const labels = {
+    placeholder: d.shell.searchPlaceholder,
+    search: d.shell.search,
     suggestions: b.suggestions,
     products: b.sugProducts,
     categories: b.sugCategories,
     brands: b.sugBrands,
     none: b.sugNone,
     all: b.searchAll,
+    popular: d.v2.shell.popular,
+    chips: d.v2.shell.popularChips,
   };
   return (
-    <header className={`${s.hdr} on-dark`}>
-      <div className={`wrap ${s.desktop}`}>
-        <Logo lang={lang} />
-        <SearchBox lang={lang} labels={searchLabels} className={s.search}>
-          <button type="submit">
-            <Icon name="search" size={18} />
-            <span>{d.search}</span>
-          </button>
-        </SearchBox>
-        <div className={s.act}>
-          <HeaderWishlist lang={lang} />
-          <Link href={href(lang, '/cart')} aria-label={d.cart}>
-            <Icon name="cart" size={24} />
-            <span className={s.lbl}>{d.cart}</span>
-            <CartCount lang={lang} />
-          </Link>
-          <HeaderAccount lang={lang} />
+    <StickyHeader>
+      <div className={`bdc-wrap ${s.main}`}>
+        <MenuButton lang={lang} />
+        <Logo lang={lang} className={s.logo} />
+        <div className={`${s.searchWrap} bdc-desk`}>
+          <SearchBox lang={lang} labels={labels} submitLabel={d.shell.search} />
         </div>
-      </div>
-
-      <div className={s.mobile}>
-        <div className={`wrap ${s.r1}`}>
-          <Logo lang={lang} />
-          <span className={s.grow} />
-          <LangToggle lang={lang} />
-          <ThemeToggle lang={lang} />
-          <Link className={s.cartM} href={href(lang, '/cart')} aria-label={d.cart}>
+        <div className={s.actions}>
+          <MobileLangLink lang={lang} />
+          <HeaderWishlist lang={lang} />
+          <CartLink href={href(lang, '/cart')} label={d.shell.cart}>
             <Icon name="cart" size={22} />
             <CartCount lang={lang} />
-          </Link>
-        </div>
-        <div className={`wrap ${s.r2}`}>
-          <SearchBox
-            lang={lang}
-            labels={{ ...searchLabels, placeholder: d.searchPlaceholderShort }}
-            className={`${s.search} ${s.searchM}`}
-            before={<Icon name="search" size={18} className={s.si} />}
-          />
+            <span className="bdc-ibtn__label">{d.shell.cart}</span>
+          </CartLink>
+          <HeaderAccount lang={lang} className="bdc-desk" />
         </div>
       </div>
-    </header>
+      <div className={`bdc-wrap ${s.searchRow} bdc-mob`}>
+        <SearchBox
+          lang={lang}
+          labels={{ ...labels, placeholder: d.shell.searchPlaceholderShort }}
+        />
+      </div>
+      <NavBar lang={lang} tree={tree} />
+    </StickyHeader>
   );
 }

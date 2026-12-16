@@ -1,54 +1,135 @@
-/* doubled class: beat the header's `.search { overflow: hidden }` so the panel can escape */
-.form.form {
+/* v2 search (shop-v2 bdc.css §10): pill box, popular chips, suggestion panel. */
+.search {
   position: relative;
-  overflow: visible;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
 }
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--bdc-space-2);
+  height: 46px;
+  padding: 0 5px 0 var(--bdc-space-4);
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-surface-2);
+  border: 1.5px solid transparent;
+  transition:
+    border-color var(--bdc-dur-2),
+    background var(--bdc-dur-2),
+    box-shadow var(--bdc-dur-2);
+}
+.box:focus-within,
+.isOpen .box {
+  background: var(--bdc-surface);
+  border-color: var(--bdc-primary);
+  box-shadow: 0 0 0 4px var(--bdc-primary-soft);
+}
+.box > svg {
+  color: var(--bdc-ink-3);
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--bdc-ink);
+  font: inherit;
+  outline: none;
+  appearance: none;
+}
+.input:focus-visible {
+  outline: none; /* the box shows the focus ring (focus-within) */
+}
+.input::placeholder {
+  color: var(--bdc-ink-3);
+}
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}
+.btn {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .search {
+    max-width: 640px;
+  }
+  .box {
+    height: 50px;
+  }
+  .btn {
+    display: inline-flex;
+  }
+}
+
 .panel {
   position: absolute;
-  top: calc(100% + 6px);
-  left: -2px;
-  right: -2px;
-  z-index: 80;
-  max-height: min(70vh, 480px);
+  left: 0;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 5;
+  max-height: min(70vh, 520px);
   overflow-y: auto;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  box-shadow: var(--sh-2);
-  padding: var(--s2);
+  padding: var(--bdc-space-4);
+  border-radius: var(--bdc-r-lg);
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  border: 1px solid var(--bdc-line);
+  box-shadow: var(--bdc-shadow-lg);
+}
+.h,
+.sec {
+  margin: 0 0 var(--bdc-space-2);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-bold);
+  color: var(--bdc-ink-3);
+  text-transform: uppercase;
+  letter-spacing: var(--bdc-track-caps);
 }
 .sec {
-  padding: var(--s2) var(--s3) 2px;
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
+  margin-top: var(--bdc-space-2);
 }
-:global(html[lang="bn"]) .sec {
+:global(:root:lang(bn)) .h,
+:global(:root:lang(bn)) .sec {
   text-transform: none;
   letter-spacing: 0;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 .opt a {
   display: flex;
   align-items: center;
-  gap: var(--s3);
-  padding: 8px var(--s3);
-  border-radius: var(--r);
-  color: var(--text);
+  gap: var(--bdc-space-3);
+  min-height: 52px;
+  padding: 4px var(--bdc-space-2);
+  margin-inline: calc(-1 * var(--bdc-space-2));
+  border-radius: var(--bdc-r-md);
+  color: var(--bdc-ink);
+  font-size: var(--bdc-fs-sm);
 }
 .opt a:hover,
 .on a {
-  background: var(--surface-2);
+  background: var(--bdc-surface-2);
 }
-.panel img,
-.noimg {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--r-sm);
-  object-fit: cover;
-  background: var(--surface-2);
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   flex: none;
+  overflow: hidden;
+  border-radius: var(--bdc-r-sm);
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink-3);
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .t {
   flex: 1;
@@ -57,14 +138,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.t mark {
+  background: none;
+  color: var(--bdc-primary-ink);
+  font-weight: var(--bdc-w-bold);
+}
 .pr {
-  color: var(--primary);
   flex: none;
+  font-weight: var(--bdc-w-bold);
+  font-variant-numeric: tabular-nums;
 }
 .all {
-  color: var(--primary);
+  color: var(--bdc-primary-ink);
+  font-weight: var(--bdc-w-semibold);
 }
 .none {
-  padding: var(--s3);
-  color: var(--muted);
+  padding: var(--bdc-space-3);
+  color: var(--bdc-ink-3);
 }

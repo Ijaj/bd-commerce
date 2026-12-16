@@ -36,7 +36,6 @@ Commands below are run in a terminal, from the repository folder (for example `~
 ## 2. Prepare the PC
 
 You need:
-
 - **Linux** (any recent distribution) with a user account that is not root.
 - **Podman** and **podman-compose** (`podman compose` must work). Check: `podman compose version`.
 - **git**.
@@ -68,13 +67,12 @@ cd ~/bd-commerce
 You need a domain name (for example `yourshop.com`) and your PC's **public static IP** (ask your
 internet provider if you are not sure). The shop works with `bdc.localhost` until then, but no
 outside visitor can reach it.
-
 1. **Buy the domain** at any registrar.
 2. **Add DNS A records** in the registrar's DNS page. All seven point at the same static IP
    (for example `203.0.113.10`):
 
    | Name (host) | Type | Value     | Who uses it                   |
-   |-------------|------|-----------|-------------------------------|
+   | ----------- | ---- | --------- | ----------------------------- |
    | `@`         | A    | static IP | the shop (apex)               |
    | `www`       | A    | static IP | redirects to the apex         |
    | `admin`     | A    | static IP | staff admin panel             |
@@ -88,8 +86,8 @@ outside visitor can reach it.
 3. **Forward two ports on your router** to this PC (use a fixed LAN address for the PC, set in
    the router's DHCP reservation):
 
-   | External port | Goes to PC port | Meaning |
-   |---------------|-----------------|---------|
+   | External port | Goes to PC port     | Meaning                     |
+   | ------------- | ------------------- | --------------------------- |
    | 80 (TCP)      | 8088 (`HTTP_PORT`)  | web, and certificate checks |
    | 443 (TCP)     | 8443 (`HTTPS_PORT`) | secure web                  |
 
@@ -137,7 +135,6 @@ It writes `infra/prod/.env` (readable only by you) and prints the login for the 
 `MAIL_UI_PASSWORD`. The script refuses to overwrite an existing `.env`.
 
 **b) Edit `infra/prod/.env`.** Check these lines:
-
 - `BASE_DOMAIN` (for example `yourshop.com`, no `https://`, no trailing slash)
 - `PUBLIC_SCHEME` (`https` with a domain, `http` for `bdc.localhost`)
 - `HTTP_BIND=0.0.0.0` (so the router can reach the PC's ports; leave `127.0.0.1` for local testing)
@@ -293,7 +290,6 @@ podman image prune -f
 Backups and the database grow over time. Keep at least 10 GB free.
 
 **Changing the domain later.**
-
 1. Edit `infra/prod/.env`: set `BASE_DOMAIN` and `PUBLIC_SCHEME=https`.
 2. Run `./deploy.sh`. The shop and admin read the domain when they are built, so they must be
    rebuilt.

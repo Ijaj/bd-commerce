@@ -10,8 +10,8 @@
   --s6: 32px;
   --s7: 48px;
 
-  /* --font-poppins / --font-hind are injected by next/font on <html> */
-  --font-latin: var(--font-poppins);
+  /* --font-inter / --font-hind are injected by next/font on <html> */
+  --font-latin: var(--font-inter);
   --font-bn: var(--font-hind);
   --font-stack: var(--font-latin), var(--font-bn), system-ui, -apple-system, "Segoe UI", sans-serif;
 

@@ -5,7 +5,6 @@ guide maps what you know onto Caddy, walks through our real config, and lists th
 you will use every day.
 
 The real files:
-
 - `infra/prod/Caddyfile`: the config (84 lines). Every snippet below is copied from it.
 - `infra/prod/compose.yaml`: the `web:` service runs Caddy.
 - `docs/deploy.md`: DNS, router and first boot (section 3), troubleshooting (section 7).
@@ -19,23 +18,23 @@ Run all commands from `infra/prod` unless a line says otherwise.
 Caddy does the same job as nginx: it listens on ports 80 and 443, terminates TLS, serves
 static files and forwards requests to other containers. The words are different.
 
-| nginx | Caddy | Notes |
-|-------|-------|-------|
-| `nginx.conf` plus `conf.d/*.conf` | one file, `Caddyfile` | Ours is `infra/prod/Caddyfile`. |
-| `server { }` block | site block: `example.com { }` | The first line is the site address. |
-| `location /x { }` | `handle /x/* { }` or `handle_path /x/* { }` | See the note on `handle` below. |
-| `proxy_pass` | `reverse_proxy` | Also handles websockets and retries. |
-| `root` plus `try_files` plus `index` | `root * /srv/x`, `try_files {path} /index.html`, `file_server` | Three lines instead of one block. |
-| `add_header` | `header` | `header +X` adds, `header -X` removes. |
-| `return 301` / `rewrite ... redirect` | `redir` | `redir <url> permanent` sends 301. |
-| `auth_basic` | `basic_auth` | Caddy takes a bcrypt hash, not an htpasswd file. |
-| `gzip on` | `encode zstd gzip` | Lists the compression types it may use. |
-| `set_real_ip_from` | `trusted_proxies` | Global option, in the `servers` block. |
-| `client_max_body_size` | `request_body { max_size ... }` | |
-| certbot and renewal cron | automatic HTTPS | No extra tool. See section 4. |
-| `nginx -t` | `caddy validate` | |
-| `nginx -s reload` | `caddy reload` | Does NOT work for us. See section 5. |
-| `error_log` / `access_log` | `log` | Access logs are off unless a site has `log`. |
+| nginx                                 | Caddy                                                          | Notes                                            |
+| ------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------ |
+| `nginx.conf` plus `conf.d/*.conf`     | one file, `Caddyfile`                                          | Ours is `infra/prod/Caddyfile`.                  |
+| `server { }` block                    | site block: `example.com { }`                                  | The first line is the site address.              |
+| `location /x { }`                     | `handle /x/* { }` or `handle_path /x/* { }`                    | See the note on `handle` below.                  |
+| `proxy_pass`                          | `reverse_proxy`                                                | Also handles websockets and retries.             |
+| `root` plus `try_files` plus `index`  | `root * /srv/x`, `try_files {path} /index.html`, `file_server` | Three lines instead of one block.                |
+| `add_header`                          | `header`                                                       | `header +X` adds, `header -X` removes.           |
+| `return 301` / `rewrite ... redirect` | `redir`                                                        | `redir <url> permanent` sends 301.               |
+| `auth_basic`                          | `basic_auth`                                                   | Caddy takes a bcrypt hash, not an htpasswd file. |
+| `gzip on`                             | `encode zstd gzip`                                             | Lists the compression types it may use.          |
+| `set_real_ip_from`                    | `trusted_proxies`                                              | Global option, in the `servers` block.           |
+| `client_max_body_size`                | `request_body { max_size ... }`                                |                                                  |
+| certbot and renewal cron              | automatic HTTPS                                                | No extra tool. See section 4.                    |
+| `nginx -t`                            | `caddy validate`                                               |                                                  |
+| `nginx -s reload`                     | `caddy reload`                                                 | Does NOT work for us. See section 5.             |
+| `error_log` / `access_log`            | `log`                                                          | Access logs are off unless a site has `log`.     |
 
 **Handle blocks.** Inside one site, `handle` blocks are mutually exclusive. Caddy checks
 the more specific path first, so `/v1/*` wins over the catch-all `handle { }` with no
@@ -83,7 +82,6 @@ real_ip_header X-Forwarded-For;
 ```
 
 What differs:
-
 - A global block with no site address is Caddy's place for settings that apply to
   every site. It must be the first thing in the file.
 - `admin off` turns off Caddy's control API. By default Caddy listens on
@@ -155,7 +153,6 @@ server {
 ```
 
 What differs:
-
 - The site address is a full URL. `https://example.com` means HTTPS only, and Caddy gets a
   certificate for it. A bare `example.com` also works, but spelling the scheme makes
   the intent clear.
@@ -215,7 +212,6 @@ server {
 ```
 
 What differs:
-
 - `handle /v1/*` is the API path. Because it is in the same site, the browser sends
   requests to the same origin. No CORS is needed.
 - The second `handle` (no matcher) is the catch-all. It catches everything else.
@@ -319,7 +315,6 @@ server {
 ```
 
 What differs:
-
 - Caddy does not read an htpasswd file. The `basic_auth` block lists a user name and a
   bcrypt hash. Our user name is `staff`.
 - `{$MAIL_UI_HASH}` is an environment placeholder. Compose reads the hash from `.env`
@@ -332,17 +327,16 @@ What differs:
 
 Caddy has two kinds of `{...}`. They look alike, so check which one you are reading.
 
-| Form | Example | When it is filled | Source |
-|------|---------|-------------------|--------|
-| `{$NAME}` | `{$BASE_DOMAIN}` | when the Caddyfile is parsed, once, at start | environment of the Caddy process |
-| `{$NAME:default}` | `{$PUBLIC_SCHEME:https}` | same, and uses `default` if the variable is empty or unset | same |
-| `{name}` | `{uri}`, `{path}`, `{http.error.status_code}` | for every request | Caddy, at runtime |
+| Form              | Example                                       | When it is filled                                          | Source                           |
+| ----------------- | --------------------------------------------- | ---------------------------------------------------------- | -------------------------------- |
+| `{$NAME}`         | `{$BASE_DOMAIN}`                              | when the Caddyfile is parsed, once, at start               | environment of the Caddy process |
+| `{$NAME:default}` | `{$PUBLIC_SCHEME:https}`                      | same, and uses `default` if the variable is empty or unset | same                             |
+| `{name}`          | `{uri}`, `{path}`, `{http.error.status_code}` | for every request                                          | Caddy, at runtime                |
 
 This works like `envsubst`. The `{$...}` form is text replacement. The result is a plain
 Caddyfile with no variables left in it.
 
 Consequences for us:
-
 - Values come from the `web:` service's `environment:` block in `compose.yaml`:
   `BASE_DOMAIN`, `PUBLIC_SCHEME`, `MAIL_UI_HASH`, `ACME_EMAIL_LINE`.
 - Compose reads `.env` when it creates the container. A `restart` does not read it
@@ -360,7 +354,6 @@ Consequences for us:
 ### 4.1 What Caddy does for you
 
 With `PUBLIC_SCHEME=https`, Caddy:
-
 - gets a certificate from Let's Encrypt for every host in the file (`@`, `www`, `admin`,
   `sr`, `img`, `api`, `mail`, with your domain). You do not list them anywhere else.
 - proves you own the host with the ACME HTTP-01 challenge on port 80 or the TLS-ALPN-01
@@ -377,7 +370,6 @@ volumes. The certificates live in `caddy-data`.
 ### 4.2 What must be true
 
 Caddy cannot get a certificate unless:
-
 1. DNS A records for each host point at your static IP. Check with `dig +short admin.yourshop.com`.
 2. The router forwards public port 80 to PC port 8088, and public 443 to PC 8443. The
    container listens on 80 and 443 internally.
@@ -391,7 +383,6 @@ Wi-Fi.
 
 Let's Encrypt limits failed attempts and the number of certificates per domain. Each
 failed attempt counts. Repeated restarts with bad DNS can block you for an hour or more.
-
 - Fix DNS and port forwarding first. Then restart once.
 - Do not delete the `caddy-data` volume to "reset" things. You lose the certificates
   you already have, and each new start asks for new ones.
@@ -648,19 +639,19 @@ restart after the change.
 
 ## 7. Troubleshooting
 
-| Symptom | Likely cause | Fix |
-|---------|--------------|-----|
-| Browser says the certificate is not trusted, or the log shows `obtaining certificate` errors | DNS does not point at the static IP, or ports 80/443 do not reach the PC | Check `dig +short yourshop.com`, the router forwards, and the firewall. See `docs/deploy.md` section 7. Then `restart web`. |
-| Certificate never appears, and the log shows rate limit errors | Too many failed attempts in a short time | Wait an hour or more. Fix DNS first. Use the staging CA while you test (section 4.3). Do not wipe `caddy-data`. |
-| Redirect loop (page keeps reloading or ERR_TOO_MANY_REDIRECTS) | `PUBLIC_SCHEME` does not match how you reach the site, or another proxy in front adds its own redirect | Check `PUBLIC_SCHEME` in `.env`. We have no proxy in front, so a loop is almost always the scheme. Recreate the container after editing `.env`. |
-| 502 Bad Gateway from one site | The upstream container is down, or the name or port in `reverse_proxy` is wrong | `podman compose -f compose.yaml ps`, then `logs api` (or the other service). Caddy starts even when upstream is down; the 502 appears on each request. |
-| Visitor IP in the app is a private or proxy address | Requests come through the PC's port forwarding, so the source address Caddy sees is not the visitor | Our config trusts `X-Forwarded-For` only from private ranges, so outside clients cannot fake it. Check the app's own IP logic first. If it still shows a private address, the network path is the cause. Not verified in this stack. |
-| Changes to the Caddyfile do not take effect | Caddy reads the file only at start, and you did not restart | `caddy validate`, then `podman compose -f compose.yaml restart web`. |
-| Changed `.env` values (domain, hash) do not take effect | `restart` does not reread `.env` | `podman compose -f compose.yaml up -d web` to recreate the container. |
-| Admin or SR screens show old code after a change | The SPA files are baked into the image | Run `./deploy.sh`. A restart is not enough. |
-| `caddy reload` fails with an admin API error | `admin off` is set in our global block | Use `podman compose -f compose.yaml restart web`. |
-| `address already in use` in the log, or the container will not start | Another process already uses 80, 443, 8088 or 8443 | Find it: `ss -ltnp | grep -E ':(80|443|8088|8443) '`. Stop the old process. Do not use `pkill -f` with a broad pattern. |
-| `caddy validate` says unknown directive or bad syntax | A typo, a missing brace, or a directive from a newer Caddy version | Read the line number in the error. Compare with `caddy adapt` output. |
+| Symptom                                                                                      | Likely cause                                                                                           | Fix                                                                                                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Browser says the certificate is not trusted, or the log shows `obtaining certificate` errors | DNS does not point at the static IP, or ports 80/443 do not reach the PC                               | Check `dig +short yourshop.com`, the router forwards, and the firewall. See `docs/deploy.md` section 7. Then `restart web`.                                                                                                          |
+| Certificate never appears, and the log shows rate limit errors                               | Too many failed attempts in a short time                                                               | Wait an hour or more. Fix DNS first. Use the staging CA while you test (section 4.3). Do not wipe `caddy-data`.                                                                                                                      |
+| Redirect loop (page keeps reloading or ERR_TOO_MANY_REDIRECTS)                               | `PUBLIC_SCHEME` does not match how you reach the site, or another proxy in front adds its own redirect | Check `PUBLIC_SCHEME` in `.env`. We have no proxy in front, so a loop is almost always the scheme. Recreate the container after editing `.env`.                                                                                      |
+| 502 Bad Gateway from one site                                                                | The upstream container is down, or the name or port in `reverse_proxy` is wrong                        | `podman compose -f compose.yaml ps`, then `logs api` (or the other service). Caddy starts even when upstream is down; the 502 appears on each request.                                                                               |
+| Visitor IP in the app is a private or proxy address                                          | Requests come through the PC's port forwarding, so the source address Caddy sees is not the visitor    | Our config trusts `X-Forwarded-For` only from private ranges, so outside clients cannot fake it. Check the app's own IP logic first. If it still shows a private address, the network path is the cause. Not verified in this stack. |
+| Changes to the Caddyfile do not take effect                                                  | Caddy reads the file only at start, and you did not restart                                            | `caddy validate`, then `podman compose -f compose.yaml restart web`.                                                                                                                                                                 |
+| Changed `.env` values (domain, hash) do not take effect                                      | `restart` does not reread `.env`                                                                       | `podman compose -f compose.yaml up -d web` to recreate the container.                                                                                                                                                                |
+| Admin or SR screens show old code after a change                                             | The SPA files are baked into the image                                                                 | Run `./deploy.sh`. A restart is not enough.                                                                                                                                                                                          |
+| `caddy reload` fails with an admin API error                                                 | `admin off` is set in our global block                                                                 | Use `podman compose -f compose.yaml restart web`.                                                                                                                                                                                    |
+| `address already in use` in the log, or the container will not start                         | Another process already uses 80, 443, 8088 or 8443                                                     | Find it: `ss -ltnp                                                                                                                                                                                                                   | grep -E ':(80 | 443 | 8088 | 8443) '`. Stop the old process. Do not use `pkill -f` with a broad pattern. |
+| `caddy validate` says unknown directive or bad syntax                                        | A typo, a missing brace, or a directive from a newer Caddy version                                     | Read the line number in the error. Compare with `caddy adapt` output.                                                                                                                                                                |
 
 ---
 

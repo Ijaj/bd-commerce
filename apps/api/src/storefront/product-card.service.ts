@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
-import { activeFlashFor } from '../promotions/flash/flash-core';
+import { activeFlashFor, claimedPct } from '../promotions/flash/flash-core';
 import { SettingsService } from '../settings/settings.service';
 import { ImageService } from './images';
 import { availableQty, effectivePrice } from './pricing';
@@ -97,6 +97,7 @@ export class ProductCardService {
         .sort((a, b) => a.price.priceP - b.price.priceP || a.v.sort - b.v.sort);
       const cheapest = priced[0]?.price;
       if (!cheapest) continue;
+      const cheapestFlash = flashes.get(priced[0]?.v.id ?? '') ?? null;
       const stock = p.variants.reduce((sum, v) => sum + availableQty(v.inventory), 0);
       const img = p.images[0];
       byId.set(p.id, {
@@ -109,6 +110,11 @@ export class ProductCardService {
         compareAtP: cheapest.compareAtP,
         discountPct: cheapest.discountPct,
         flashEndsAt: cheapest.flashEndsAt?.toISOString() ?? null,
+        flashClaimedPct: cheapest.flashEndsAt
+          ? cheapestFlash
+            ? claimedPct(cheapestFlash.qtySold, cheapestFlash.qtyLimit)
+            : null
+          : null,
         ratingAvg: Number(p.ratingAvg),
         ratingCount: p.ratingCount,
         soldCount: p.soldCount,

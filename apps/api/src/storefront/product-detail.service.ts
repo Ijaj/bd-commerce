@@ -83,6 +83,7 @@ export class ProductDetailService {
             ? {
                 endsAt: flash.endsAt.toISOString(),
                 remaining: flash.remaining,
+                limit: flash.qtyLimit,
                 perCustomerLimit: flash.perCustomerLimit,
               }
             : null,

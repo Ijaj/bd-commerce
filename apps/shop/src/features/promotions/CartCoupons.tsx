@@ -89,7 +89,7 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
         </Notice>
       ))}
       <form
-        className={s.form}
+        className={`bdc-ingroup ${s.form}`}
         onSubmit={(e) => {
           e.preventDefault();
           void apply(code);
@@ -100,7 +100,7 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
         </label>
         <input
           id="cart-coupon-in"
-          className="input"
+          className="bdc-input"
           placeholder={t.placeholder}
           value={code}
           onChange={(e) => setCode(e.target.value)}
@@ -111,7 +111,7 @@ export function CartCoupons({ lang, cart }: { lang: Lang; cart: Cart }) {
           spellCheck={false}
           maxLength={64}
         />
-        <button type="submit" className="btn btn-ghost" disabled={busy || !code.trim()}>
+        <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy || !code.trim()}>
           {busy ? t.applying : t.apply}
         </button>
       </form>

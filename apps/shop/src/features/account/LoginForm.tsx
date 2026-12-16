@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { type FormEvent, useState } from 'react';
+import u from '~/features/account/ui.module.css';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import s from './account.module.css';
@@ -70,10 +71,10 @@ export function LoginForm({ lang, next }: { lang: Lang; next: string }) {
         autoComplete="current-password"
       />
       <div className={s.row}>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
           {busy ? d.working : d.loginButton}
         </button>
-        <Link className="link" href={href(lang, '/reset')}>
+        <Link className={u.link} href={href(lang, '/reset')}>
           {d.forgot}
         </Link>
       </div>

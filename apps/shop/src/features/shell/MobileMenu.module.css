@@ -1,0 +1,30 @@
+/* doubled class: beat the global .bdc-drawer rules regardless of CSS order */
+.drawer.drawer {
+  /* closed drawer must not be reachable or leak a shadow */
+  visibility: hidden;
+  transition:
+    transform var(--bdc-dur-3) var(--bdc-ease-out),
+    visibility 0s linear var(--bdc-dur-3),
+    box-shadow 0s linear var(--bdc-dur-3);
+  box-shadow: none;
+}
+.drawer.drawer:global(.is-open) {
+  visibility: visible;
+  box-shadow: var(--bdc-shadow-lg);
+  transition-delay: 0s;
+}
+.label {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+.treeImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer.drawer {
+    transition: none;
+  }
+}

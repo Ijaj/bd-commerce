@@ -63,7 +63,7 @@ export function PasswordForm({ lang }: { lang: Lang }) {
         autoComplete="new-password"
       />
       <div>
-        <button type="submit" className="btn btn-primary" disabled={busy}>
+        <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
           {busy ? d.working : d.changePassword}
         </button>
       </div>

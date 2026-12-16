@@ -162,10 +162,10 @@ export function AddressesManager({
         ) : null}
         {problem ? <Notice kind="error">{problem}</Notice> : null}
         <div className={s.formActions}>
-          <button type="submit" className="btn btn-primary" disabled={busy !== null}>
+          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy !== null}>
             {busy === 'save' ? d.addrSaving : d.addrSave}
           </button>
-          <button type="button" className="btn btn-ghost" onClick={() => setMode({ kind: 'list' })}>
+          <button type="button" className="bdc-btn" onClick={() => setMode({ kind: 'list' })}>
             {d.addrCancel}
           </button>
         </div>
@@ -179,7 +179,7 @@ export function AddressesManager({
         <p className={s.muted}>{d.addrIntro}</p>
         <button
           type="button"
-          className="btn btn-primary"
+          className="bdc-btn bdc-btn--primary"
           disabled={list.length >= MAX}
           onClick={() => open({ kind: 'new' })}
         >

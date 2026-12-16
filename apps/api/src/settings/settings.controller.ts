@@ -15,6 +15,7 @@ import type { StaffAuthContext } from '../auth/staff-auth.service';
 import { ENV, type Env } from '../config/env';
 import { SetSettingDto, SettingListDto, SiteStatusDto } from './settings.dto';
 import { SettingsService } from './settings.service';
+import { SiteDeliveryService } from './site-delivery.service';
 
 @ApiTags('settings')
 @Controller('admin/settings')
@@ -55,6 +56,7 @@ export class SettingsController {
 export class SiteController {
   constructor(
     private readonly settings: SettingsService,
+    private readonly delivery: SiteDeliveryService,
     @Inject(ENV) private readonly env: Env,
   ) {}
 
@@ -63,15 +65,16 @@ export class SiteController {
   @Header('Cache-Control', 'public, max-age=30')
   @ApiOkResponse({ type: SiteStatusDto })
   async status(): Promise<SiteStatusDto> {
-    const s = await this.settings.all();
+    const [s, zones] = await Promise.all([this.settings.all(), this.delivery.zones()]);
     const bar = s.announcement_bar;
     const now = new Date().toISOString();
     const showBar =
       bar.enabled && (!bar.startsAt || bar.startsAt <= now) && (!bar.endsAt || now < bar.endsAt);
     return {
       maintenance: s.maintenance_mode,
-      announcement: showBar ? { text: bar.text, link: bar.link } : null,
+      announcement: showBar ? { text: bar.text, link: bar.link, endsAt: bar.endsAt } : null,
       contact: s.shop_contact,
+      delivery: { zones },
       customerOtpRequired: !this.env.DISABLE_CUSTOMER_OTP,
       flags: {
         online_payments_enabled: s.online_payments_enabled,

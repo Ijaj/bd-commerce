@@ -108,6 +108,8 @@ export const checkoutEn = {
     CUSTOMER_BLOCKED: "We can't take this order. Please contact support.",
   },
   success: {
+    items: 'Your items',
+    qtyX: 'Qty {n}',
     title: 'Thank you for your order',
     intro: 'Your order is placed. We will confirm it by SMS shortly.',
     orderNo: 'Order number',

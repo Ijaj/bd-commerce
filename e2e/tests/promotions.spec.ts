@@ -118,7 +118,8 @@ test('a flash sale caps the quantity, shows on the product page, and cancelling 
     expect(order.items[0].priceSource).toBe('flash');
 
     const remaining = async () =>
-      (await pub('/v1/public/flash-sales')).live[0]?.items[0]?.remaining;
+      (await pub('/v1/public/flash-sales')).live.find((x: { id: string }) => x.id === sale.id)
+        ?.items[0]?.remaining;
     expect(await remaining()).toBe(1);
 
     await json(

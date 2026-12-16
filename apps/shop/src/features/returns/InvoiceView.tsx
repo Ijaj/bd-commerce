@@ -20,17 +20,14 @@ export function InvoiceView({ lang, inv }: { lang: Lang; inv: InvoiceDetail }) {
   const rate = `${formatNumber(sn.vat.rateBp / 100, lang)}%`;
 
   return (
-    <div className={s.wrap}>
+    <div className={`bdc-wrap ${s.wrap}`}>
       <style>{PRINT_CSS}</style>
       <div className={s.toolbar}>
-        <Link className="link" href={href(lang, `/account/orders/${inv.orderNo}`)}>
+        <Link className={s.back} href={href(lang, `/account/orders/${inv.orderNo}`)}>
           {d.back}
         </Link>
         <span className={s.toolbarEnd}>
-          <Link
-            className="btn btn-ghost btn-sm"
-            href={href(other, `/order/${inv.orderNo}/invoice`)}
-          >
+          <Link className="bdc-btn bdc-btn--sm" href={href(other, `/order/${inv.orderNo}/invoice`)}>
             {other === 'bn' ? 'বাংলা' : 'English'}
           </Link>
           <PrintButton label={d.print} />

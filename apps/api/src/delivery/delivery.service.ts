@@ -3,6 +3,7 @@ import type { DeliveryZone } from '../generated/prisma/client';
 import { Prisma } from '../generated/prisma/client';
 import { CommerceError } from '../orders/commerce.errors';
 import { PrismaService } from '../prisma/prisma.service';
+import { SiteDeliveryService } from '../settings/site-delivery.service';
 import type { CreateZoneDto, LocationDto, UpdateZoneDto } from './delivery.dto';
 
 export interface ChargeInput {
@@ -23,7 +24,10 @@ export interface Charge {
 
 @Injectable()
 export class DeliveryService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly siteZones?: SiteDeliveryService,
+  ) {}
 
   /** Most specific zone_locations match wins (area, then upazila, then district), else the default zone. */
   async zoneFor(districtId: number, upazilaId: number, areaId?: number | null) {
@@ -116,6 +120,7 @@ export class DeliveryService {
       await this.addLocations(tx, zone.id, locations);
       return zone.id;
     });
+    this.siteZones?.invalidate();
     return this.one(id);
   }
 
@@ -139,6 +144,7 @@ export class DeliveryService {
       }
       await tx.deliveryZone.update({ where: { id }, data: input });
     });
+    this.siteZones?.invalidate();
     return this.one(id);
   }
 
@@ -159,6 +165,7 @@ export class DeliveryService {
       throw new CommerceError(HttpStatus.CONFLICT, 'ZONE_IN_USE', 'Orders use this zone.');
     }
     await this.prisma.deliveryZone.delete({ where: { id } });
+    this.siteZones?.invalidate();
   }
 
   async setLocations(id: string, locations: LocationDto[]) {

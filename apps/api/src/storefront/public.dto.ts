@@ -28,6 +28,8 @@ export const productCardSchema = z.object({
   discountPct: z.number().int().nullable(),
   /** Set while the price shown is a live flash price: countdown target. */
   flashEndsAt: z.string().nullable(),
+  /** Share of the flash stock already sold (0-100) while flashEndsAt is set, else null. */
+  flashClaimedPct: z.number().int().nullable(),
   ratingAvg: z.number(),
   ratingCount: z.number().int(),
   soldCount: z.number().int(),
@@ -252,6 +254,7 @@ export class PublicProductDetailDto extends createZodDto(
           .object({
             endsAt: z.string(),
             remaining: z.number().int(),
+            limit: z.number().int(),
             perCustomerLimit: z.number().int().nullable(),
           })
           .nullable(),
@@ -290,5 +293,37 @@ export class SitemapDto extends createZodDto(
   z.object({
     products: z.array(z.object({ slug: z.string(), updatedAt: z.iso.datetime() })),
     categories: z.array(z.object({ slug: z.string(), updatedAt: z.iso.datetime() })),
+  }),
+) {}
+
+// --- brands --------------------------------------------------------------
+
+export class BrandListQueryDto extends createZodDto(
+  z.object({ limit: z.coerce.number().int().min(1).max(48).default(24) }),
+) {}
+
+export class PublicBrandCardDto extends createZodDto(
+  z.object({
+    id: z.uuid(),
+    slug: z.string(),
+    nameEn: z.string(),
+    nameBn: z.string().nullable(),
+    logo: imageSetSchema.nullable(),
+    productCount: z.number().int(),
+  }),
+) {}
+
+export class PublicBrandListDto extends createZodDto(
+  z.object({
+    items: z.array(
+      z.object({
+        id: z.uuid(),
+        slug: z.string(),
+        nameEn: z.string(),
+        nameBn: z.string().nullable(),
+        logo: imageSetSchema.nullable(),
+        productCount: z.number().int(),
+      }),
+    ),
   }),
 ) {}

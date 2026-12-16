@@ -71,15 +71,15 @@ describe('settings, flags and maintenance', () => {
       .expect(204);
     expect((await request(server).get('/v1/public/site')).body.announcement).toBeNull();
 
+    const endsAt = new Date(Date.now() + hour).toISOString();
     await agent
       .put('/v1/admin/settings/announcement_bar')
-      .send({
-        value: { ...bar, startsAt: null, endsAt: new Date(Date.now() + hour).toISOString() },
-      })
+      .send({ value: { ...bar, startsAt: null, endsAt } })
       .expect(204);
     expect((await request(server).get('/v1/public/site')).body.announcement).toEqual({
       text: bar.text,
       link: '/sale',
+      endsAt,
     });
   });
 

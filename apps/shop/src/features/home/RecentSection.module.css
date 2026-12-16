@@ -1,0 +1,15 @@
+.clear {
+  min-height: var(--bdc-tap);
+  margin-left: auto;
+  padding: 0 var(--bdc-space-2);
+  border: 0;
+  background: none;
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-ink-3);
+  cursor: pointer;
+}
+.clear:hover {
+  color: var(--bdc-ink);
+  text-decoration: underline;
+}

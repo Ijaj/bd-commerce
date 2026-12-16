@@ -20,7 +20,7 @@ export type CarouselLabels = {
   slideOf: string;
 };
 
-const INTERVAL_MS = 5000;
+const INTERVAL_MS = 6000;
 const SWIPE_PX = 40;
 
 const set = (i: ImageSet) => `${i.url320} 320w, ${i.url640} 640w, ${i.url1200} 1200w`;
@@ -39,12 +39,12 @@ function Slide({ slide, first }: { slide: HomeSlide; first: boolean }) {
         decoding="async"
       />
       <picture>
-        {m ? <source media="(max-width: 640px)" srcSet={set(m)} sizes="100vw" /> : null}
+        {m ? <source media="(max-width: 767px)" srcSet={set(m)} sizes="100vw" /> : null}
         <img
           className={s.img}
           src={d.url1200}
           srcSet={set(d)}
-          sizes="(min-width: 1360px) 1050px, (min-width: 1024px) calc(100vw - 310px), 100vw"
+          sizes="(min-width: 1360px) 940px, (min-width: 1100px) calc(100vw - 360px), 100vw"
           width={d.width}
           height={d.height}
           alt={slide.title}
@@ -88,12 +88,23 @@ export function Carousel({
   }, []);
 
   const running = n > 1 && !userPaused && !hover && !focus && !touch && !hidden;
-  // idx is a dependency on purpose: any slide change (auto or manual) restarts the 5 s wait.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
+  // Remaining time of the current slide survives pauses (hover, focus, hidden tab), so the progress
+  // bar (CSS, paused with it) and the timer stay in step. A slide change resets it.
+  const left = useRef(INTERVAL_MS);
+  const shown = useRef(0);
+  if (shown.current !== idx) {
+    shown.current = idx;
+    left.current = INTERVAL_MS;
+  }
+  // biome-ignore lint/correctness/useExhaustiveDependencies: idx restarts the wait on any slide change
   useEffect(() => {
     if (!running) return;
-    const t = setTimeout(() => setIdx((i) => (i + 1) % n), INTERVAL_MS);
-    return () => clearTimeout(t);
+    const t0 = Date.now();
+    const t = setTimeout(() => setIdx((i) => (i + 1) % n), left.current);
+    return () => {
+      clearTimeout(t);
+      left.current = Math.max(250, left.current - (Date.now() - t0));
+    };
   }, [running, idx, n]);
 
   const go = (i: number) => setIdx(((i % n) + n) % n);
@@ -109,7 +120,7 @@ export function Carousel({
 
   return (
     <section
-      className={`${s.car} on-dark`}
+      className={s.car}
       aria-roledescription="carousel"
       aria-label={labels.region}
       onMouseEnter={() => setHover(true)}
@@ -167,47 +178,59 @@ export function Carousel({
       </div>
       {n > 1 ? (
         <>
-          <button
-            type="button"
-            className={`${s.btn} ${s.prev}`}
-            aria-label={labels.prev}
-            onClick={() => go(idx - 1)}
-          >
-            <Icon name="chevL" size={20} />
-          </button>
-          <button
-            type="button"
-            className={`${s.btn} ${s.next}`}
-            aria-label={labels.next}
-            onClick={() => go(idx + 1)}
-          >
-            <Icon name="chevR" size={20} />
-          </button>
-          <button
-            type="button"
-            className={s.pp}
-            aria-label={userPaused ? labels.play : labels.pause}
-            onClick={() => setUserPaused((v) => !v)}
-          >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              {userPaused ? (
-                <path d="M7 4.5v15l13-7.5z" />
-              ) : (
-                <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
-              )}
-            </svg>
-          </button>
-          <div className={s.dots}>
+          <div className={s.bars}>
             {slides.map((sl, i) => (
               <button
                 key={sl.id}
                 type="button"
-                className={s.dot}
+                className={`${s.bar} ${i === idx ? s.active : ''} ${i < idx ? s.done : ''} ${
+                  running ? '' : s.still
+                }`}
                 aria-label={fmt(labels.goTo, { n: i + 1 })}
                 aria-current={i === idx}
                 onClick={() => go(i)}
-              />
+              >
+                <i />
+              </button>
             ))}
+          </div>
+          <div className={s.arrows}>
+            <button
+              type="button"
+              className={`${s.btn} ${s.arrow}`}
+              aria-label={labels.prev}
+              onClick={() => go(idx - 1)}
+            >
+              <Icon name="chevron-left" size={20} />
+            </button>
+            <button
+              type="button"
+              className={s.btn}
+              aria-label={userPaused ? labels.play : labels.pause}
+              onClick={() => setUserPaused((v) => !v)}
+            >
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                {userPaused ? (
+                  <path d="M7 4.5v15l13-7.5z" />
+                ) : (
+                  <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
+                )}
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={`${s.btn} ${s.arrow}`}
+              aria-label={labels.next}
+              onClick={() => go(idx + 1)}
+            >
+              <Icon name="chevron-right" size={20} />
+            </button>
           </div>
         </>
       ) : null}

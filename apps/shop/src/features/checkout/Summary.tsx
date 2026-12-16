@@ -1,7 +1,9 @@
 'use client';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Img } from '~/components/Img';
+import { Icon } from '~/components/Icon';
+import { Img, tintFor } from '~/components/Img';
+import u from '~/features/account/ui.module.css';
 import type { Cart } from '~/features/cart/types';
 import { rejectText } from '~/features/promotions/logic';
 import { dict, fmt, type Lang, pick } from '~/i18n';
@@ -39,7 +41,7 @@ export function Summary({
         <h2 id="co-sum" className={s.cardTitle}>
           {d.summary}
         </h2>
-        <Link className="link" href={href(lang, '/cart')}>
+        <Link className={u.link} href={href(lang, '/cart')}>
           {d.editCart}
         </Link>
       </div>
@@ -47,7 +49,8 @@ export function Summary({
         {cart.items.map((l) => (
           <li key={l.variantId} className={s.item}>
             <span className={s.itemImg}>
-              <Img image={l.image} sizes="48px" alt="" />
+              <Img image={l.image} sizes="48px" alt="" tint={tintFor(l.slug)} />
+              <em aria-hidden="true">{localizeDigits(l.qty, lang)}</em>
             </span>
             <span className={s.itemText}>
               <span>{pick(lang, l.titleEn, l.titleBn)}</span>
@@ -123,7 +126,7 @@ export function Summary({
       {quote?.rejectedCodes.map((r) => (
         <p key={r.code} className={s.error} role="alert">
           {fmt(p.cart.droppedCode, { code: r.code, reason: rejectText(r.reason, p.cart.reasons) })}{' '}
-          <Link className="link" href={href(lang, '/cart')}>
+          <Link className={u.link} href={href(lang, '/cart')}>
             {d.editCart}
           </Link>
         </p>
@@ -134,9 +137,23 @@ export function Summary({
             {fmt(d.eta, { range: etaText(lang, quote.zone.etaMinDays, quote.zone.etaMaxDays) })}
           </p>
           {quote.freeDeliveryRemainingP !== null && quote.freeDeliveryRemainingP > 0 ? (
-            <p className={s.hintGood}>
-              {fmt(d.freeMore, { amt: formatPrice(quote.freeDeliveryRemainingP, lang) })}
-            </p>
+            <div className={s.freebar}>
+              <span className={s.freeText}>
+                <Icon name="truck" size={16} className="bdc-ic bdc-ic--sm" />
+                <span>
+                  {fmt(d.freeMore, { amt: formatPrice(quote.freeDeliveryRemainingP, lang) })}
+                </span>
+              </span>
+              <span className={s.freeTrack} aria-hidden="true">
+                <i
+                  style={{
+                    width: `${Math.round(
+                      (quote.subtotalP / (quote.subtotalP + quote.freeDeliveryRemainingP)) * 100,
+                    )}%`,
+                  }}
+                />
+              </span>
+            </div>
           ) : null}
         </>
       ) : null}

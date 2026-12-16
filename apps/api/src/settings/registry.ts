@@ -7,6 +7,13 @@ import { z } from 'zod';
  */
 const localizedText = z.object({ en: z.string().max(500), bn: z.string().max(500) });
 
+/** Empty string or an http(s) URL (shop hides empty links). */
+const optionalUrl = z
+  .string()
+  .max(300)
+  .refine((v) => v === '' || /^https?:\/\//.test(v), 'must be an http(s) URL or empty')
+  .default('');
+
 const flag = (description: string) =>
   ({
     group: 'Feature flags',
@@ -63,9 +70,30 @@ export const SETTINGS = {
   },
   shop_contact: {
     group: 'Site',
-    description: 'Hotline and contact email shown in the shop utility bar and footer.',
-    schema: z.object({ hotline: z.string().max(30), email: z.string().max(200) }),
-    default: { hotline: '', email: '' },
+    description:
+      'Hotline, email, WhatsApp, address and social links shown in the shop utility bar, footer and help blocks. Empty = hidden (C102).',
+    schema: z.object({
+      hotline: z.string().max(30),
+      email: z.string().max(200),
+      // Digits with country code, e.g. 8801700000000 (wa.me link). Fields below default so older stored values still parse.
+      whatsapp: z.string().max(20).default(''),
+      address: localizedText.default({ en: '', bn: '' }),
+      social: z
+        .object({
+          facebook: optionalUrl,
+          instagram: optionalUrl,
+          youtube: optionalUrl,
+          tiktok: optionalUrl,
+        })
+        .default({ facebook: '', instagram: '', youtube: '', tiktok: '' }),
+    }),
+    default: {
+      hotline: '',
+      email: '',
+      whatsapp: '',
+      address: { en: '', bn: '' },
+      social: { facebook: '', instagram: '', youtube: '', tiktok: '' },
+    },
     public: true,
   },
   home_feed: {

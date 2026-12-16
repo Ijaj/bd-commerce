@@ -1,35 +1,27 @@
 .car {
   position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--bdc-r-lg);
   overflow: hidden;
-  min-width: 0;
-  /* fixed shape: every slide image is scaled to fit inside, never shown at its own size */
-  aspect-ratio: 3 / 1;
-  border-radius: var(--r-lg);
-  background: var(--surface-2);
+  background: var(--bdc-deep);
+  isolation: isolate;
 }
 .track {
   display: flex;
   height: 100%;
-  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  transition: transform var(--bdc-dur-4) var(--bdc-ease-in-out);
+  touch-action: pan-y;
 }
 .slide {
+  position: relative;
   flex: 0 0 100%;
-  min-width: 0;
   height: 100%;
+  overflow: hidden;
 }
 .link {
   display: block;
   height: 100%;
-  position: relative;
-}
-.slide {
-  position: relative;
-  overflow: hidden;
-}
-.slide picture {
-  position: absolute;
-  inset: 0;
-  display: block;
+  color: inherit;
 }
 .bg {
   position: absolute;
@@ -37,117 +29,150 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(24px) brightness(0.8);
-  transform: scale(1.15);
+  filter: blur(24px) saturate(1.2);
+  transform: scale(1.1);
+  opacity: 0.8;
+}
+.slide picture {
+  position: absolute;
+  inset: 0;
 }
 .img {
-  position: relative;
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
-.btn {
+.bars {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.88);
-  color: #1b1b1f;
-  box-shadow: var(--sh-1);
-  transition:
-    background 0.15s,
-    transform 0.15s;
-}
-.btn:hover {
-  background: #fff;
-  transform: translateY(-50%) scale(1.06);
-}
-.prev {
-  left: 14px;
-}
-.next {
-  right: 14px;
-}
-.pp {
-  position: absolute;
-  left: 12px;
-  bottom: 6px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 0;
-  display: grid;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-}
-.pp:hover {
-  background: rgba(0, 0, 0, 0.7);
-}
-.dots {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 6px;
+  left: var(--bdc-space-2);
+  bottom: 2px;
+  z-index: 2;
   display: flex;
-  justify-content: center;
-  pointer-events: none;
 }
-.dot {
+.bar {
   position: relative;
-  width: 24px;
-  height: 24px;
-  padding: 0;
+  width: 44px;
+  height: 32px;
   border: 0;
+  padding: 0;
   background: none;
-  pointer-events: auto;
-  transition: width 0.25s;
+  cursor: pointer;
 }
-.dot::before {
+.bar::before {
   content: "";
   position: absolute;
-  inset: 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.6);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
-  transition: background 0.25s;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.42);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
 }
-.dot[aria-current="true"] {
-  width: 38px;
-}
-.dot[aria-current="true"]::before {
-  inset: 7px 6px;
+.bar i {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 3px;
+  border-radius: 3px;
   background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .track,
-  .dot,
+.done i {
+  transform: scaleX(1);
+}
+.active i {
+  animation: fill var(--bdc-dur-slide) linear forwards;
+}
+.still.active i {
+  animation-play-state: paused;
+}
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+.bar:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+.arrows {
+  position: absolute;
+  right: var(--bdc-space-2);
+  bottom: var(--bdc-space-2);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.btn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(15 12 40 / 0.45);
+  color: #fff;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background var(--bdc-dur-2);
+  position: relative;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.btn:hover {
+  background: rgb(15 12 40 / 0.7);
+}
+.btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.arrow {
+  display: none;
+}
+@media (min-width: 768px) {
+  .car {
+    aspect-ratio: 16 / 7;
+  }
+  .bars {
+    left: var(--bdc-space-6);
+    bottom: var(--bdc-space-2);
+  }
+  .arrows {
+    right: var(--bdc-space-4);
+    bottom: var(--bdc-space-4);
+  }
+  .arrow {
+    display: grid;
+  }
   .btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+@media (min-width: 1100px) {
+  .car {
+    aspect-ratio: 16 / 6;
+  }
+  .bars {
+    left: var(--bdc-space-8);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
     transition: none;
   }
-}
-@media (max-width: 640px) {
-  .car {
-    /* edge to edge on phones: cancel the .wrap gutter */
-    margin-inline: calc(var(--s3) * -1);
-    aspect-ratio: 16 / 9;
-    border-radius: 0;
-  }
-  .btn {
-    display: none;
-  }
-  .dots {
-    bottom: 2px;
-  }
-  .pp {
-    left: 8px;
-    bottom: 4px;
+  .active i {
+    animation: none;
+    transform: scaleX(1);
   }
 }

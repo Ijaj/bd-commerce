@@ -78,6 +78,7 @@ export class WishlistDto extends createZodDto(
         compareAtP: z.number().nullable(),
         discountPct: z.number().nullable(),
         flashEndsAt: z.string().nullable(),
+        flashClaimedPct: z.number().nullable(),
         ratingAvg: z.number(),
         ratingCount: z.number(),
         soldCount: z.number(),

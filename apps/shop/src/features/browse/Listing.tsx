@@ -1,8 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 import { Icon } from '~/components/Icon';
-import { ProductGrid } from '~/components/ProductGrid';
-import { WishlistHeart } from '~/features/account/WishlistHeart';
+import { EmptyState } from '~/components/States';
 import { dict, fmt, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { formatNumber, localizeDigits } from '~/lib/format';
@@ -10,10 +9,9 @@ import { FilterSheet } from './FilterSheet';
 import s from './Listing.module.css';
 import { Pagination } from './Pagination';
 import { type ListingQuery, toSearch } from './query';
+import { ResultsView } from './ResultsView';
 import { SortSelect } from './SortSelect';
 import { AVAILABILITY, type Listing as ListingData, SORTS } from './types';
-
-const RATINGS = [0, 4, 3];
 
 function Group({
   title,
@@ -77,12 +75,6 @@ function buildPills(lang: Lang, path: string, q: ListingQuery, data: ListingData
       to: at({ brand: q.brand.filter((x) => x !== b) }),
     });
   }
-  if (q.rating) {
-    pills.push({
-      label: `★ ${fmt(d.ratingUp, { n: localizeDigits(q.rating, lang) })}`,
-      to: at({ rating: null }),
-    });
-  }
   const avl: Record<string, string> = {
     in_stock: d.inStock,
     preorder: d.preorder,
@@ -111,7 +103,7 @@ function buildPills(lang: Lang, path: string, q: ListingQuery, data: ListingData
 
 /**
  * Shared body of the category and search pages: filters (URL-driven GET form), sort, active-filter
- * pills, product grid and crawlable pagination. `path` is the language-less page path.
+ * chips, product grid/list and crawlable pagination. `path` is the language-less page path.
  */
 export function Listing({
   lang,
@@ -119,6 +111,8 @@ export function Listing({
   q,
   data,
   hiddenQ = false,
+  scopeName,
+  suggestions = [],
 }: {
   lang: Lang;
   path: string;
@@ -126,8 +120,13 @@ export function Listing({
   data: ListingData;
   /** Search page: keep `q` as a hidden field of the filter form. */
   hiddenQ?: boolean;
+  /** Category name for "N results in X". */
+  scopeName?: string;
+  /** Empty-state category links. */
+  suggestions?: { label: string; to: string }[];
 }) {
   const d = dict(lang).browse;
+  const v = dict(lang).v2.listing;
   const action = href(lang, path);
   const { facets } = data;
   const pills = buildPills(lang, path, q, data);
@@ -138,13 +137,18 @@ export function Listing({
   const sortHidden = [...new URLSearchParams(toSearch(q, { sort: null }))].filter(
     ([k]) => k !== 'page',
   );
-  const sortValue = q.sort ?? (q.q ? 'relevance' : 'popular');
-  const sortOptions = SORTS.filter((k) => (k === 'relevance' ? !!q.q : true)).map((k) => ({
-    value: k,
-    label: d.sorts[k],
-  }));
-  const countText =
-    data.total === 1 ? d.result1 : fmt(d.results, { n: localizeDigits(data.total, lang) });
+  const sortValue = q.sort && q.sort !== 'rating' ? q.sort : q.q ? 'relevance' : 'popular';
+  const sortOptions = SORTS.filter((k) => k !== 'rating' && (k === 'relevance' ? !!q.q : true)).map(
+    (k) => ({ value: k, label: d.sorts[k] }),
+  );
+  const n = localizeDigits(data.total, lang);
+  const countText = scopeName
+    ? data.total === 1
+      ? fmt(v.resultIn, { name: scopeName })
+      : fmt(v.resultsIn, { n, name: scopeName })
+    : data.total === 1
+      ? d.result1
+      : fmt(d.results, { n });
   const clearHref = `${action}${toSearch({
     ...q,
     brand: [],
@@ -155,11 +159,24 @@ export function Listing({
     attrs: {},
   })}`;
   const pages = Math.max(1, Math.ceil(data.total / data.limit));
+  const BRAND_VISIBLE = 6;
+  const brandsHead = facets.brands.slice(0, BRAND_VISIBLE);
+  const brandsRest = facets.brands.slice(BRAND_VISIBLE);
+  const brandRow = (b: (typeof facets.brands)[number]) => (
+    <Check
+      key={b.slug}
+      name="brand"
+      value={b.slug}
+      checked={q.brand.includes(b.slug)}
+      label={pick(lang, b.nameEn, b.nameBn)}
+      count={b.count}
+    />
+  );
 
   const filters = (
     <form className={s.fform} action={action} method="get">
-      {hiddenFields.map(([k, v]) => (
-        <input key={k} type="hidden" name={k} value={v} />
+      {hiddenFields.map(([k, val]) => (
+        <input key={k} type="hidden" name={k} value={val} />
       ))}
       {q.sort ? <input type="hidden" name="sort" value={q.sort} /> : null}
       <div className={s.fbody}>
@@ -178,9 +195,9 @@ export function Listing({
         <Group title={d.price}>
           <div className={s.prow}>
             <label>
-              <span className="sr-only">{d.min}</span>
+              <span className="bdc-sr">{d.min}</span>
               <input
-                className="input"
+                className="bdc-input"
                 type="number"
                 name="min"
                 inputMode="numeric"
@@ -189,11 +206,13 @@ export function Listing({
                 defaultValue={q.min ?? ''}
               />
             </label>
-            <span aria-hidden="true">-</span>
+            <span className="bdc-muted" aria-hidden="true">
+              {v.priceTo}
+            </span>
             <label>
-              <span className="sr-only">{d.max}</span>
+              <span className="bdc-sr">{d.max}</span>
               <input
-                className="input"
+                className="bdc-input"
                 type="number"
                 name="max"
                 inputMode="numeric"
@@ -202,37 +221,27 @@ export function Listing({
                 defaultValue={q.max ?? ''}
               />
             </label>
-            <button className="btn btn-sm btn-ghost" type="submit">
+            <button className={`bdc-btn bdc-btn--sm ${s.apply}`} type="submit">
               {d.apply}
             </button>
           </div>
         </Group>
         {showBrands ? (
           <Group title={d.brand}>
-            {facets.brands.map((b) => (
-              <Check
-                key={b.slug}
-                name="brand"
-                value={b.slug}
-                checked={q.brand.includes(b.slug)}
-                label={pick(lang, b.nameEn, b.nameBn)}
-                count={b.count}
-              />
-            ))}
+            {brandsHead.map(brandRow)}
+            {brandsRest.length > 0 ? (
+              <details
+                className={s.moreBrands}
+                open={brandsRest.some((b) => q.brand.includes(b.slug))}
+              >
+                <summary>
+                  {fmt(v.moreBrands, { n: localizeDigits(brandsRest.length, lang) })}
+                </summary>
+                {brandsRest.map(brandRow)}
+              </details>
+            ) : null}
           </Group>
         ) : null}
-        <Group title={d.rating}>
-          {RATINGS.map((n) => (
-            <Check
-              key={n}
-              type="radio"
-              name="rating"
-              value={String(n)}
-              checked={(q.rating ?? 0) === n}
-              label={n === 0 ? d.anyRating : `★ ${fmt(d.ratingUp, { n: localizeDigits(n, lang) })}`}
-            />
-          ))}
-        </Group>
         {facets.attributes.map((a) => (
           <Group
             key={a.key}
@@ -254,16 +263,40 @@ export function Listing({
       </div>
       <div className={s.ffoot}>
         {pills.length > 0 ? (
-          <Link className="btn btn-ghost" href={clearHref}>
-            {d.clearAll}
+          <Link className="bdc-btn" href={clearHref}>
+            {v.clear}
           </Link>
         ) : null}
-        <button className={`btn btn-primary ${s.showBtn}`} type="submit">
-          {fmt(d.showResults, { n: localizeDigits(data.total, lang) })}
+        <button className={`bdc-btn bdc-btn--primary ${s.showBtn}`} type="submit">
+          {fmt(d.showResults, { n })}
         </button>
       </div>
     </form>
   );
+
+  const chips =
+    pills.length > 0 ? (
+      <ul className={s.chips} aria-label={d.activeFilters}>
+        {pills.map((p) => (
+          <li key={p.to}>
+            <Link className={`bdc-chip bdc-chip--remove`} href={p.to} rel="nofollow">
+              {p.label}
+              <Icon name="close" size={13} />
+              <span className="bdc-sr">{d.removeFilter}</span>
+            </Link>
+          </li>
+        ))}
+        <li>
+          <Link className={s.clear} href={clearHref} rel="nofollow">
+            {d.clearAll}
+          </Link>
+        </li>
+      </ul>
+    ) : (
+      <span />
+    );
+
+  const filtered = pills.length > 0 || !q.q;
 
   return (
     <FilterSheet
@@ -287,32 +320,13 @@ export function Listing({
         </>
       }
     >
-      {pills.length > 0 ? (
-        <ul className={s.pills} aria-label={d.activeFilters}>
-          {pills.map((p) => (
-            <li key={p.to}>
-              <Link className={s.pill} href={p.to} rel="nofollow">
-                {p.label}
-                <Icon name="close" size={13} />
-                <span className="sr-only">{d.removeFilter}</span>
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link className={s.clear} href={clearHref} rel="nofollow">
-              {d.clearAll}
-            </Link>
-          </li>
-        </ul>
-      ) : null}
       {data.items.length > 0 ? (
         <>
-          <ProductGrid
+          <ResultsView
             products={data.items}
             lang={lang}
-            compact
-            priorityCount={4}
-            renderHeart={(p) => <WishlistHeart productId={p.id} lang={lang} />}
+            chips={chips}
+            labels={{ view: v.viewLabel, grid: v.gridView, list: v.listView }}
           />
           {pages > 1 ? (
             <Pagination
@@ -327,8 +341,28 @@ export function Listing({
         </>
       ) : (
         <div className={s.empty}>
-          <h2>{pills.length > 0 || !q.q ? d.noMatch : d.noResults}</h2>
-          <p>{pills.length > 0 || !q.q ? d.noMatchBody : d.noResultsBody}</p>
+          {pills.length > 0 ? chips : null}
+          <EmptyState
+            lang={lang}
+            icon="search"
+            title={filtered ? d.noMatch : d.noResults}
+            body={filtered ? d.noMatchBody : d.noResultsBody}
+            action={
+              suggestions.length > 0 ? (
+                <div className={s.sugg}>
+                  {suggestions.map((c) => (
+                    <Link key={c.to} className="bdc-chip" href={c.to}>
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : pills.length > 0 ? (
+                <Link className="bdc-btn bdc-btn--primary" href={clearHref}>
+                  {d.clearAll}
+                </Link>
+              ) : undefined
+            }
+          />
         </div>
       )}
     </FilterSheet>

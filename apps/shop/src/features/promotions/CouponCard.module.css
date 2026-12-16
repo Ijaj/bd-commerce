@@ -1,0 +1,108 @@
+.coupon {
+  position: relative;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  min-width: 0;
+  overflow: hidden;
+  list-style: none;
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
+  transition:
+    box-shadow var(--bdc-dur-3) var(--bdc-ease-out),
+    transform var(--bdc-dur-3) var(--bdc-ease-out);
+}
+@media (hover: hover) {
+  .coupon:hover {
+    box-shadow: var(--bdc-shadow-md);
+    transform: translateY(-2px);
+  }
+}
+.amt {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: var(--bdc-space-3);
+  background: var(--t-bg);
+  color: var(--t-fg);
+  text-align: center;
+  border-right: 2px dashed var(--bdc-line-strong);
+  font-family: var(--bdc-font-display);
+  font-size: var(--bdc-fs-md);
+  font-weight: var(--bdc-w-black);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.body {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  padding: var(--bdc-space-4);
+}
+.name {
+  margin: 0;
+  font-size: var(--bdc-fs-base);
+  font-weight: var(--bdc-w-bold);
+  overflow-wrap: anywhere;
+}
+.facts,
+.terms {
+  margin: 0;
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
+  overflow-wrap: anywhere;
+}
+.act {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--bdc-space-3);
+  margin-top: var(--bdc-space-1);
+}
+.codeBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bdc-space-2);
+  min-height: 40px;
+  padding: 0 var(--bdc-space-3);
+  border: 1.5px dashed var(--bdc-line-strong);
+  border-radius: var(--bdc-r-sm);
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink);
+  font: inherit;
+  font-size: var(--bdc-fs-sm);
+  cursor: pointer;
+}
+.codeBtn:hover {
+  border-color: var(--bdc-primary);
+  color: var(--bdc-primary-ink);
+}
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: var(--bdc-w-bold);
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+.copy {
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-primary-ink);
+}
+.collected {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-accent-ink);
+}
+.note {
+  margin: 0;
+  min-height: 0;
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
+}
+.note:empty {
+  display: none;
+}

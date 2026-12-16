@@ -1,54 +1,47 @@
 .bnav {
-  display: none;
   position: sticky;
   bottom: 0;
-  z-index: 60;
-  grid-template-columns: repeat(5, 1fr);
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  z-index: var(--bdc-z-sticky);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bdc-glass);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-top: 1px solid var(--bdc-line);
 }
 .bnav a {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  justify-items: center;
+  align-content: center;
   gap: 2px;
-  padding: 9px 2px 7px;
-  color: var(--muted);
-  font-size: 11px;
+  min-height: 58px;
+  font-size: var(--bdc-fs-2xs);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-ink-3);
 }
-.bnav a[aria-current="page"] {
-  color: var(--primary);
+.bnav a.on {
+  color: var(--bdc-primary-ink);
 }
-.bnav a[aria-current="page"]::before {
+.bnav a.on::before {
   content: "";
   position: absolute;
   top: 0;
-  left: 28%;
-  right: 28%;
+  width: 28px;
   height: 3px;
   border-radius: 0 0 3px 3px;
-  background: var(--primary);
+  background: var(--bdc-primary);
 }
-@media (max-width: 640px) {
-  .bnav {
-    display: grid;
-  }
+.bnav :global(.bdc-ibtn__badge) {
+  top: 6px;
+  right: calc(50% - 22px);
 }
-
-.badge {
-  position: absolute;
-  top: 3px;
-  left: calc(50% + 4px);
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 10.5px;
-  line-height: 1;
+/* a page with its own sticky bottom bar (buy bar, checkout bar) hides this nav */
+:global(body[data-bdc-sticky]) .bnav {
+  display: none;
+}
+/* the open menu drawer covers the nav completely (scrim alone left it visible beside the panel) */
+:global(body[data-bdc-menu]) .bnav {
+  visibility: hidden;
 }

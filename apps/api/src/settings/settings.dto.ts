@@ -24,8 +24,35 @@ const localized = z.object({ en: z.string(), bn: z.string() });
 export class SiteStatusDto extends createZodDto(
   z.object({
     maintenance: z.object({ enabled: z.boolean(), message: localized }),
-    announcement: z.object({ text: localized, link: z.string().nullable() }).nullable(),
-    contact: z.object({ hotline: z.string(), email: z.string() }),
+    announcement: z
+      .object({ text: localized, link: z.string().nullable(), endsAt: z.string().nullable() })
+      .nullable(),
+    contact: z.object({
+      hotline: z.string(),
+      email: z.string(),
+      whatsapp: z.string(),
+      address: localized,
+      social: z.object({
+        facebook: z.string(),
+        instagram: z.string(),
+        youtube: z.string(),
+        tiktok: z.string(),
+      }),
+    }),
+    delivery: z.object({
+      zones: z.array(
+        z.object({
+          id: z.string(),
+          nameEn: z.string(),
+          nameBn: z.string().nullable(),
+          chargeP: z.number().int(),
+          etaMinDays: z.number().int(),
+          etaMaxDays: z.number().int(),
+          freeAboveP: z.number().int().nullable(),
+          isDefault: z.boolean(),
+        }),
+      ),
+    }),
     /** False when the server skips the SMS code at customer signup (test deployments). */
     customerOtpRequired: z.boolean(),
     flags: z.object({

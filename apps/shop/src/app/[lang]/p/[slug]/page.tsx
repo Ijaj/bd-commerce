@@ -2,21 +2,29 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumb } from '~/components/Breadcrumb';
+import { Icon } from '~/components/Icon';
+import { ProductCard } from '~/components/ProductCard';
+import { HScroll } from '~/components/v2/HScroll';
+import { SectionHead } from '~/components/v2/SectionHead';
+import { TrustItems } from '~/components/v2/TrustItems';
+import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { fetchProduct, fetchSimilar } from '~/features/browse/api';
 import { JsonLd } from '~/features/browse/JsonLd';
 import { youtubeId } from '~/features/browse/logic';
-import s from '~/features/browse/Product.module.css';
-import { ProductRow } from '~/features/browse/ProductRow';
 import { ProductView } from '~/features/browse/ProductView';
 import { RecentlyViewed } from '~/features/browse/RecentlyViewed';
 import { ShareRow } from '~/features/browse/ShareRow';
 import { breadcrumbLd, plainText } from '~/features/browse/seo';
 import type { ProductDetail } from '~/features/browse/types';
 import { YouTubeLite } from '~/features/browse/YouTubeLite';
+import { Delivery } from '~/features/product/Delivery';
+import { Details } from '~/features/product/Details';
+import s from '~/features/product/product.module.css';
 import { CouponsSection } from '~/features/promotions/CouponsSection';
-import { dict, fmt, type Lang, pick } from '~/i18n';
+import { dict, type Lang, pick } from '~/i18n';
 import { absoluteUrl, alternatesFor, href } from '~/i18n/routing';
-import { formatCompact, formatRating, localizeDigits } from '~/lib/format';
+import { getSite } from '~/lib/api';
+import { formatCompact } from '~/lib/format';
 import { type LangProps, routeParams } from '~/lib/lang';
 
 export const revalidate = 60;
@@ -104,47 +112,23 @@ function productLd(p: ProductDetail, lang: Lang, description: string | undefined
       ? { brand: { '@type': 'Brand', name: pick(lang, p.brand.nameEn, p.brand.nameBn) } }
       : {}),
     ...(offers ? { offers } : {}),
-    ...(p.ratingCount > 0
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: p.ratingAvg.toFixed(1),
-            reviewCount: p.ratingCount,
-          },
-        }
-      : {}),
   };
-}
-
-function Stars({ avg, label }: { avg: number; label: string }) {
-  const full = Math.round(avg);
-  return (
-    <span className={s.stars} role="img" aria-label={label}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={i <= full ? s.starOn : s.starOff} aria-hidden="true">
-          ★
-        </span>
-      ))}
-    </span>
-  );
 }
 
 export default async function Page({ params }: Props) {
   const { lang, slug } = await routeParams(params);
   const p = await fetchProduct(decodeURIComponent(slug));
   if (!p) notFound();
-  const similar = await fetchSimilar(p.slug);
+  const [similar, site] = await Promise.all([fetchSimilar(p.slug), getSite()]);
   const d = dict(lang);
   const b = d.browse;
+  const v2 = d.v2.product;
   const title = pick(lang, p.titleEn, p.titleBn);
   const html = descriptionOf(p, lang);
   const short = pick(lang, p.shortDescriptionEn ?? '', p.shortDescriptionBn);
   const video = youtubeId(p.youtubeUrl);
   const warranty = pick(lang, p.warrantyEn ?? '', p.warrantyBn);
-  const dims =
-    p.lengthMm && p.widthMm && p.heightMm
-      ? `${[p.lengthMm, p.widthMm, p.heightMm].map((n) => localizeDigits(n, lang)).join(' × ')} ${b.mm}`
-      : null;
+  const url = absoluteUrl(href(lang, `/p/${p.slug}`));
   const date = p.preorderExpectedDate
     ? new Date(p.preorderExpectedDate).toLocaleDateString(lang === 'bn' ? 'bn-BD' : 'en-GB', {
         day: 'numeric',
@@ -155,58 +139,79 @@ export default async function Page({ params }: Props) {
     : null;
 
   const header = (
-    <div className={s.head}>
-      <h1 className={s.title}>{title}</h1>
-      <div className={s.meta}>
-        {p.ratingCount > 0 ? (
-          <span className={s.metaItem}>
-            <Stars
-              avg={p.ratingAvg}
-              label={`${formatRating(p.ratingAvg, lang)} / ${localizeDigits(5, lang)}`}
-            />
-            <span>{formatRating(p.ratingAvg, lang)}</span>
-            <span className={s.muted}>
-              ({fmt(b.reviewsN, { n: localizeDigits(p.ratingCount, lang) })})
-            </span>
-          </span>
+    <div>
+      <div className={s.brandRow}>
+        {p.brand ? (
+          <Link
+            className={s.brand}
+            href={`${href(lang, '/search')}?brand=${encodeURIComponent(p.brand.slug)}`}
+          >
+            <Icon name="verified" size={16} />
+            <span className="bdc-sr">{b.brandLabel}: </span>
+            {pick(lang, p.brand.nameEn, p.brand.nameBn)}
+          </Link>
         ) : (
-          <span className={`${s.metaItem} ${s.muted}`}>{b.noReviews}</span>
+          <span />
         )}
-        {p.soldCount > 0 ? (
-          <span className={s.metaItem}>
+        <WishlistHeart productId={p.id} lang={lang} size="lg" />
+      </div>
+      <h1 className={s.title}>{title}</h1>
+      {p.soldCount > 0 ? (
+        <div className={s.meta}>
+          <span>
             {formatCompact(p.soldCount, lang)} {d.common.sold}
           </span>
-        ) : null}
-        {p.brand ? (
-          <span className={s.metaItem}>
-            {b.brandLabel}:{' '}
-            <Link
-              className="link"
-              href={`${href(lang, '/search')}?brand=${encodeURIComponent(p.brand.slug)}`}
-            >
-              {pick(lang, p.brand.nameEn, p.brand.nameBn)}
-            </Link>
-          </span>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
       {short ? <p className={s.short}>{short}</p> : null}
-      <ShareRow
-        url={absoluteUrl(href(lang, `/p/${p.slug}`))}
-        title={title}
-        labels={{
-          heading: b.shareLabel,
-          native: b.shareNative,
-          copy: b.shareCopy,
-          copied: b.shareCopied,
-          whatsapp: b.shareWhatsapp,
-          facebook: b.shareFacebook,
-        }}
-      />
+      {p.tags.length > 0 ? (
+        <div className={s.tags} role="group" aria-label={v2.tagsLabel}>
+          {p.tags.map((t) => (
+            <Link
+              key={t}
+              className={s.tag}
+              href={`${href(lang, '/search')}?q=${encodeURIComponent(t)}`}
+            >
+              {t}
+            </Link>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 
+  const below = (
+    <>
+      <Details product={p} lang={lang} />
+
+      {video ? (
+        <section aria-labelledby="vid-h">
+          <SectionHead title={b.video} id="vid-h" />
+          <YouTubeLite id={video} title={title} playLabel={b.playVideo} />
+        </section>
+      ) : null}
+
+      {similar.length > 0 ? (
+        <section className={s.similar}>
+          <SectionHead title={b.similar} id="similar-h" />
+          <HScroll ariaLabel={b.similar} lang={lang}>
+            {similar.map((c) => (
+              <ProductCard
+                key={c.id}
+                product={c}
+                lang={lang}
+                heart={<WishlistHeart productId={c.id} lang={lang} />}
+              />
+            ))}
+          </HScroll>
+        </section>
+      ) : null}
+      <RecentlyViewed productId={p.id} lang={lang} />
+    </>
+  );
+
   return (
-    <div className="wrap page">
+    <>
       <JsonLd data={productLd(p, lang, plainText(short || html))} />
       <JsonLd
         data={breadcrumbLd(lang, d.common.home, p.breadcrumb, {
@@ -214,108 +219,66 @@ export default async function Page({ params }: Props) {
           path: `/p/${p.slug}`,
         })}
       />
-      <Breadcrumb
-        lang={lang}
-        items={[
-          { label: d.common.home, href: href(lang, '/') },
-          ...p.breadcrumb.map((c) => ({
-            label: pick(lang, c.nameEn, c.nameBn),
-            href: href(lang, `/c/${c.slug}`),
-          })),
-          { label: title },
-        ]}
-      />
-
       <ProductView
         product={p}
         lang={lang}
-        header={header}
         preorderDate={date}
-        extra={
+        crumbs={
+          <Breadcrumb
+            lang={lang}
+            items={[
+              { label: d.common.home, href: href(lang, '/') },
+              ...p.breadcrumb.map((c) => ({
+                label: pick(lang, c.nameEn, c.nameBn),
+                href: href(lang, `/c/${c.slug}`),
+              })),
+              { label: title },
+            ]}
+          />
+        }
+        header={header}
+        delivery={<Delivery lang={lang} site={site} />}
+        coupons={
           <CouponsSection
             lang={lang}
             slug={p.slug}
             nextPath={`/p/${p.slug}`}
-            heading={dict(lang).promos.product.title}
-            className={s.pdBox}
+            heading={d.promos.product.title}
+            compact
           />
         }
+        assurance={
+          <div className={s.assure}>
+            <TrustItems lang={lang} site={site} layout="row" />
+            {warranty ? (
+              <ul className="bdc-assure">
+                <li className="bdc-assure__item">
+                  <Icon name="shield" size={20} />
+                  <span>
+                    <b>{v2.warrantyTile}</b>
+                    {warranty}
+                  </span>
+                </li>
+              </ul>
+            ) : null}
+          </div>
+        }
+        share={
+          <ShareRow
+            url={url}
+            title={title}
+            labels={{
+              heading: b.shareLabel,
+              native: b.shareNative,
+              copy: b.shareCopy,
+              copied: b.shareCopied,
+              whatsapp: b.shareWhatsapp,
+              facebook: b.shareFacebook,
+            }}
+          />
+        }
+        below={below}
       />
-
-      {html ? (
-        <section className={s.sec} aria-labelledby="desc-h">
-          <div className="sec-head">
-            <h2 id="desc-h">{b.description}</h2>
-          </div>
-          {/* HTML is sanitized by the API (allow-list) before it is stored/served */}
-          {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized server-side */}
-          <div className={s.prose} dangerouslySetInnerHTML={{ __html: html }} />
-        </section>
-      ) : null}
-
-      {p.specs.length > 0 || warranty || dims ? (
-        <section className={s.sec} aria-labelledby="spec-h">
-          <div className="sec-head">
-            <h2 id="spec-h">{b.specs}</h2>
-          </div>
-          <table className={s.specs}>
-            <tbody>
-              {p.specs.map((x) => (
-                <tr key={x.nameEn}>
-                  <th scope="row">{pick(lang, x.nameEn, x.nameBn)}</th>
-                  <td>
-                    {pick(lang, x.valueEn, x.valueBn)}
-                    {x.unit ? ` ${x.unit}` : ''}
-                  </td>
-                </tr>
-              ))}
-              {warranty ? (
-                <tr>
-                  <th scope="row">{b.warranty}</th>
-                  <td>{warranty}</td>
-                </tr>
-              ) : null}
-              {dims ? (
-                <tr>
-                  <th scope="row">{b.dims}</th>
-                  <td>{dims}</td>
-                </tr>
-              ) : null}
-            </tbody>
-          </table>
-        </section>
-      ) : null}
-
-      {p.tags.length > 0 ? (
-        <section className={s.sec} aria-labelledby="tags-h">
-          <div className="sec-head">
-            <h2 id="tags-h">{b.tags}</h2>
-          </div>
-          <div className={s.tags}>
-            {p.tags.map((t) => (
-              <Link
-                key={t}
-                className={s.tag}
-                href={`${href(lang, '/search')}?q=${encodeURIComponent(t)}`}
-              >
-                {t}
-              </Link>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {video ? (
-        <section className={s.sec} aria-labelledby="vid-h">
-          <div className="sec-head">
-            <h2 id="vid-h">{b.video}</h2>
-          </div>
-          <YouTubeLite id={video} title={title} playLabel={b.playVideo} />
-        </section>
-      ) : null}
-
-      <ProductRow title={b.similar} products={similar} lang={lang} />
-      <RecentlyViewed productId={p.id} lang={lang} />
-    </div>
+    </>
   );
 }

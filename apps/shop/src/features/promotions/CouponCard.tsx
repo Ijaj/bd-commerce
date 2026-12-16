@@ -1,13 +1,15 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { Icon } from '~/components/Icon';
+import { tintFor } from '~/components/Img';
 import { call } from '~/features/account/lib';
 import { useSession } from '~/features/account/session';
 import { dict, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { browserApi } from '~/lib/api-browser';
+import s from './CouponCard.module.css';
 import { couponFacts, couponValueText } from './logic';
-import s from './promotions.module.css';
 import type { PublicCoupon } from './types';
 
 /**
@@ -58,52 +60,57 @@ export function CouponCard({
   }
 
   return (
-    <li className={s.coupon}>
-      <div className={s.couponHead}>
-        <span className={s.couponValue}>{couponValueText(c, lang, t)}</span>
-        <span className={s.couponName}>{c.name}</span>
-      </div>
-      {facts.length > 0 ? <p className={s.facts}>{facts.join(' · ')}</p> : null}
-      {terms ? <p className={s.terms}>{terms}</p> : null}
-      <div className={s.couponAct}>
-        {c.kind === 'auto' ? (
-          <span className={s.facts}>{t.autoApplied}</span>
-        ) : (
-          <>
-            {c.code ? (
-              <button type="button" className={s.codeBtn} onClick={copy}>
-                <span className="sr-only">{t.copy}: </span>
-                <span className={s.code}>{c.code}</span>
-                <span aria-hidden="true">{t.copy}</span>
-              </button>
-            ) : null}
-            {c.isCollectable ? (
-              isCollected ? (
-                <span className={s.collected}>{t.collected}</span>
-              ) : ready && !me ? (
-                <Link
-                  className="btn btn-ghost"
-                  href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, nextPath))}`}
-                >
-                  {t.loginToCollect}
-                </Link>
-              ) : (
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  disabled={busy || !ready}
-                  onClick={collect}
-                >
-                  {busy ? t.collecting : t.collect}
+    <li className={`${s.coupon} bdc-tint-${tintFor(c.id)}`}>
+      <span className={s.amt}>{couponValueText(c, lang, t)}</span>
+      <div className={s.body}>
+        <p className={s.name}>{c.name}</p>
+        {facts.length > 0 ? <p className={s.facts}>{facts.join(' · ')}</p> : null}
+        {terms ? <p className={s.terms}>{terms}</p> : null}
+        <div className={s.act}>
+          {c.kind === 'auto' ? (
+            <span className={s.facts}>{t.autoApplied}</span>
+          ) : (
+            <>
+              {c.code ? (
+                <button type="button" className={s.codeBtn} onClick={copy}>
+                  <span className="bdc-sr">{t.copy}: </span>
+                  <span className={s.code}>{c.code}</span>
+                  <span className={s.copy} aria-hidden="true">
+                    {t.copy}
+                  </span>
                 </button>
-              )
-            ) : null}
-          </>
-        )}
+              ) : null}
+              {c.isCollectable ? (
+                isCollected ? (
+                  <span className={s.collected}>
+                    <Icon name="check" size={16} />
+                    {t.collected}
+                  </span>
+                ) : ready && !me ? (
+                  <Link
+                    className="bdc-btn bdc-btn--soft bdc-btn--sm"
+                    href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, nextPath))}`}
+                  >
+                    {t.loginToCollect}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    className="bdc-btn bdc-btn--soft bdc-btn--sm"
+                    disabled={busy || !ready}
+                    onClick={collect}
+                  >
+                    {busy ? t.collecting : t.collect}
+                  </button>
+                )
+              ) : null}
+            </>
+          )}
+        </div>
+        <p className={s.note} role="status">
+          {note}
+        </p>
       </div>
-      <p className={s.note} role="status">
-        {note}
-      </p>
     </li>
   );
 }

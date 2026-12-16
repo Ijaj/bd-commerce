@@ -43,5 +43,10 @@ export const cartEn = {
   },
   freeMore: 'Add {amt} more for free delivery',
   loading: 'Loading your cart',
+  saveForLater: 'Save for later',
+  savedLater: 'Saved to your wishlist',
+  saveFailed: 'Could not save this item. It is still in your cart.',
+  signInToSave: 'Sign in to save for later',
+  alsoLike: 'You might also like',
 };
 export type CartDict = typeof cartEn;

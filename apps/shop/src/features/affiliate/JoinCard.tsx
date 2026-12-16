@@ -146,7 +146,7 @@ export function JoinCard({
             error={errors.code}
           />
           {formError ? <Notice kind="error">{formError}</Notice> : null}
-          <button type="submit" className="btn btn-primary" disabled={busy}>
+          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
             {busy ? t.submitting : t.submit}
           </button>
         </form>

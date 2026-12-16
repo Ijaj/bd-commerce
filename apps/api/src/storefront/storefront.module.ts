@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ContentModule } from '../content/content.module';
+import { BrandsService } from './brands.service';
 import { FeedService } from './feed.service';
 import { HomeService } from './home.service';
 import { ImageService } from './images';
@@ -15,6 +16,7 @@ import { SearchService } from './search.service';
   controllers: [PublicController],
   providers: [
     ImageService,
+    BrandsService,
     ProductCardService,
     PublicCategoriesService,
     HomeService,

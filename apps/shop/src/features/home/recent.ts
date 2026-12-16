@@ -13,3 +13,11 @@ export function readRecentIds(max = 12): string[] {
     return [];
   }
 }
+
+export function clearRecent(): void {
+  try {
+    window.localStorage.removeItem(RECENT_KEY);
+  } catch {
+    // storage blocked: nothing to clear
+  }
+}

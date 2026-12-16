@@ -106,3 +106,8 @@ export function toSearch(q: ListingQuery, over: Partial<ListingQuery> = {}): str
   const out = u.toString().replace(/%2C/g, ',');
   return out ? `?${out}` : '';
 }
+
+/** The shop has no reviews: ignore a stray `rating` filter or `sort=rating` from old links. */
+export function withoutRating(q: ListingQuery): ListingQuery {
+  return { ...q, rating: null, sort: q.sort === 'rating' ? null : q.sort };
+}

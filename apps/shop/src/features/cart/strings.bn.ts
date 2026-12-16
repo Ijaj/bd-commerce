@@ -45,4 +45,9 @@ export const cartBn: CartDict = {
   },
   freeMore: 'ফ্রি ডেলিভারির জন্য আরও {amt} যোগ করুন',
   loading: 'কার্ট লোড হচ্ছে',
+  saveForLater: 'পরে কিনব',
+  savedLater: 'উইশলিস্টে সংরক্ষণ করা হয়েছে',
+  saveFailed: 'আইটেমটি সংরক্ষণ করা যায়নি। এটি এখনও কার্টে আছে।',
+  signInToSave: 'পরে কেনার জন্য সাইন ইন করুন',
+  alsoLike: 'আপনার পছন্দ হতে পারে',
 };

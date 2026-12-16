@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mocks = vi.hoisted(() => ({ apiGet: vi.fn() }));
 
-vi.mock('~/lib/api', () => ({ apiGet: mocks.apiGet }));
+vi.mock('~/lib/api', () => ({ apiGet: mocks.apiGet, getSite: async () => null }));
 vi.mock('next/link', () => ({
   default: ({ href, children, ...rest }: { href: string; children: React.ReactNode }) => (
     <a href={href} {...rest}>
@@ -137,6 +137,8 @@ describe('footer pages', () => {
     try {
       await expectFallback();
     } finally {
+      // stray late calls must not reach the real network once fetch is restored
+      mocks.apiGet.mockReset();
       vi.unstubAllGlobals();
     }
   });

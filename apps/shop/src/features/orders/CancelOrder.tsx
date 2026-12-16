@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
+import u from '~/features/account/ui.module.css';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { browserApi } from '~/lib/api-browser';
@@ -56,8 +57,8 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
 
   if (!open) {
     return (
-      <p className={s.actions}>
-        <button type="button" className="btn btn-ghost btn-sm" onClick={() => setOpen(true)}>
+      <p className={u.row}>
+        <button type="button" className="bdc-btn bdc-btn--sm" onClick={() => setOpen(true)}>
           {d.cancelOrder}
         </button>
       </p>
@@ -65,11 +66,11 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
   }
   const errors = d.cancelErrors as Record<string, string>;
   return (
-    <section className={s.card} aria-labelledby="od-cancel">
-      <h2 id="od-cancel" className={s.cardTitle}>
+    <section className={u.stackSm} aria-labelledby="od-cancel">
+      <h2 id="od-cancel" className={u.h3}>
         {d.cancelTitle}
       </h2>
-      <p className={s.muted}>{d.cancelBody}</p>
+      <p className={u.muted}>{d.cancelBody}</p>
       <label className={s.cancelReason}>
         <span>{d.cancelReason}</span>
         <textarea
@@ -85,20 +86,25 @@ export function CancelOrder({ lang, orderNo, phone, onCancelled }: Props) {
           {code === 'LOGIN_REQUIRED' ? (
             <>
               {' '}
-              <Link className="link" href={href(lang, '/login')}>
+              <Link className={u.link} href={href(lang, '/login')}>
                 {d.cancelLogin}
               </Link>
             </>
           ) : null}
         </Notice>
       ) : null}
-      <div className={s.formActions}>
-        <button type="button" className="btn btn-primary btn-sm" disabled={busy} onClick={confirm}>
+      <div className={`${u.row} ${u.wrapRow}`}>
+        <button
+          type="button"
+          className="bdc-btn bdc-btn--primary bdc-btn--sm"
+          disabled={busy}
+          onClick={confirm}
+        >
           {busy ? d.cancelling : d.cancelConfirm}
         </button>
         <button
           type="button"
-          className="btn btn-ghost btn-sm"
+          className="bdc-btn bdc-btn--sm"
           disabled={busy}
           onClick={() => setOpen(false)}
         >

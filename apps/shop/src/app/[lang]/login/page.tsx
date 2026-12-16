@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { AuthShell } from '~/features/account/AuthShell';
 import s from '~/features/account/account.module.css';
 import { LoginForm } from '~/features/account/LoginForm';
 import { safeNext } from '~/features/account/lib';
 import { getCustomer } from '~/features/account/server';
+import u from '~/features/account/ui.module.css';
 import { dict } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { type LangProps, routeParams } from '~/lib/lang';
@@ -29,18 +31,14 @@ export default async function Page({
 
   const qs = next === href(lang, '/account') ? '' : `?next=${encodeURIComponent(next)}`;
   return (
-    <div className="wrap page">
-      <div className={s.card}>
-        <h1>{d.loginTitle}</h1>
-        <p className={s.intro}>{d.loginIntro}</p>
-        <LoginForm lang={lang} next={next} />
-        <p className={s.foot}>
-          {d.noAccount}{' '}
-          <Link className="link" href={`${href(lang, '/signup')}${qs}`}>
-            {d.signupLink}
-          </Link>
-        </p>
-      </div>
-    </div>
+    <AuthShell lang={lang} tab="login" qs={qs} title={d.loginTitle} sub={d.loginIntro}>
+      <LoginForm lang={lang} next={next} />
+      <p className={s.foot}>
+        {d.noAccount}{' '}
+        <Link className={u.link} href={`${href(lang, '/signup')}${qs}`}>
+          {d.signupLink}
+        </Link>
+      </p>
+    </AuthShell>
   );
 }

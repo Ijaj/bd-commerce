@@ -1,27 +1,87 @@
 .heart {
+  position: relative;
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   padding: 0;
-  border-radius: 50%;
   border: 0;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  color: var(--text);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  border-radius: 50%;
+  background: var(--bdc-glass);
+  color: var(--bdc-ink-2);
+  box-shadow: var(--bdc-shadow-xs);
+  cursor: pointer;
   transition:
-    color 0.15s,
-    transform 0.15s;
+    transform var(--bdc-dur-2) var(--bdc-ease-spring),
+    color var(--bdc-dur-2);
+}
+/* bigger tap area than the visible circle */
+.heart::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
 }
 .heart:hover {
-  color: var(--danger);
+  transform: scale(1.08);
+  color: var(--bdc-sale);
 }
-.heart:active {
-  transform: scale(0.92);
+.heart:focus-visible {
+  outline: 2px solid var(--bdc-primary);
+  outline-offset: 2px;
 }
 .on {
-  color: var(--danger);
+  color: var(--bdc-sale);
 }
 .on svg {
   fill: currentColor;
+  animation: pop var(--bdc-dur-4) var(--bdc-ease-spring);
+}
+/* burst of 6 dots when a heart turns on */
+.on::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  color: var(--bdc-sale);
+  box-shadow:
+    0 -16px 0 currentColor,
+    14px -8px 0 var(--bdc-sale-glow),
+    14px 8px 0 currentColor,
+    0 16px 0 var(--bdc-sale-glow),
+    -14px 8px 0 currentColor,
+    -14px -8px 0 var(--bdc-sale-glow);
+  opacity: 0;
+  animation: burst 560ms var(--bdc-ease-out);
+  pointer-events: none;
+}
+.lg {
+  width: var(--bdc-tap);
+  height: var(--bdc-tap);
+  background: var(--bdc-surface);
+  box-shadow: inset 0 0 0 1px var(--bdc-line-strong);
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { AuthShell } from '~/features/account/AuthShell';
 import s from '~/features/account/account.module.css';
 import { safeNext } from '~/features/account/lib';
 import { SignupForm } from '~/features/account/SignupForm';
 import { getCustomer } from '~/features/account/server';
+import u from '~/features/account/ui.module.css';
 import { dict } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { getSite } from '~/lib/api';
@@ -31,18 +33,14 @@ export default async function Page({
 
   const qs = next === href(lang, '/account') ? '' : `?next=${encodeURIComponent(next)}`;
   return (
-    <div className="wrap page">
-      <div className={s.card}>
-        <h1>{d.signupTitle}</h1>
-        <p className={s.intro}>{d.signupIntro}</p>
-        <SignupForm lang={lang} next={next} otpRequired={otpRequired} />
-        <p className={s.foot}>
-          {d.haveAccount}{' '}
-          <Link className="link" href={`${href(lang, '/login')}${qs}`}>
-            {d.loginLink}
-          </Link>
-        </p>
-      </div>
-    </div>
+    <AuthShell lang={lang} tab="signup" qs={qs} title={d.signupTitle} sub={d.signupIntro}>
+      <SignupForm lang={lang} next={next} otpRequired={otpRequired} />
+      <p className={s.foot}>
+        {d.haveAccount}{' '}
+        <Link className={u.link} href={`${href(lang, '/login')}${qs}`}>
+          {d.loginLink}
+        </Link>
+      </p>
+    </AuthShell>
   );
 }

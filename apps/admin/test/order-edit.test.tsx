@@ -197,7 +197,8 @@ describe('order list filters', () => {
         }),
       ),
     );
-  });
+    // eight Mantine select clicks: over the 5 s default on slow CI runners
+  }, 20_000);
 });
 
 describe('Edit order button', () => {

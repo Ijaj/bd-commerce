@@ -1,0 +1,5 @@
+/* Shows the icon for the mode you would switch to: sun while dark, moon while light. */
+:global(:root[data-theme="dark"]) .moon,
+:global(:root:not([data-theme="dark"])) .sun {
+  display: none;
+}

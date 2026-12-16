@@ -1,13 +1,11 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ProductGrid } from '~/components/ProductGrid';
-import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { fmt, type Lang } from '~/i18n';
 import { formatNumber } from '~/lib/format';
 import type { ProductCard } from '~/lib/types';
 import s from './Feed.module.css';
-import { chunk, FEED_LIMIT, rowKind } from './logic';
-import { SpecialRow } from './SpecialRow';
+import { HomeGrid } from './HomeGrid';
+import { chunk, FEED_LIMIT } from './logic';
 import type { FeedPage } from './types';
 
 export type FeedLabels = {
@@ -97,21 +95,20 @@ export function FeedMore({
 
   return (
     <>
-      {groups.map((g, i) => (
-        <div key={g[0]?.id}>
-          <ProductGrid
-            products={g}
-            lang={lang}
-            renderHeart={(p) => <WishlistHeart productId={p.id} lang={lang} />}
-          />
-          {g.length === every ? (
-            <SpecialRow kind={rowKind(firstSlot + i)} lang={lang} recentTitle={labels.recent} />
-          ) : null}
+      {groups.map((g) => (
+        <div key={g[0]?.id} className={s.group}>
+          <HomeGrid products={g} lang={lang} />
         </div>
       ))}
       <div className={s.more}>
         {done ? null : (
-          <button type="button" ref={btn} className="btn btn-ghost" onClick={load} disabled={busy}>
+          <button
+            type="button"
+            ref={btn}
+            className="bdc-btn bdc-btn--soft bdc-btn--lg"
+            onClick={load}
+            disabled={busy}
+          >
             {busy ? labels.loading : labels.loadMore}
           </button>
         )}

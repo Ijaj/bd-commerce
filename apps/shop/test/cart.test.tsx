@@ -99,7 +99,8 @@ describe('CartView', () => {
       />,
     );
     expect(screen.queryByRole('link', { name: /Checkout/ })).toBeNull();
-    expect(screen.getByRole('button', { name: d.checkout })).toBeDisabled();
+    // the summary and the phone bar each carry a disabled checkout button
+    for (const b of screen.getAllByRole('button', { name: d.checkout })) expect(b).toBeDisabled();
     expect(screen.getByText(d.blocked)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Set to 3' }));
     await waitFor(() =>
