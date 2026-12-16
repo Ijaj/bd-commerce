@@ -85,7 +85,7 @@ case "$APP" in
 esac
 
 mkdir -p "$OUT_DIR"
-cp "$SCRIPT_DIR/compose.yaml" "$SCRIPT_DIR/Caddyfile" "$SCRIPT_DIR/garage.toml" "$STAGE/"
+cp "$SCRIPT_DIR/compose.yaml" "$SCRIPT_DIR/Caddyfile" "$SCRIPT_DIR/garage.toml" "$SCRIPT_DIR/init.sh" "$STAGE/"
 printf '%s\n' "$RELEASE_ID" > "$STAGE/release-id"
 printf '%s\n' "${services[*]}" > "$STAGE/services"
 printf '%s\n' "$PLATFORM" > "$STAGE/platform"

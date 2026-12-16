@@ -52,7 +52,7 @@ To create the ZIP without transferring or restarting anything:
 SITE_URL=https://103.229.85.198.nip.io ./infra/prod/package-local.sh all
 ```
 
-The ZIP is written under `infra/prod/out/`. It contains only the selected app image archive(s), Compose/Caddy/Garage configuration, and release metadata. It excludes database volumes, Garage data, product photos, credentials, and the source checkout. The app image archives contain the locally built application code; they are required for deployment and are distinct from uploaded product photos.
+The ZIP is written under `infra/prod/out/`. It contains only the selected app image archive(s), Compose/Caddy/Garage configuration, the Docker-compatible initializer, and release metadata. It excludes database volumes, Garage data, product photos, credentials, and the source checkout. The app image archives contain the locally built application code; they are required for deployment and are distinct from uploaded product photos.
 
 ## First deployment and database setup
 

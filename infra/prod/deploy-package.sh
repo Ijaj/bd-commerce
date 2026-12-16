@@ -40,9 +40,9 @@ for service in api shop web; do
 done
 
 mkdir -p "$RELEASE_DIR"
-cp "$STAGE/compose.yaml" "$STAGE/Caddyfile" "$STAGE/garage.toml" "$RELEASE_DIR/"
+cp "$STAGE/compose.yaml" "$STAGE/Caddyfile" "$STAGE/garage.toml" "$STAGE/init.sh" "$RELEASE_DIR/"
 # Keep files at the paths Compose expects so relative build and volume paths remain valid.
-cp "$STAGE/compose.yaml" "$STAGE/Caddyfile" "$STAGE/garage.toml" "$SCRIPT_DIR/"
+cp "$STAGE/compose.yaml" "$STAGE/Caddyfile" "$STAGE/garage.toml" "$STAGE/init.sh" "$SCRIPT_DIR/"
 COMPOSE=(docker compose --project-name bdc-prod --env-file "$ENV_FILE" -f "$SCRIPT_DIR/compose.yaml")
 
 # Apply schema changes with the new API image while the currently running API stays up.
