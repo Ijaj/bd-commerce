@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One-time setup of the prod stack after the first `podman compose up -d`. Idempotent: safe to re-run.
+# One-time setup of the prod stack after the first Compose deployment. Idempotent: safe to re-run.
 #   Garage: node layout, S3 key (from .env), bucket `products`.
 #   API:    static pages (published). With ALPHA_SETTINGS=1 (default) the relaxed checkout/call-queue/refund
 #           limits of the alpha test (the CLI refuses them under NODE_ENV=production, so it runs as development).
@@ -7,8 +7,17 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-export PODMAN_COMPOSE_WARNING_LOGS=false
-COMPOSE="podman compose -f compose.yaml"
+ENGINE=${CONTAINER_ENGINE:-}
+if [[ -z "$ENGINE" ]]; then
+  if command -v docker >/dev/null && docker compose version >/dev/null 2>&1; then
+    ENGINE=docker
+  else
+    ENGINE=podman
+  fi
+fi
+command -v "$ENGINE" >/dev/null || { echo "Container engine not found: $ENGINE" >&2; exit 1; }
+"$ENGINE" compose version >/dev/null
+COMPOSE=("$ENGINE" compose --project-name bdc-prod --env-file .env -f compose.yaml)
 GARAGE_CONTAINER=${GARAGE_CONTAINER:-bdc-prod-garage-1}
 ALPHA_SETTINGS=${ALPHA_SETTINGS:-1}
 
@@ -18,13 +27,12 @@ KEY_ID=$(envval S3_ACCESS_KEY_ID)
 KEY_SECRET=$(envval S3_SECRET_ACCESS_KEY)
 BUCKETS=(products)
 
-# `podman exec` can fail on rootless podman 6.2 + crun 1.31 (oom_score_adj EACCES); then run the
-# CLI in a sidecar that shares the garage container's network and config volume.
+# Fall back to a sidecar if exec into Garage is unavailable in the selected container runtime.
 g() {
-  podman exec -e RUST_LOG=warn "$GARAGE_CONTAINER" /garage "$@" 2>/dev/null && return 0
-  podman run --rm --network "container:$GARAGE_CONTAINER" --volumes-from "$GARAGE_CONTAINER" \
+  "$ENGINE" exec -e RUST_LOG=warn "$GARAGE_CONTAINER" /garage "$@" 2>/dev/null && return 0
+  "$ENGINE" run --rm --network "container:$GARAGE_CONTAINER" --volumes-from "$GARAGE_CONTAINER" \
     -e RUST_LOG=warn -e GARAGE_RPC_SECRET="$(envval GARAGE_RPC_SECRET)" -e GARAGE_ADMIN_TOKEN="$(envval GARAGE_ADMIN_TOKEN)" \
-    "$(podman inspect -f '{{.ImageName}}' "$GARAGE_CONTAINER")" /garage "$@"
+    "$("$ENGINE" inspect -f '{{.Config.Image}}' "$GARAGE_CONTAINER")" /garage "$@"
 }
 
 wait_for() { # <label> <seconds> <command...>
@@ -37,8 +45,14 @@ wait_for() { # <label> <seconds> <command...>
   echo "Timed out waiting for $label" >&2
   return 1
 }
-# Through Caddy, so it needs no `podman exec` (healthchecks can be broken on rootless podman).
-api_up() { curl -fsS -o /dev/null -H "Host: api.$(envval BASE_DOMAIN)" "http://127.0.0.1:$(envval HTTP_PORT)/health"; }
+# Use the API's container healthcheck; this works with both Docker and Podman.
+api_up() {
+  local cid status
+  cid=$("${COMPOSE[@]}" ps -q api)
+  [[ -n "$cid" ]] || return 1
+  status=$("$ENGINE" inspect -f '{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}' "$cid" 2>/dev/null)
+  [[ "$status" == healthy ]]
+}
 
 echo "== Garage"
 wait_for "Garage" 60 g status
@@ -56,14 +70,14 @@ echo "Garage ready: buckets ${BUCKETS[*]}, key $KEY_ID"
 
 echo "== API (waiting for migrations + health)"
 wait_for "API health" 300 api_up
-$COMPOSE run --rm -T --no-deps api cli seed-pages --publish
+"${COMPOSE[@]}" run --rm -T --no-deps api cli seed-pages --publish
 if [[ $ALPHA_SETTINGS == 1 ]]; then
-  $COMPOSE run --rm -T --no-deps -e NODE_ENV=development api cli alpha-settings
+  "${COMPOSE[@]}" run --rm -T --no-deps -e NODE_ENV=development api cli alpha-settings
 fi
 
 cat <<MSG
 
 Done. Create the first Owner (prints a temporary password; 2FA is set up on first sign-in):
-  podman compose -f infra/prod/compose.yaml run --rm -T --no-deps api cli create-owner you@example.com "Your Name"
+  $ENGINE compose --project-name bdc-prod --env-file infra/prod/.env -f infra/prod/compose.yaml run --rm -T --no-deps api cli create-owner you@example.com "Your Name"
 Then sign in at $(envval PUBLIC_SCHEME)://admin.$(envval BASE_DOMAIN)$([[ $(envval HTTP_PORT) ]] && [[ $(envval BASE_DOMAIN) == *localhost ]] && echo ":$(envval HTTP_PORT)").
 MSG

@@ -25,4 +25,6 @@ apps/shop/AGENTS.md
 
 # dev.sh state (pids, logs)
 .dev/
+/infra/prod/out/
+/infra/prod/releases/
 /cloudflare
