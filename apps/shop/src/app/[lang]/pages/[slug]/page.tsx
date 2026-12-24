@@ -1,17 +1,17 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumb } from '~/components/Breadcrumb';
-import { Icon } from '~/components/Icon';
+import { Button, Icon } from '~/components/ui';
 import { plainText } from '~/features/browse/seo';
 import { fetchPage } from '~/features/pages/data';
-import { pageBody, pageTitle } from '~/features/pages/logic';
+import { pageBody, pageDate, pageTitle, withToc } from '~/features/pages/logic';
 import s from '~/features/pages/pages.module.css';
-import { withToc } from '~/features/pages/toc';
+import { pagesText } from '~/features/pages/strings';
+import { Toc } from '~/features/pages/Toc';
 import { dict, fmt } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { getSite } from '~/lib/api';
 import { type LangProps, routeParams } from '~/lib/lang';
-import { whatsappHref } from '~/lib/site';
 
 export const revalidate = 60;
 
@@ -40,57 +40,54 @@ export default async function Page({ params }: Props) {
   const { lang, slug } = await routeParams(params);
   const page = await fetchPage(decodeURIComponent(slug));
   if (!page) notFound();
-  const d = dict(lang);
-  const v = d.v2.listing;
+  const t = pagesText(lang);
   const title = pageTitle(lang, page);
   const { html, toc } = withToc(pageBody(lang, page));
-  const site = await getSite();
-  const wa = whatsappHref(site?.contact);
-  const updated = new Intl.DateTimeFormat(lang === 'bn' ? 'bn-BD' : 'en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  }).format(new Date(page.updatedAt));
+  const contact = (await getSite())?.contact;
+  const tel = contact?.hotline ? `tel:${contact.hotline.replace(/[^+\d]/g, '')}` : null;
   return (
-    <div className={`bdc-wrap ${s.page}`}>
+    <div className={`wrap ${s.page}`}>
       <Breadcrumb
         lang={lang}
-        items={[{ label: d.common.home, href: href(lang, '/') }, { label: title }]}
+        items={[{ label: dict(lang).common.home, href: href(lang, '/') }, { label: title }]}
       />
       <header className={s.head}>
-        <span className="bdc-badge bdc-badge--outline">
-          {fmt(v.lastUpdated, { date: updated })}
+        <span className={s.updated}>
+          {fmt(t.updated, { date: pageDate(page.updatedAt, lang) })}
         </span>
         <h1 className={s.title}>{title}</h1>
       </header>
-      <div className={toc.length > 1 ? s.cms : s.cmsOne}>
-        {toc.length > 1 ? (
-          <nav className={s.toc} aria-label={v.onThisPage}>
-            <p>{v.onThisPage}</p>
-            {toc.map((x) => (
-              <a key={x.id} href={`#${x.id}`}>
-                {x.text}
-              </a>
-            ))}
-          </nav>
-        ) : null}
-        <article className={s.article}>
+      <div className={s.cms}>
+        {toc.length > 1 ? <Toc items={toc} label={t.onThisPage} /> : null}
+        <div className={s.body}>
           {/* HTML is sanitized by the API (allow-list) before it is stored/served */}
           {/* biome-ignore lint/security/noDangerouslySetInnerHtml: sanitized server-side */}
-          <div className={s.prose} dangerouslySetInnerHTML={{ __html: html }} />
-          <div className={s.help}>
-            <span>
-              <b>{v.needHelp}</b>
-              <span className="bdc-muted">{v.needHelpBody}</span>
-            </span>
-            {wa ? (
-              <a className="bdc-btn bdc-btn--accent" href={wa} rel="noopener" target="_blank">
-                <Icon name="whatsapp" size={18} />
-                {v.chat}
-              </a>
-            ) : null}
-          </div>
-        </article>
+          <article className={s.prose} dangerouslySetInnerHTML={{ __html: html }} />
+          {tel || contact?.email ? (
+            <aside className={`${s.help}`}>
+              <span className={s.helpText}>
+                <b>{t.needHelp}</b>
+                {t.needHelpBody}
+              </span>
+              <span className={s.helpBtns}>
+                {tel ? (
+                  <Button variant="accent" href={tel} iconLeft={<Icon name="phone" size={16} />}>
+                    {t.call}
+                  </Button>
+                ) : null}
+                {contact?.email ? (
+                  <Button
+                    variant="outline"
+                    href={`mailto:${contact.email}`}
+                    iconLeft={<Icon name="mail" size={16} />}
+                  >
+                    {t.writeUs}
+                  </Button>
+                ) : null}
+              </span>
+            </aside>
+          ) : null}
+        </div>
       </div>
     </div>
   );

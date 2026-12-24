@@ -1,79 +1,81 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { Icon } from '~/components/Icon';
+import { Logo } from '~/components/shell/Logo';
+import { Icon, type IconName } from '~/components/ui';
+import { cx } from '~/components/ui/cx';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import u from './ui.module.css';
+import s from './auth.module.css';
+import { authText } from './auth-strings';
 
-/** Split auth layout: brand panel on desktop, single column on phones. `tab` shows the Log in / Sign up switch. */
+const PERK_ICONS: IconName[] = ['pkg', 'tag', 'heart'];
+
+/** Brand panel (desktop only) + the form card. `tab` marks which of login/signup is open (omit on reset). */
 export function AuthShell({
   lang,
   tab,
   qs = '',
   title,
-  sub,
+  intro,
+  foot,
   children,
-  footer,
 }: {
   lang: Lang;
   tab?: 'login' | 'signup';
+  /** `?next=...` carried over when switching tabs. */
   qs?: string;
   title: string;
-  sub?: string;
+  intro?: string;
+  foot?: ReactNode;
   children: ReactNode;
-  footer?: ReactNode;
 }) {
-  const t = dict(lang).v2.account.auth;
-  const perks = [
-    { icon: 'package' as const, text: t.perkTrack },
-    { icon: 'tag' as const, text: t.perkCoupons },
-    { icon: 'sparkle' as const, text: t.perkRefer },
-  ];
+  const t = authText(lang);
+  const d = dict(lang).account;
   return (
-    <div className={`bdc-wrap ${u.page}`}>
-      <div className={u.auth}>
-        <aside className={u.authBrand}>
+    <div className={`wrap ${s.page}`}>
+      <div className={s.auth}>
+        <aside className={s.brand}>
+          <Logo lang={lang} deep />
           <div>
-            <h2 className={u.authBrandH}>{t.brandTitle}</h2>
-            <div className={u.authPerks}>
-              {perks.map((p) => (
-                <span key={p.text} className={u.authPerk}>
-                  <span>
-                    <Icon name={p.icon} size={20} />
+            <h2 className={s.headline}>{t.headline}</h2>
+            <ul className={s.perks}>
+              {t.perks.map((p, i) => (
+                <li key={p} className={s.perk}>
+                  <span className={s.perkIcon}>
+                    <Icon name={PERK_ICONS[i] ?? 'check'} />
                   </span>
-                  {p.text}
-                </span>
+                  {p}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-          <p className={u.authNote}>{t.brandNote}</p>
         </aside>
-        <div className={u.authForm}>
-          <div className={u.authCard}>
+        <div className={s.formSide}>
+          <div className={s.card}>
             {tab ? (
-              <div className={u.authTabs}>
+              <nav className={s.tabs} aria-label={t.tabsLabel}>
                 <Link
+                  className={cx(s.tab, tab === 'login' && s.tabOn)}
                   href={`${href(lang, '/login')}${qs}`}
-                  className={`${u.authTab} ${tab === 'login' ? u.authTabOn : ''}`}
                   aria-current={tab === 'login' ? 'page' : undefined}
                 >
-                  {t.tabLogin}
+                  {d.loginLink}
                 </Link>
                 <Link
+                  className={cx(s.tab, tab === 'signup' && s.tabOn)}
                   href={`${href(lang, '/signup')}${qs}`}
-                  className={`${u.authTab} ${tab === 'signup' ? u.authTabOn : ''}`}
                   aria-current={tab === 'signup' ? 'page' : undefined}
                 >
-                  {t.tabSignup}
+                  {d.signupLink}
                 </Link>
-              </div>
+              </nav>
             ) : null}
-            <div className={u.head}>
-              <h1 className={u.title}>{title}</h1>
-              {sub ? <p className={u.sub}>{sub}</p> : null}
+            <div>
+              <h1 className={s.title}>{title}</h1>
+              {intro ? <p className={s.intro}>{intro}</p> : null}
             </div>
             {children}
-            {footer}
+            {foot ? <p className={s.foot}>{foot}</p> : null}
           </div>
         </div>
       </div>

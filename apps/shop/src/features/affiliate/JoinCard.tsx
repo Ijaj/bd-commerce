@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Button } from '~/components/ui';
 import { Field, Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -146,9 +147,9 @@ export function JoinCard({
             error={errors.code}
           />
           {formError ? <Notice kind="error">{formError}</Notice> : null}
-          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
+          <Button variant="primary" type="submit" disabled={busy}>
             {busy ? t.submitting : t.submit}
-          </button>
+          </Button>
         </form>
       </section>
       <section className={s.card} aria-labelledby="af-rules">

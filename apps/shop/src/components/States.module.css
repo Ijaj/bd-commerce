@@ -1,14 +1,21 @@
-.box {
-  margin-block: var(--bdc-space-4);
-}
-.danger {
-  background: var(--bdc-sale-soft);
-  color: var(--bdc-sale-ink);
-}
-.action {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--bdc-space-3);
-  margin-top: var(--bdc-space-2);
+}
+.page {
+  display: grid;
+  gap: var(--bdc-space-3);
+  max-width: 640px;
+}
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--bdc-space-4);
+  }
+}
+@media (min-width: 1100px) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }

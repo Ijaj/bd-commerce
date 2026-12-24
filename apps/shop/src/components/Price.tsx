@@ -1,11 +1,13 @@
-import { dict, fmt, type Lang } from '~/i18n';
+import type { Lang } from '~/i18n';
 import { formatPrice, localizeDigits } from '~/lib/format';
 import s from './Price.module.css';
+import { cx } from './ui/cx';
 
 /**
- * Price block: current price (sale colour while discounted), struck-through old price and "-N%"
- * (when compareAtP > priceP and `discountPct` is given). `size`: "sm", "md" (card, default), "lg"
- * (product page). `showSave` adds "You save ৳X" under the price (product page, only when on sale).
+ * Price block: current price (sale colour while discounted), struck-through old price and "-N%" text
+ * (when compareAtP > priceP). `size`: "md" (card, default), "sm", "lg" (product page).
+ * `showOff={false}` hides the "-N%" (cards show it as a badge on the image instead).
+ * `saveLabel` (e.g. "You save") adds a "You save ৳X" line under the price when on sale.
  */
 export function Price({
   lang,
@@ -13,37 +15,35 @@ export function Price({
   compareAtP,
   discountPct,
   size = 'md',
-  showSave = false,
+  showOff = true,
+  saveLabel,
+  className,
 }: {
   lang: Lang;
   priceP: number;
   compareAtP?: number | null;
   discountPct?: number | null;
   size?: 'sm' | 'md' | 'lg';
-  showSave?: boolean;
+  showOff?: boolean;
+  saveLabel?: string;
+  className?: string;
 }) {
-  const t = dict(lang).v2.card;
   const onSale = compareAtP != null && compareAtP > priceP;
-  const cls = ['bdc-price', size === 'lg' ? 'bdc-price--lg' : '', size === 'sm' ? s.sm : '']
-    .filter(Boolean)
-    .join(' ');
   return (
-    <div className={cls}>
-      <span className={`bdc-price__now bdc-num ${onSale ? 'is-sale' : ''}`}>
-        {formatPrice(priceP, lang)}
-      </span>
+    <div className={cx(s.price, size !== 'md' && s[size], className)}>
+      <span className={cx(s.now, onSale && s.isSale)}>{formatPrice(priceP, lang)}</span>
       {onSale ? (
         <>
-          <s className="bdc-price__was">
-            <span className="bdc-sr">{t.was} </span>
+          <s className={s.was}>
+            <span className="sr-only">{lang === 'bn' ? 'আগের দাম' : 'Was'} </span>
             {formatPrice(compareAtP, lang)}
           </s>
-          {discountPct ? (
-            <span className="bdc-badge bdc-badge--sale">-{localizeDigits(discountPct, lang)}%</span>
+          {showOff && discountPct ? (
+            <span className={s.off}>-{localizeDigits(discountPct, lang)}%</span>
           ) : null}
-          {showSave ? (
-            <span className="bdc-price__save">
-              {fmt(t.save, { amt: formatPrice(compareAtP - priceP, lang) })}
+          {saveLabel ? (
+            <span className={s.save}>
+              {saveLabel} {formatPrice(compareAtP - priceP, lang)}
             </span>
           ) : null}
         </>

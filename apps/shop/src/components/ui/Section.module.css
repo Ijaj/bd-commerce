@@ -1,0 +1,108 @@
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--bdc-space-4);
+  margin-bottom: var(--bdc-space-4);
+}
+.headText {
+  min-width: 0;
+  margin-inline-end: auto;
+}
+.title {
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-bold);
+  font-size: var(--bdc-fs-xl);
+  line-height: var(--bdc-lh-tight);
+  letter-spacing: var(--bdc-track-display);
+}
+.sub {
+  margin-top: 4px;
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-ink-3);
+}
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--bdc-tap);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-primary-ink);
+  white-space: nowrap;
+}
+.all:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (min-width: 768px) {
+  .title {
+    font-size: var(--bdc-fs-2xl);
+  }
+}
+@media (min-width: 1100px) {
+  .head {
+    margin-bottom: var(--bdc-space-6);
+  }
+  .title {
+    font-size: var(--bdc-fs-3xl);
+  }
+}
+
+.rail {
+  position: relative;
+}
+.track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--item-w);
+  gap: var(--bdc-space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px var(--bdc-gutter) var(--bdc-space-2);
+  margin-inline: calc(-1 * var(--bdc-gutter));
+  scroll-padding-inline: var(--bdc-gutter);
+  scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+  display: none;
+}
+.item {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.arrow {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .arrow {
+    position: absolute;
+    top: 40%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: var(--bdc-tap);
+    height: var(--bdc-tap);
+    border: 1px solid var(--bdc-line);
+    border-radius: 50%;
+    background: var(--bdc-surface);
+    color: var(--bdc-ink);
+    box-shadow: var(--bdc-shadow-md);
+    transition:
+      opacity var(--bdc-dur-2),
+      transform var(--bdc-dur-2) var(--bdc-ease-spring);
+  }
+  .arrow:hover {
+    transform: scale(1.06);
+  }
+  .prev {
+    left: calc(-1 * var(--bdc-space-4));
+  }
+  .next {
+    right: calc(-1 * var(--bdc-space-4));
+  }
+  .isHidden {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

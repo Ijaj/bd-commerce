@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { ProductCard } from '~/components/ProductCard';
+import { Rail, SectionHead } from '~/components/ui';
 import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { dict, type Lang } from '~/i18n';
 import type { ProductCard as Card } from '~/lib/types';
@@ -45,21 +46,18 @@ export function RecentlyViewed({ productId, lang }: { productId: string; lang: L
   if (cards.length === 0) return null;
   const title = dict(lang).browse.recent;
   return (
-    <section className={s.rowSec} aria-labelledby="recent-h">
-      <div className="sec-head">
-        <h2 id="recent-h">{title}</h2>
-      </div>
-      <ul className={s.row}>
+    <section className={s.sec} aria-label={title}>
+      <SectionHead title={title} />
+      <Rail label={title} itemWidth="190px" lang={lang}>
         {cards.map((c) => (
-          <li key={c.id}>
-            <ProductCard
-              product={c}
-              lang={lang}
-              heart={<WishlistHeart productId={c.id} lang={lang} />}
-            />
-          </li>
+          <ProductCard
+            key={c.id}
+            product={c}
+            lang={lang}
+            heart={<WishlistHeart productId={c.id} lang={lang} />}
+          />
         ))}
-      </ul>
+      </Rail>
     </section>
   );
 }

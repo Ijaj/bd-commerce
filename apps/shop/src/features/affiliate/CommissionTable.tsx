@@ -1,4 +1,5 @@
 import { EmptyState } from '~/components/States';
+import { Button } from '~/components/ui';
 import { dict, fmt, type Lang } from '~/i18n';
 import { formatNumber, formatPrice } from '~/lib/format';
 import s from './affiliate.module.css';
@@ -78,25 +79,20 @@ export function CommissionTable({
       </div>
       {pages > 1 ? (
         <nav className={s.pager} aria-label={t.commissionsTitle}>
-          <button
-            type="button"
-            className="bdc-btn bdc-btn--sm"
-            disabled={page <= 1}
-            onClick={() => onPage(page - 1)}
-          >
+          <Button variant="outline" size="sm" disabled={page <= 1} onClick={() => onPage(page - 1)}>
             {t.prev}
-          </button>
+          </Button>
           <span className={s.muted}>
             {fmt(t.pageOf, { p: formatNumber(page, lang, 0), n: formatNumber(pages, lang, 0) })}
           </span>
-          <button
-            type="button"
-            className="bdc-btn bdc-btn--sm"
+          <Button
+            variant="outline"
+            size="sm"
             disabled={page >= pages}
             onClick={() => onPage(page + 1)}
           >
             {t.next}
-          </button>
+          </Button>
         </nav>
       ) : null}
     </>

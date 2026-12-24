@@ -1,14 +1,27 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { ProductCard } from '~/components/ProductCard';
-import { HScroll } from '~/components/v2/HScroll';
-import { WishlistHeart } from '~/features/account/WishlistHeart';
+import { Rail, Reveal, SectionHead } from '~/components/ui';
 import type { Lang } from '~/i18n';
 import type { ProductCard as ProductCardData } from '~/lib/types';
-import { loadCards } from './cards';
 import type { RowKind } from './logic';
 import { readRecentIds } from './recent';
 import s from './SpecialRow.module.css';
+
+// Same ids -> one request, even when several recent rows are on the page.
+const cache = new Map<string, Promise<ProductCardData[]>>();
+
+function loadCards(ids: string[]): Promise<ProductCardData[]> {
+  const key = ids.join(',');
+  let p = cache.get(key);
+  if (!p) {
+    p = fetch(`/v1/public/products/cards?ids=${key}`)
+      .then((r) => (r.ok ? (r.json() as Promise<ProductCardData[]>) : []))
+      .catch(() => []);
+    cache.set(key, p);
+  }
+  return p;
+}
 
 function RecentRow({ lang, title }: { lang: Lang; title: string }) {
   const [items, setItems] = useState<ProductCardData[]>([]);
@@ -23,21 +36,14 @@ function RecentRow({ lang, title }: { lang: Lang; title: string }) {
   }, []);
   if (items.length === 0) return null;
   return (
-    <section className={s.band} aria-label={title}>
-      <h3 className={s.title}>{title}</h3>
-      <HScroll ariaLabel={title} lang={lang} itemWidth="compact">
+    <Reveal as="section" className={s.band}>
+      <SectionHead title={title} />
+      <Rail label={title} itemWidth="168px" lang={lang}>
         {items.map((p) => (
-          <ProductCard
-            key={p.id}
-            product={p}
-            lang={lang}
-            variant="compact"
-            sizes="(max-width: 767px) 40vw, 160px"
-            heart={<WishlistHeart productId={p.id} lang={lang} />}
-          />
+          <ProductCard key={p.id} product={p} lang={lang} sizes="168px" />
         ))}
-      </HScroll>
-    </section>
+      </Rail>
+    </Reveal>
   );
 }
 

@@ -1,6 +1,6 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
+import { Button } from '~/components/ui';
 import { Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { dict, type Lang, pick } from '~/i18n';
@@ -33,9 +33,9 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
       <div className={s.walletEmpty}>
         <p>{t.wallet.empty}</p>
         <p className={s.facts}>{t.wallet.emptyBody}</p>
-        <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/offers')}>
+        <Button variant="primary" href={href(lang, '/offers')}>
           {t.wallet.browse}
-        </Link>
+        </Button>
       </div>
     );
   }
@@ -66,15 +66,14 @@ export function WalletList({ lang, initial }: { lang: Lang; initial: WalletCoupo
               {terms ? <p className={s.terms}>{terms}</p> : null}
               {c.collected ? (
                 <div className={s.couponAct}>
-                  <button
-                    type="button"
-                    className="bdc-btn"
+                  <Button
+                    variant="outline"
                     disabled={busy === c.couponId}
                     onClick={() => uncollect(c.couponId)}
                   >
                     {t.wallet.remove}
                     <span className="sr-only">: {c.name}</span>
-                  </button>
+                  </Button>
                 </div>
               ) : null}
             </li>

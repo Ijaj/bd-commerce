@@ -1,5 +1,11 @@
 export const promosEn = {
-  countdown: { day: 'd', endsIn: 'Ends in {t}', startsIn: 'Starts in {t}' },
+  countdown: {
+    day: 'd',
+    endsIn: 'Ends in {t}',
+    startsIn: 'Starts in {t}',
+    endsLabel: 'Ends in',
+    startsLabel: 'Starts in',
+  },
   flash: {
     badge: 'Flash sale',
     short: 'Flash',
@@ -42,6 +48,11 @@ export const promosEn = {
     couponsEmpty: 'No public coupons at the moment.',
     loadError: 'Could not load offers.',
     leftOf: '{n} left',
+    eyebrow: 'Offers',
+    heroTitle: 'Coupons and flash deals in one place',
+    heroBody:
+      'Copy a code and paste it at checkout, or apply it from your cart. Coupons stack with flash prices unless noted.',
+    couponsSub: 'Tap a code to copy it',
   },
   wallet: {
     title: 'My coupons',

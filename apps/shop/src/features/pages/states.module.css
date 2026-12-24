@@ -1,14 +1,15 @@
-/* 404 + error pages (shop-v2 States-* boards). */
-.card {
+.page {
+  padding-block: var(--bdc-space-2) var(--bdc-space-12);
+}
+.box {
   display: grid;
   justify-items: center;
   gap: var(--bdc-space-4);
-  text-align: center;
   padding: var(--bdc-space-12) var(--bdc-space-5);
-  margin-bottom: var(--bdc-space-10);
-  border-radius: var(--bdc-r-lg);
+  text-align: center;
   background: var(--bdc-surface);
   border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
 }
 .n {
   font-family: var(--bdc-font-display);
@@ -16,7 +17,7 @@
   font-size: 120px;
   line-height: 0.9;
   letter-spacing: -0.06em;
-  background: linear-gradient(120deg, var(--bdc-primary), var(--bdc-sale-glow, var(--bdc-sale)));
+  background: linear-gradient(120deg, var(--bdc-primary), var(--bdc-sale-glow));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -29,33 +30,36 @@
   letter-spacing: var(--bdc-track-display);
 }
 .body {
-  max-width: 42ch;
-  font-size: var(--bdc-fs-sm);
+  max-width: 40ch;
+  margin: 0;
   color: var(--bdc-ink-3);
+  font-size: var(--bdc-fs-sm);
 }
 .search {
   display: flex;
   align-items: center;
   gap: var(--bdc-space-2);
   width: min(100%, 420px);
-  height: 48px;
-  padding: 0 6px 0 var(--bdc-space-4);
+  min-height: var(--bdc-tap);
+  padding: 0 var(--bdc-space-4);
   border-radius: var(--bdc-r-pill);
   background: var(--bdc-surface-2);
-  border: 1px solid transparent;
   color: var(--bdc-ink-3);
+  border: 1px solid transparent;
+  transition:
+    border-color var(--bdc-dur-2),
+    box-shadow var(--bdc-dur-2);
 }
 .search:focus-within {
-  background: var(--bdc-surface);
   border-color: var(--bdc-primary);
   box-shadow: 0 0 0 4px var(--bdc-primary-soft);
 }
-.search input {
+.input {
   flex: 1;
   min-width: 0;
-  height: 100%;
+  min-height: var(--bdc-tap);
   border: 0;
-  background: transparent;
+  background: none;
   color: var(--bdc-ink);
   font: inherit;
   outline: none;
@@ -66,12 +70,8 @@
   justify-content: center;
   gap: var(--bdc-space-3);
 }
-.art {
-  display: grid;
-  place-items: center;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--bdc-sale-soft);
-  color: var(--bdc-sale-ink);
+@media (prefers-reduced-motion: reduce) {
+  .search {
+    transition: none;
+  }
 }

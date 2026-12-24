@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { ErrorState } from '~/components/States';
+import { PageHead } from '~/components/ui';
+import { AccountShell } from '~/features/account/AccountShell';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
-import u from '~/features/account/ui.module.css';
 import { AffiliateView } from '~/features/affiliate/AffiliateView';
 import { dict } from '~/i18n';
 import { alternatesFor } from '~/i18n/routing';
@@ -24,14 +25,14 @@ export default async function Page({ params }: LangProps) {
   const { me, cookie } = await requireCustomer(lang, '/account/affiliate');
   const r = await serverApi({ cookie }).GET('/v1/customer/affiliate');
   return (
-    <>
+    <AccountShell lang={lang} me={me} active="affiliate" crumb={t.title}>
       <SessionSeed me={me} />
-      <h1 className={u.title}>{t.title}</h1>
+      <PageHead title={t.title} />
       {r.response.ok && r.data ? (
         <AffiliateView lang={lang} initial={r.data} />
       ) : (
         <ErrorState lang={lang} body={t.loadError} />
       )}
-    </>
+    </AccountShell>
   );
 }

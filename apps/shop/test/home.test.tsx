@@ -1,8 +1,11 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Carousel } from '~/features/home/Carousel';
+import { CategoryMenu } from '~/features/home/CategoryMenu';
+import { FeaturedCategories } from '~/features/home/FeaturedCategories';
 import { FeedMore } from '~/features/home/FeedMore';
 import { chunk, parseRecent, readableOn, rowKind, slideLink } from '~/features/home/logic';
+import { PicksTabs } from '~/features/home/PicksTabs';
 import { SpecialRow } from '~/features/home/SpecialRow';
 import type { HomeSlide } from '~/features/home/types';
 import { dict } from '~/i18n';
@@ -92,7 +95,7 @@ describe('Carousel', () => {
     const imgs = container.querySelectorAll('picture img');
     expect(imgs[0]?.getAttribute('loading')).toBe('eager');
     expect(imgs[1]?.getAttribute('loading')).toBe('lazy');
-    expect(container.querySelector('source')?.getAttribute('media')).toBe('(max-width: 767px)');
+    expect(container.querySelector('source')?.getAttribute('media')).toBe('(max-width: 640px)');
     expect(container.querySelectorAll('[inert]')).toHaveLength(2);
     expect(screen.getByRole('link', { name: 'Slide title 1' })).toHaveAttribute('href', '/c/a');
   });
@@ -138,6 +141,41 @@ describe('Carousel', () => {
     unmount();
     render(<Carousel slides={[slide(1)]} lang="en" labels={labels} />);
     expect(screen.queryByRole('button')).toBeNull();
+  });
+});
+
+describe('CategoryMenu', () => {
+  const node = (id: string, level: number, children: CategoryNode[] = []): CategoryNode => ({
+    id,
+    slug: id,
+    nameEn: `N-${id}`,
+    nameBn: null,
+    level,
+    chipColor: null,
+    image: null,
+    icon: null,
+    children,
+  });
+  it('renders four levels with language-aware links', () => {
+    const tree = [node('a', 1, [node('b', 2, [node('c', 3, [node('d', 4)])])])];
+    render(<CategoryMenu tree={tree} lang="bn" />);
+    for (const id of ['a', 'b', 'c', 'd']) {
+      expect(screen.getAllByRole('link', { name: `N-${id}` })[0]).toHaveAttribute(
+        'href',
+        `/bn/c/${id}`,
+      );
+    }
+  });
+  it('shows every root category without colored markers', () => {
+    const tree = Array.from({ length: 12 }, (_, i) => {
+      const category = node(`root-${i}`, 1);
+      category.chipColor = '#ff0000';
+      return category;
+    });
+    const { container } = render(<CategoryMenu tree={tree} lang="en" />);
+    expect(screen.getAllByRole('link')).toHaveLength(12);
+    expect(screen.queryByRole('link', { name: 'All categories' })).toBeNull();
+    expect(container.querySelector('[style*="background"]')).toBeNull();
   });
 });
 
@@ -206,5 +244,48 @@ describe('SpecialRow', () => {
     expect(screen.getAllByRole('article')).toHaveLength(2);
     localStorage.clear();
     vi.unstubAllGlobals();
+  });
+});
+
+describe('PicksTabs', () => {
+  const tabs = [
+    { id: 'new', label: 'New arrivals', panel: <p>new panel</p> },
+    { id: 'popular', label: 'Popular', panel: <p>popular panel</p> },
+  ];
+  it('shows the first panel and switches on click', () => {
+    render(<PicksTabs title="Picked for you" tabsLabel="Lists" tabs={tabs} />);
+    expect(screen.getByRole('heading', { name: 'Picked for you' })).toBeInTheDocument();
+    expect(screen.getByText('new panel')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: 'Popular' }));
+    expect(screen.getByText('popular panel')).toBeInTheDocument();
+    expect(screen.queryByText('new panel')).toBeNull();
+  });
+  it('hides the switch with a single tab', () => {
+    render(<PicksTabs title="Picked" tabsLabel="Lists" tabs={tabs.slice(0, 1)} />);
+    expect(screen.queryByRole('tablist')).toBeNull();
+    expect(screen.getByText('new panel')).toBeInTheDocument();
+  });
+});
+
+describe('FeaturedCategories', () => {
+  const cat = (id: string, image: ImageSet | null): CategoryNode => ({
+    id,
+    slug: id,
+    nameEn: `Name ${id}`,
+    nameBn: null,
+    level: 1,
+    chipColor: '#112233',
+    image,
+    icon: null,
+    children: [],
+  });
+  it('links each category with the language prefix and falls back to the first letter', () => {
+    render(<FeaturedCategories items={[cat('a', img()), cat('b', null)]} lang="bn" />);
+    expect(screen.getByRole('link', { name: 'Name a' })).toHaveAttribute('href', '/bn/c/a');
+    expect(screen.getByRole('link', { name: /Name b/ })).toHaveTextContent('N');
+  });
+  it('renders nothing without categories', () => {
+    const { container } = render(<FeaturedCategories items={[]} lang="en" />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

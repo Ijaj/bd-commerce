@@ -10,7 +10,7 @@ test('home: header, category menu and tiles, feed grows on scroll', async ({ pag
 
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Search' })).toBeVisible();
-  const tiles = page.getByRole('region', { name: 'Shop by category' });
+  const tiles = page.getByRole('list', { name: 'Shop by category' });
   await expect(tiles.getByRole('link').first()).toBeVisible();
 
   const cards = page.getByRole('article');

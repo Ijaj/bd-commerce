@@ -1,58 +1,45 @@
 'use client';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { Icon } from '~/components/Icon';
+import Link from 'next/link';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { Price } from '~/components/Price';
+import { Button, cx, Icon, QtyStepper } from '~/components/ui';
 import { WishlistHeart } from '~/features/account/WishlistHeart';
-import { notifyCartAdded } from '~/features/cart/events';
-import { Gallery } from '~/features/product/Gallery';
-import { Options } from '~/features/product/Options';
-import s from '~/features/product/product.module.css';
 import { FlashBox } from '~/features/promotions/FlashBox';
 import { dict, fmt, type Lang, pick } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { formatPrice, localizeDigits } from '~/lib/format';
 import { addToCart } from './cart-actions';
-import { MinusIcon, PlusIcon } from './icons';
+import { DeliveryCard } from './DeliveryCard';
+import { Gallery, type GalleryBadge } from './Gallery';
 import { canOrder, initialSelection, maxQty, type Selection, variantFor } from './logic';
+import { OptionPicker } from './OptionPicker';
+import s from './Product.module.css';
 import type { ProductDetail } from './types';
 
 const LOW_STOCK = 5;
 /** Where "Buy now" / "Pre-order now" go after the item is in the cart. */
 const BUY_NOW_PATH = '/cart';
-const ADDED_MS = 1800;
 
 /**
- * Product page shell (client): breadcrumb, gallery + purchase column, then the server-rendered `below` blocks,
- * and the sticky buy bar on phones. One client component so choosing a variant can switch the gallery image,
- * the price, the stock hint and the buy bar together.
+ * Top of the product page: gallery + purchase box in one client component so choosing a variant
+ * can switch the gallery image. The server-rendered `header` (brand, title, rating) sits above the price.
  */
 export function ProductView({
   product: p,
   lang,
-  crumbs,
   header,
-  delivery,
-  coupons,
-  assurance,
-  share,
-  below,
+  extra,
   preorderDate,
 }: {
   product: ProductDetail;
   lang: Lang;
-  crumbs: ReactNode;
-  /** Brand row, title, meta, short text, tags (server-rendered). */
   header: ReactNode;
-  delivery: ReactNode;
-  coupons: ReactNode;
-  assurance: ReactNode;
-  share: ReactNode;
-  /** Details accordions, video, similar and recently viewed (server-rendered). */
-  below: ReactNode;
+  /** Server-rendered blocks under the delivery card (coupons, assurance, share). */
+  extra?: ReactNode;
   preorderDate: string | null;
 }) {
   const d = dict(lang).browse;
-  const t = dict(lang).v2.product;
+  const c = dict(lang).common;
   const [sel, setSel] = useState<Selection>(() => initialSelection(p));
   const variant = useMemo(() => variantFor(p.variants, sel, p.options), [p, sel]);
   const orderable = canOrder(variant, p);
@@ -60,15 +47,25 @@ export function ProductView({
   const [qty, setQty] = useState(1);
   const [img, setImg] = useState(0);
   const [busy, setBusy] = useState<null | 'add' | 'buy'>(null);
-  const [done, setDone] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ text: string; err: boolean } | null>(null);
+  const [added, setAdded] = useState(false);
+  const [barOn, setBarOn] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const buyRef = useRef<HTMLDivElement>(null);
 
+  useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => setQty((q) => Math.min(q, cap)), [cap]);
+
+  // Sticky buy bar (phones): shown once the in-page buttons have scrolled out of view.
   useEffect(() => {
-    if (!done) return;
-    const id = setTimeout(() => setDone(false), ADDED_MS);
-    return () => clearTimeout(id);
-  }, [done]);
+    const el = buyRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) =>
+      setBarOn(!!e && !e.isIntersecting && e.boundingClientRect.top < 0),
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // variant-aware gallery: jump to the first image tagged with the chosen variant
   const variantId = variant?.id;
@@ -78,277 +75,193 @@ export function ProductView({
     if (i >= 0) setImg(i);
   }, [variantId, p.images]);
 
-  const title = pick(lang, p.titleEn, p.titleBn);
-  const showBar = !p.isUpcoming;
-  // the bottom nav steps aside while the buy bar is up (brief §4.9)
-  useEffect(() => {
-    if (!showBar) return;
-    document.body.dataset.bdcSticky = '1';
-    return () => {
-      delete document.body.dataset.bdcSticky;
-    };
-  }, [showBar]);
+  const say = (text: string, err = false) => {
+    setMsg({ text, err });
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setMsg(null), 4000);
+  };
 
   async function submit(kind: 'add' | 'buy') {
     if (!variant || busy) return;
     setBusy(kind);
-    setError(null);
     const r = await addToCart(variant.id, qty, cap);
     setBusy(null);
     if (!r.ok) {
       if (r.flashRemaining !== undefined) {
-        setError(
+        say(
           r.flashRemaining > 0
             ? fmt(dict(lang).promos.cart.flashLimit, { n: localizeDigits(r.flashRemaining, lang) })
             : dict(lang).promos.cart.flashLimitNone,
+          true,
         );
         return;
       }
-      setError(d.cartFailed);
+      say(d.cartFailed, true);
       return;
     }
-    notifyCartAdded({ qty, title });
     if (kind === 'buy') {
       window.location.assign(href(lang, BUY_NOW_PATH));
       return;
     }
-    setDone(true);
+    say(d.addedToCart);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1800);
   }
 
+  const title = pick(lang, p.titleEn, p.titleBn);
   const price = variant ?? p.variants.find((v) => v.isActive) ?? null;
+  const save =
+    price?.compareAtP && price.compareAtP > price.priceP ? price.compareAtP - price.priceP : 0;
 
-  let stock: { cls: string; text: string };
-  if (p.isUpcoming) stock = { cls: s.stockPre ?? '', text: d.upcomingStock };
-  else if (!variant) stock = { cls: s.stockOut ?? '', text: d.unavailable };
+  let stock: { tone: 'in' | 'low' | 'out' | 'pre'; text: string };
+  if (p.isUpcoming) stock = { tone: 'pre', text: d.upcomingStock };
+  else if (!variant) stock = { tone: 'out', text: d.unavailable };
   else if (p.isPreorder)
     stock = {
-      cls: s.stockPre ?? '',
+      tone: 'pre',
       text: preorderDate ? fmt(d.preorderExpected, { date: preorderDate }) : d.preorderStock,
     };
-  else if (variant.available <= 0) stock = { cls: s.stockOut ?? '', text: d.outOfStock };
+  else if (variant.available <= 0) stock = { tone: 'out', text: d.outOfStock };
   else if (variant.available <= LOW_STOCK)
-    stock = {
-      cls: '',
-      text: fmt(d.onlyLeft, { n: localizeDigits(variant.available, lang) }),
-    };
-  else stock = { cls: s.stockOk ?? '', text: d.inStockNow };
+    stock = { tone: 'low', text: fmt(d.onlyLeft, { n: localizeDigits(variant.available, lang) }) };
+  else stock = { tone: 'in', text: d.inStockNow };
 
   const b = p.badges;
-  const c = dict(lang).common;
-  const badges = (
-    <>
-      {price?.discountPct ? (
-        <span className="bdc-badge bdc-badge--sale">
-          -{localizeDigits(price.discountPct, lang)}%
-        </span>
-      ) : null}
-      {price?.flash ? (
-        <span className="bdc-badge bdc-badge--flash">
-          <Icon name="bolt" size={12} />
-          {dict(lang).promos.flash.short}
-        </span>
-      ) : null}
-      {b.isNew ? <span className="bdc-badge bdc-badge--new">{c.new}</span> : null}
-      {p.isPreorder ? <span className="bdc-badge bdc-badge--pre">{c.preorder}</span> : null}
-      {p.isUpcoming ? <span className="bdc-badge bdc-badge--up">{c.upcoming}</span> : null}
-    </>
-  );
+  const badges: GalleryBadge[] = [
+    price?.discountPct && save > 0
+      ? { key: 'off', tone: 'sale', label: `-${localizeDigits(price.discountPct, lang)}%` }
+      : null,
+    price?.flash ? { key: 'flash', tone: 'flash', label: dict(lang).promos.flash.badge } : null,
+    b.isNew ? { key: 'new', tone: 'new', label: c.new } : null,
+    p.isPreorder ? { key: 'pre', tone: 'pre', label: c.preorder } : null,
+    p.isUpcoming ? { key: 'up', tone: 'up', label: c.upcoming } : null,
+  ].filter((x): x is GalleryBadge => x !== null);
 
-  const addLabel = done ? t.added : d.addToCart;
-  const addIcon = <Icon name={done ? 'check' : 'cart'} size={18} className="bdc-ic" />;
-  const doneCls = done ? s.ctaDone : '';
+  const addLabel = added ? d.addedShort : d.addToCart;
+  const buyButtons = (size: 'md' | 'lg') =>
+    !orderable ? (
+      <Button variant="primary" size={size} disabled>
+        {d.outOfStock}
+      </Button>
+    ) : p.isPreorder ? (
+      <Button variant="primary" size={size} loading={busy !== null} onClick={() => submit('buy')}>
+        {d.preorderNow}
+      </Button>
+    ) : (
+      <>
+        <Button
+          variant="soft"
+          size={size}
+          disabled={busy !== null}
+          iconLeft={<Icon name={added ? 'check' : 'cartPlus'} size={18} />}
+          onClick={() => submit('add')}
+        >
+          {addLabel}
+        </Button>
+        <Button
+          variant="primary"
+          size={size}
+          disabled={busy !== null}
+          onClick={() => submit('buy')}
+        >
+          {d.buyNow}
+        </Button>
+      </>
+    );
 
   return (
-    <div className={s.root}>
-      <div className={`bdc-wrap ${s.wrap}`}>
-        <div className={s.crumbs}>{crumbs}</div>
+    <div className={s.pdp}>
+      <Gallery
+        images={p.images}
+        index={img}
+        onIndex={setImg}
+        title={title}
+        badges={badges}
+        lang={lang}
+        labels={{
+          gallery: d.gallery,
+          imageN: d.imageN,
+          showImage: d.showImage,
+        }}
+      />
 
-        <div className={s.pdp}>
-          <Gallery
-            images={p.images}
-            title={title}
-            seed={p.slug}
-            lang={lang}
-            index={img}
-            onIndex={setImg}
-            badges={badges}
-          />
+      <div className={s.info}>
+        {header}
 
-          <div className={s.info}>
-            {header}
-
-            {price ? (
-              <div className={s.pricecard}>
-                {price.flash ? <FlashBox flash={price.flash} lang={lang} /> : null}
-                <Price
-                  lang={lang}
-                  size="lg"
-                  showSave
-                  priceP={price.priceP}
-                  compareAtP={price.compareAtP}
-                  discountPct={price.discountPct}
-                />
-                <p className={s.vat}>{t.vatNote}</p>
-              </div>
+        {price ? (
+          <div className={s.pricecard}>
+            {price.flash ? <FlashBox flash={price.flash} lang={lang} /> : null}
+            <Price
+              lang={lang}
+              size="lg"
+              priceP={price.priceP}
+              compareAtP={price.compareAtP}
+              discountPct={price.discountPct}
+            />
+            {save > 0 ? (
+              <p className={s.save}>{fmt(d.save, { amt: formatPrice(save, lang) })}</p>
             ) : null}
-
-            <Options product={p} lang={lang} sel={sel} onSelect={setSel} />
-
-            <p className={`${s.stockhint} ${stock.cls}`} role="status">
-              <i />
-              {stock.text}
-            </p>
-
-            {p.isUpcoming ? (
-              <div className={s.note}>
-                <div className={s.noteRow}>
-                  <p>{d.upcomingNote}</p>
-                  <WishlistHeart productId={p.id} lang={lang} size="lg" />
-                </div>
-              </div>
-            ) : (
-              <>
-                {p.isPreorder ? <p className={s.note}>{d.preorderNote}</p> : null}
-                {orderable ? (
-                  <div className={s.opt}>
-                    <p className={s.optH} id="qty-l">
-                      <span>{d.qty}</span>
-                    </p>
-                    <div className={s.buy}>
-                      <div className={s.step} role="group" aria-labelledby="qty-l">
-                        <button
-                          type="button"
-                          aria-label={d.qtyDec}
-                          disabled={qty <= 1}
-                          onClick={() => setQty((q) => Math.max(1, q - 1))}
-                        >
-                          <MinusIcon />
-                        </button>
-                        <output aria-live="polite">{localizeDigits(qty, lang)}</output>
-                        <button
-                          type="button"
-                          aria-label={d.qtyInc}
-                          disabled={qty >= cap}
-                          onClick={() => setQty((q) => Math.min(cap, q + 1))}
-                        >
-                          <PlusIcon />
-                        </button>
-                      </div>
-                      {p.isPreorder ? (
-                        <button
-                          type="button"
-                          className={`bdc-btn bdc-btn--primary bdc-btn--lg ${s.buyDesk}`}
-                          disabled={busy !== null}
-                          onClick={() => submit('buy')}
-                        >
-                          {d.preorderNow}
-                        </button>
-                      ) : (
-                        <>
-                          <button
-                            type="button"
-                            className={`bdc-btn bdc-btn--soft bdc-btn--lg ${s.cta} ${doneCls} ${s.buyDesk}`}
-                            disabled={busy !== null}
-                            onClick={() => submit('add')}
-                          >
-                            {addIcon}
-                            {addLabel}
-                          </button>
-                          <button
-                            type="button"
-                            className={`bdc-btn bdc-btn--primary bdc-btn--lg ${s.buyDesk}`}
-                            disabled={busy !== null}
-                            onClick={() => submit('buy')}
-                          >
-                            {d.buyNow}
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" className="bdc-btn bdc-btn--primary bdc-btn--lg" disabled>
-                    {d.outOfStock}
-                  </button>
-                )}
-                {error ? (
-                  <p className={s.err} role="alert">
-                    {error}
-                  </p>
-                ) : null}
-              </>
-            )}
-
-            {delivery}
-            {coupons}
-            {assurance}
-
-            <div className={s.shareRow}>
-              {share}
-              {variant ? (
-                <p className={s.sku}>
-                  {d.sku}: {variant.sku}
-                </p>
-              ) : null}
-            </div>
           </div>
-        </div>
+        ) : null}
 
-        {below}
+        <OptionPicker product={p} sel={sel} onSelect={setSel} lang={lang} />
+
+        <p className={cx(s.stock, s[`stock_${stock.tone}`])} role="status">
+          <i aria-hidden="true" />
+          {stock.text}
+        </p>
+
+        {p.isUpcoming ? (
+          <div className={s.note}>
+            <p>{d.upcomingNote}</p>
+          </div>
+        ) : (
+          <>
+            {p.isPreorder ? <p className={s.note}>{d.preorderNote}</p> : null}
+            <div className={s.opt}>
+              {orderable ? (
+                <div className={s.optHead}>
+                  <span>{d.qty}</span>
+                </div>
+              ) : null}
+              <div className={s.buy} ref={buyRef}>
+                {orderable ? (
+                  <QtyStepper value={qty} onChange={setQty} min={1} max={cap} lang={lang} />
+                ) : null}
+                {buyButtons('lg')}
+              </div>
+              <p className={cx(s.msg, msg?.err && s.msgErr)} role="status">
+                {msg ? (
+                  <>
+                    {msg.text}
+                    {!msg.err ? (
+                      <>
+                        {' '}
+                        <Link href={href(lang, '/cart')} className={s.msgLink}>
+                          {d.viewCart}
+                        </Link>
+                      </>
+                    ) : null}
+                  </>
+                ) : null}
+              </p>
+            </div>
+          </>
+        )}
+
+        <DeliveryCard lang={lang} />
+        {extra}
+        {variant ? (
+          <p className={s.sku}>
+            {d.sku}: {variant.sku}
+          </p>
+        ) : null}
       </div>
 
-      {showBar ? (
-        <div className={s.buybar} role="group" aria-label={t.buyBar}>
-          {price ? (
-            <span className={s.buybarPrice}>
-              <span className={s.buybarNow}>{formatPrice(price.priceP, lang)}</span>
-              {price.compareAtP && price.compareAtP > price.priceP ? (
-                <s className={s.buybarWas}>{formatPrice(price.compareAtP, lang)}</s>
-              ) : null}
-            </span>
-          ) : (
-            <span />
-          )}
-          {!orderable ? (
-            <button
-              type="button"
-              className="bdc-btn bdc-btn--primary"
-              disabled
-              style={{ gridColumn: 'span 2' }}
-            >
-              {d.outOfStock}
-            </button>
-          ) : p.isPreorder ? (
-            <button
-              type="button"
-              className="bdc-btn bdc-btn--primary"
-              style={{ gridColumn: 'span 2' }}
-              disabled={busy !== null}
-              onClick={() => submit('buy')}
-            >
-              {d.preorderNow}
-            </button>
-          ) : (
-            <>
-              <button
-                type="button"
-                className={`bdc-btn bdc-btn--soft ${s.cta} ${doneCls}`}
-                disabled={busy !== null}
-                onClick={() => submit('add')}
-              >
-                {addIcon}
-                {addLabel}
-              </button>
-              <button
-                type="button"
-                className="bdc-btn bdc-btn--primary"
-                disabled={busy !== null}
-                onClick={() => submit('buy')}
-              >
-                {d.buyNow}
-              </button>
-            </>
-          )}
+      {!p.isUpcoming ? (
+        <div className={cx(s.buybar, barOn && s.buybarOn)} inert={!barOn}>
+          <WishlistHeart productId={p.id} lang={lang} large />
+          {buyButtons('md')}
         </div>
       ) : null}
     </div>

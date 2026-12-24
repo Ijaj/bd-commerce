@@ -1,0 +1,38 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--bdc-r-pill);
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-bold);
+  white-space: nowrap;
+}
+.pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ship {
+  background: var(--bdc-primary-soft);
+  color: var(--bdc-primary-ink);
+}
+.done {
+  background: var(--bdc-accent-soft);
+  color: var(--bdc-accent-ink);
+}
+.wait {
+  background: var(--bdc-warn-soft);
+  color: var(--bdc-warn-ink);
+}
+.cancel {
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink-3);
+}
+.ret {
+  background: var(--bdc-sale-soft);
+  color: var(--bdc-sale-ink);
+}

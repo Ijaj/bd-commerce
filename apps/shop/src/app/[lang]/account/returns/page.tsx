@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { ErrorState } from '~/components/States';
+import { PageHead } from '~/components/ui';
+import { AccountShell } from '~/features/account/AccountShell';
 import { SessionSeed } from '~/features/account/SessionSeed';
 import { requireCustomer } from '~/features/account/server';
-import u from '~/features/account/ui.module.css';
 import { ReturnList } from '~/features/returns/ReturnList';
 import { dict } from '~/i18n';
 import { alternatesFor } from '~/i18n/routing';
@@ -31,14 +32,14 @@ export default async function Page({
     params: { query: { page: n } },
   });
   return (
-    <>
+    <AccountShell lang={lang} me={me} active="returns" crumb={d.listTitle}>
       <SessionSeed me={me} />
-      <h1 className={u.title}>{d.listTitle}</h1>
+      <PageHead title={d.listTitle} />
       {r.response.ok && r.data ? (
         <ReturnList lang={lang} data={r.data} />
       ) : (
         <ErrorState lang={lang} body={d.loadError} />
       )}
-    </>
+    </AccountShell>
   );
 }

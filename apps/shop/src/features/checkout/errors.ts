@@ -2,7 +2,6 @@ import type { ApiFail } from '~/features/account/lib';
 import type { CartNotice } from '~/features/cart/types';
 import { fmt } from '~/i18n';
 import { localizeDigits } from '~/lib/format';
-import type { ImageSet } from '~/lib/types';
 import type { CheckoutDict } from './strings.en';
 
 /** Whole minutes (at least 1) for a retry-after in seconds. */
@@ -63,20 +62,6 @@ export type PlacedOrder = {
   zoneName: string | null;
   /** What the customer saved, per offer (older stored entries have none). */
   discounts?: PlacedDiscount[];
-  /** Ordered lines for the success page (older stored entries have none). */
-  items?: PlacedItem[];
-};
-
-export type PlacedItem = {
-  title: string;
-  titleBn?: string | null;
-  /** Variant text, e.g. "Size M". */
-  options: string | null;
-  optionsBn?: string | null;
-  qty: number;
-  lineTotalP: number;
-  slug: string;
-  image: ImageSet | null;
 };
 
 export type PlacedDiscount = {

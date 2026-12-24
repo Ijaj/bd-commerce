@@ -2,9 +2,9 @@
 import { localizeDigits } from '@bdc/i18n';
 import { useEffect, useState } from 'react';
 import { dict, fmt, type Lang } from '~/i18n';
-import s from './account.module.css';
+import { AuthNotice } from './AuthFields';
 import { customerApi } from './api';
-import { Notice } from './Field';
+import s from './auth.module.css';
 import { errorMessage } from './lib';
 
 /** "Resend code in 42s" countdown, then a Resend button. `phone` must already be normalised. */
@@ -44,11 +44,11 @@ export function ResendRow({
   }
 
   return (
-    <div>
+    <div className={s.resend}>
       <button type="button" className={s.linkBtn} disabled={left > 0 || busy} onClick={resend}>
         {left > 0 ? fmt(d.resendIn, { s: localizeDigits(left, lang) }) : d.resend}
       </button>
-      {msg ? <Notice kind={msg.kind}>{msg.text}</Notice> : null}
+      {msg ? <AuthNotice kind={msg.kind}>{msg.text}</AuthNotice> : null}
     </div>
   );
 }

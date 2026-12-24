@@ -1,0 +1,115 @@
+.step {
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  min-height: 40px;
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-primary);
+  color: var(--bdc-on-primary);
+  font-weight: var(--bdc-w-bold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  transform-origin: center;
+}
+.morph {
+  animation: morph var(--bdc-dur-3) var(--bdc-ease-spring);
+}
+.step button {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  border: 0;
+  background: none;
+  color: inherit;
+  border-radius: var(--bdc-r-pill);
+}
+.step button:hover:not(:disabled) {
+  background: var(--bdc-deep-line);
+}
+.step button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.step output {
+  min-width: 2ch;
+}
+.outline {
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  box-shadow: inset 0 0 0 1px var(--bdc-line-strong);
+  min-height: var(--bdc-tap);
+  grid-template-columns: var(--bdc-tap) 48px var(--bdc-tap);
+}
+.outline button {
+  height: var(--bdc-tap);
+}
+.outline button:hover:not(:disabled) {
+  background: var(--bdc-surface-2);
+}
+.sm {
+  min-height: 36px;
+  grid-template-columns: 36px 36px 36px;
+}
+.sm button {
+  height: 36px;
+}
+
+.add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  border-radius: var(--bdc-r-pill);
+  border: 1px solid var(--bdc-line-strong);
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
+  transition:
+    background var(--bdc-dur-2),
+    color var(--bdc-dur-2),
+    border-color var(--bdc-dur-2),
+    transform var(--bdc-dur-1);
+}
+.add:hover:not(:disabled) {
+  background: var(--bdc-primary);
+  border-color: var(--bdc-primary);
+  color: var(--bdc-on-primary);
+}
+.add:active {
+  transform: scale(0.97);
+}
+.add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.pre {
+  border-color: var(--bdc-accent);
+  color: var(--bdc-accent-ink);
+}
+.pre:hover:not(:disabled) {
+  background: var(--bdc-accent);
+  border-color: var(--bdc-accent);
+  color: var(--bdc-on-accent);
+}
+.notify {
+  border-style: dashed;
+  color: var(--bdc-ink-2);
+}
+.notify:hover:not(:disabled) {
+  background: var(--bdc-surface-2);
+  color: var(--bdc-ink);
+  border-color: var(--bdc-ink-3);
+}
+@keyframes morph {
+  from {
+    transform: scaleX(0.7);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}

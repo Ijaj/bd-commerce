@@ -5,13 +5,6 @@ import { checkoutBn } from '~/features/checkout/strings.bn';
 import { ordersBn } from '~/features/orders/strings.bn';
 import { promosBn } from '~/features/promotions/strings.bn';
 import { returnsBn } from '~/features/returns/strings.bn';
-import { accountV2Bn } from '~/features/v2strings/account.bn';
-import { cardV2Bn } from '~/features/v2strings/card.bn';
-import { cartV2Bn } from '~/features/v2strings/cart.bn';
-import { homeV2Bn } from '~/features/v2strings/home.bn';
-import { listingV2Bn } from '~/features/v2strings/listing.bn';
-import { productV2Bn } from '~/features/v2strings/product.bn';
-import { shellV2Bn } from '~/features/v2strings/shell.bn';
 import type { Dict } from './en';
 
 /** Bangla UI strings. Same shape as en.ts. */
@@ -46,6 +39,18 @@ export const bn: Dict = {
     utility: 'ইউটিলিটি',
     mainNav: 'প্রধান নেভিগেশন',
     breadcrumb: 'ব্রেডক্রাম্ব',
+    // BN-REVIEW: new storefront v2 shell strings
+    menu: 'মেনু',
+    dismissAnnouncement: 'ঘোষণা বন্ধ করুন',
+    announcement: 'ঘোষণা',
+    allCategories: 'ক্যাটাগরি',
+    categoriesNav: 'ক্যাটাগরি',
+    offers: 'অফার',
+    flashSale: 'ফ্ল্যাশ সেল',
+    darkMode: 'ডার্ক মোড',
+    shopByCategory: 'ক্যাটাগরি অনুযায়ী কিনুন',
+    helpOrders: 'সাহায্য ও অর্ডার',
+    expand: '{name}-এর সাব-ক্যাটাগরি দেখান',
   },
   nav: { home: 'হোম', categories: 'ক্যাটাগরি', offers: 'অফার', cart: 'কার্ট', account: 'অ্যাকাউন্ট' },
   footer: {
@@ -58,6 +63,10 @@ export const bn: Dict = {
     email: 'ইমেইল',
     weAccept: 'আমরা গ্রহণ করি',
     copyright: '© ২০২৬ ShopName। সর্বস্বত্ব সংরক্ষিত।',
+    // BN-REVIEW
+    cod: 'ক্যাশ অন ডেলিভারি',
+    madeFor: 'বাংলাদেশের জন্য তৈরি',
+    home: 'ShopName হোম',
   },
   maintenance: {
     title: 'আমরা শীঘ্রই ফিরে আসছি',
@@ -205,13 +214,4 @@ export const bn: Dict = {
   promos: promosBn,
   affiliate: affiliateBn,
   returns: returnsBn,
-  v2: {
-    shell: shellV2Bn,
-    card: cardV2Bn,
-    home: homeV2Bn,
-    product: productV2Bn,
-    listing: listingV2Bn,
-    cart: cartV2Bn,
-    account: accountV2Bn,
-  },
 };

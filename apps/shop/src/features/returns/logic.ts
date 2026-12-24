@@ -19,6 +19,14 @@ const FLOW: ReturnStatus[] = [
   'closed',
 ];
 
+/** Pill tone for a return status. */
+export function returnTone(status: ReturnStatus): 'wait' | 'ship' | 'done' | 'ret' {
+  if (status === 'closed') return 'done';
+  if (status === 'rejected') return 'ret';
+  if (status === 'requested' || status === 'approved') return 'wait';
+  return 'ship';
+}
+
 export type StepState = 'done' | 'current' | 'upcoming';
 
 /** Steps shown on the return page with their state; the API gives no event dates, only the status. */

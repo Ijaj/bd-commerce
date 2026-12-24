@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
 import { Breadcrumb } from '~/components/Breadcrumb';
 import { getCustomer } from '~/features/account/server';
-import u from '~/features/account/ui.module.css';
 import { TrackForm } from '~/features/orders/TrackForm';
 import { dict } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
-import { getSite } from '~/lib/api';
 import { type LangProps, routeParams } from '~/lib/lang';
 
 export async function generateMetadata({ params }: LangProps): Promise<Metadata> {
@@ -23,22 +21,15 @@ export default async function Page({
 }: LangProps & { searchParams: Promise<{ order?: string }> }) {
   const { lang } = await routeParams(params);
   const { order } = await searchParams;
-  const [me, site] = await Promise.all([getCustomer(), getSite()]);
+  const me = await getCustomer();
+  const d = dict(lang);
   return (
-    <div className={`bdc-wrap ${u.page}`}>
+    <div className="wrap">
       <Breadcrumb
         lang={lang}
-        items={[
-          { label: dict(lang).v2.account.crumbHome, href: href(lang, '/') },
-          { label: dict(lang).orders.trackTitle },
-        ]}
+        items={[{ label: d.common.home, href: href(lang, '/') }, { label: d.orders.trackTitle }]}
       />
-      <TrackForm
-        lang={lang}
-        initialOrderNo={order?.slice(0, 20) ?? ''}
-        loggedIn={me !== null}
-        contact={site?.contact}
-      />
+      <TrackForm lang={lang} initialOrderNo={order?.slice(0, 20) ?? ''} loggedIn={me !== null} />
     </div>
   );
 }

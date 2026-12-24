@@ -1,0 +1,13 @@
+/* default look of the bare count (BottomNav passes its own class) */
+.cnt {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: var(--bdc-r-pill);
+  background: var(--bdc-sale);
+  color: var(--bdc-on-sale);
+  font-size: var(--bdc-fs-2xs);
+  font-weight: var(--bdc-w-bold);
+  line-height: 18px;
+  text-align: center;
+}

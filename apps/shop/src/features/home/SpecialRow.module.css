@@ -1,10 +1,4 @@
 .band {
-  margin-block: var(--bdc-space-8);
-}
-.title {
-  margin-bottom: var(--bdc-space-3);
-  font-family: var(--bdc-font-display);
-  font-weight: var(--bdc-w-bold);
-  font-size: var(--bdc-fs-lg);
-  letter-spacing: var(--bdc-track-display);
+  margin: var(--bdc-section-gap) 0;
+  min-width: 0;
 }

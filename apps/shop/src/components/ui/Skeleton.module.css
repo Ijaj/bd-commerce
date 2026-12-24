@@ -1,0 +1,52 @@
+.skel {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--bdc-surface-2);
+  border-radius: var(--bdc-r-xs);
+}
+.skel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, var(--bdc-surface-3), transparent);
+  animation: shimmer 1.4s var(--bdc-ease-in-out) infinite;
+}
+.line {
+  height: 12px;
+}
+.media {
+  aspect-ratio: 1;
+  border-radius: var(--bdc-r-md);
+  margin: 6px 6px 0;
+}
+.btn {
+  height: 40px;
+  border-radius: var(--bdc-r-pill);
+}
+.block {
+  min-height: 12px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bdc-surface);
+  border: 1px solid var(--bdc-line);
+  border-radius: var(--bdc-r-lg);
+}
+.cardBody {
+  display: grid;
+  gap: 10px;
+  padding: var(--bdc-space-3);
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel::after {
+    animation: none;
+  }
+}

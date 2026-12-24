@@ -10,7 +10,9 @@ test('account: signup with SMS code, logout, login with phone and password', asy
   const customer = { name: 'Rahim Uddin', phone: uniquePhone(), password: 'secret-pass-1' };
 
   await signupShopCustomer(page, customer);
-  await expect(page.getByRole('link', { name: `Account: ${customer.name}` })).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: `Account: ${customer.name.split(' ')[0]}` }),
+  ).toBeVisible();
 
   await page.getByRole('button', { name: 'Log out' }).click();
   await expect(page.getByRole('link', { name: 'Login' }).first()).toBeVisible();

@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumb } from '~/components/Breadcrumb';
-import { Icon } from '~/components/Icon';
-import { Img, tintFor } from '~/components/Img';
+import { Img } from '~/components/Img';
 import { EmptyState } from '~/components/States';
+import { cx, Icon, PageHead } from '~/components/ui';
 import { fetchCategoryTree } from '~/features/browse/api';
 import s from '~/features/browse/Page.module.css';
-import { categoryGlyph } from '~/features/shell/glyphs';
 import { dict, pick } from '~/i18n';
 import { alternatesFor, href } from '~/i18n/routing';
 import { type LangProps, routeParams } from '~/lib/lang';
+import type { CategoryNode } from '~/lib/types';
 
 export const revalidate = 300;
 
@@ -22,53 +22,65 @@ export async function generateMetadata({ params }: LangProps): Promise<Metadata>
   };
 }
 
+function flatten(
+  nodes: CategoryNode[],
+  out: { node: CategoryNode; depth: number }[] = [],
+  depth = 2,
+) {
+  for (const n of nodes) {
+    out.push({ node: n, depth });
+    flatten(n.children, out, Math.min(depth + 1, 3));
+  }
+  return out;
+}
+
 export default async function Page({ params }: LangProps) {
   const { lang } = await routeParams(params);
   const d = dict(lang);
   const tree = await fetchCategoryTree();
   return (
-    <div className={`bdc-wrap ${s.page}`}>
+    <div className="wrap page">
       <Breadcrumb
         lang={lang}
         items={[{ label: d.common.home, href: href(lang, '/') }, { label: d.pages.categories }]}
       />
-      <header className={s.pageTitle}>
-        <h1 className={s.title}>{d.pages.categories}</h1>
-        <p className={s.sub}>{d.v2.listing.categoriesSub}</p>
-      </header>
+      <PageHead title={d.pages.categories} sub={d.browse.allCategoriesBody} />
       {tree.length === 0 ? (
         <EmptyState lang={lang} />
       ) : (
-        <ul className={s.catGrid}>
-          {tree.map((root) => (
-            <li key={root.id} className={`${s.catTile} bdc-tint-${tintFor(root.slug)}`}>
-              {root.image ? (
-                <Img
-                  className={s.tileImg}
-                  image={root.image}
-                  alt=""
-                  sizes="(max-width: 767px) 50vw, 25vw"
-                />
-              ) : (
-                <span className={s.tileArt} aria-hidden="true">
-                  <Icon name={categoryGlyph(root)} size={120} />
+        <div className={s.tree}>
+          {tree.map((root, i) => (
+            <section key={root.id} className={cx(s.tile, s[`tint${(i % 4) + 1}`])}>
+              <Link className={s.tileHead} href={href(lang, `/c/${root.slug}`)}>
+                <span className={s.tileIcon} aria-hidden="true">
+                  {root.icon || root.image ? (
+                    <Img
+                      image={root.icon ?? root.image}
+                      alt=""
+                      sizes="56px"
+                      className={s.tileImg}
+                    />
+                  ) : (
+                    <Icon name="grid" size={26} />
+                  )}
                 </span>
-              )}
-              <Link className={s.tileTitle} href={href(lang, `/c/${root.slug}`)}>
-                {pick(lang, root.nameEn, root.nameBn)}
+                <h2>{pick(lang, root.nameEn, root.nameBn)}</h2>
+                <Icon name="arrowR" size={18} />
               </Link>
-              {root.children.length > 0 ? (
-                <div className={s.tileSubs}>
-                  {root.children.slice(0, 4).map((c) => (
-                    <Link key={c.id} href={href(lang, `/c/${c.slug}`)}>
-                      {pick(lang, c.nameEn, c.nameBn)}
-                    </Link>
-                  ))}
-                </div>
-              ) : null}
-            </li>
+              <div className={s.sub}>
+                {flatten(root.children).map(({ node, depth }) => (
+                  <Link
+                    key={node.id}
+                    className={depth > 2 ? s.lv3 : undefined}
+                    href={href(lang, `/c/${node.slug}`)}
+                  >
+                    {pick(lang, node.nameEn, node.nameBn)}
+                  </Link>
+                ))}
+              </div>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );

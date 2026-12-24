@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Button } from '~/components/ui';
 import { Field, Notice } from '~/features/account/Field';
 import { call } from '~/features/account/lib';
 import { dict, fmt, type Lang } from '~/i18n';
@@ -159,9 +160,9 @@ export function DetailsTab({
             </div>
           )}
           {msg ? <Notice kind={msg.kind}>{msg.text}</Notice> : null}
-          <button type="submit" className="bdc-btn bdc-btn--primary" disabled={busy}>
+          <Button variant="primary" type="submit" disabled={busy}>
             {busy ? t.saving : t.save}
-          </button>
+          </Button>
         </form>
       </section>
       <section className={s.card} aria-labelledby="af-prof">

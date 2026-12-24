@@ -1,10 +1,10 @@
-.util {
+.bar {
   background: var(--bdc-surface);
   border-bottom: 1px solid var(--bdc-line);
   font-size: var(--bdc-fs-xs);
   color: var(--bdc-ink-2);
 }
-.in {
+.row {
   display: flex;
   align-items: center;
   gap: var(--bdc-space-5);
@@ -15,26 +15,9 @@
   align-items: center;
   gap: 6px;
 }
-.item:hover {
+.row a:hover {
   color: var(--bdc-ink);
-}
-.item b {
-  color: var(--bdc-ink);
-  font-weight: var(--bdc-w-semibold);
 }
 .spacer {
   flex: 1;
-}
-.right {
-  display: flex;
-  align-items: center;
-  gap: var(--bdc-space-5);
-}
-
-.right .themeBtn {
-  width: 32px;
-  min-width: 32px;
-  height: 32px;
-  padding: 0;
-  border-radius: 50%;
 }

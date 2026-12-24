@@ -6,6 +6,12 @@ export const checkoutBn: CheckoutDict = {
   emptyBody: 'চেকআউটের আগে কার্টে কিছু যোগ করুন।',
   toShop: 'কেনাকাটা শুরু করুন',
   contact: 'আপনার তথ্য',
+  // BN-REVIEW: new keys
+  verified: 'যাচাইকৃত',
+  shipToSub: 'কোথায় পৌঁছে দেব?',
+  deliverySub: 'ডেলিভারি চার্জ আপনার এলাকার উপর নির্ভর করে',
+  stepReview: 'দেখে নিয়ে অর্ডার করুন',
+  placeTotal: 'ডেলিভারিতে মোট দেবেন',
   contactGuestIntro: 'অ্যাকাউন্ট ছাড়াই অর্ডার করুন। আমরা SMS-এ আপডেট জানাব।',
   haveAccount: 'অ্যাকাউন্ট আছে?',
   loginToFill: 'লগইন করুন',
@@ -110,8 +116,6 @@ export const checkoutBn: CheckoutDict = {
     CUSTOMER_BLOCKED: 'আমরা এই অর্ডারটি নিতে পারছি না। অনুগ্রহ করে সহায়তার সাথে যোগাযোগ করুন।',
   },
   success: {
-    items: 'আপনার আইটেম',
-    qtyX: 'পরিমাণ {n}',
     title: 'অর্ডার করার জন্য ধন্যবাদ',
     intro: 'আপনার অর্ডার হয়ে গেছে। কিছুক্ষণের মধ্যে SMS-এ কনফার্ম করব।',
     orderNo: 'অর্ডার নম্বর',
@@ -131,5 +135,12 @@ export const checkoutBn: CheckoutDict = {
     unknownBody: 'এখানে এই অর্ডারটি দেখানো যাচ্ছে না। অর্ডার নম্বর ও ফোন নম্বর দিয়ে অবস্থা দেখুন।',
     trackLink: 'অর্ডার ট্র্যাক করুন',
     saveNumber: 'অর্ডার নম্বরটি রেখে দিন: ট্র্যাক করতে লাগবে।',
+    // BN-REVIEW: new keys
+    copyNo: 'অর্ডার নম্বর কপি করুন',
+    copied: 'অর্ডার নম্বর কপি হয়েছে',
+    tlPlaced: 'অর্ডার হয়েছে',
+    tlConfirm: 'নিশ্চিতকরণ',
+    tlWay: 'পথে আছে',
+    summary: 'অর্ডার সারসংক্ষেপ',
   },
 };

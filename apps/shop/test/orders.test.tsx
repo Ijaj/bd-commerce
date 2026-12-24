@@ -24,6 +24,8 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+import { AccountShell } from '~/features/account/AccountShell';
+import { orderTone } from '~/features/account/StatusPill';
 import { resetSession } from '~/features/account/session';
 import { resetGeo } from '~/features/checkout/geo';
 import { AddressesManager } from '~/features/orders/AddressesManager';
@@ -489,5 +491,44 @@ describe('AddressesManager', () => {
       />,
     );
     expect(screen.getByText(/গুলশান, ঢাকা/)).toBeInTheDocument();
+  });
+});
+
+describe('AccountShell', () => {
+  const me = {
+    id: 'c1',
+    name: 'Rahim Uddin',
+    phone: '01712345678',
+    phoneVerified: true,
+    email: null,
+    lang: 'en' as const,
+    createdAt: '2026-01-05T00:00:00.000Z',
+  };
+
+  it('marks the active section and links every account area', () => {
+    render(
+      <AccountShell lang="en" me={me} active="orders" crumb="My orders">
+        <p>content</p>
+      </AccountShell>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Account' });
+    expect(nav).toHaveTextContent('Rahim Uddin');
+    expect(screen.getByRole('link', { name: 'Orders' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Dashboard' })).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('link', { name: 'Addresses' })).toHaveAttribute(
+      'href',
+      '/account/addresses',
+    );
+    expect(screen.getByText('content')).toBeInTheDocument();
+  });
+});
+
+describe('orderTone', () => {
+  it('maps order statuses to pill tones', () => {
+    expect(orderTone('processing')).toBe('wait');
+    expect(orderTone('shipped')).toBe('ship');
+    expect(orderTone('delivered')).toBe('done');
+    expect(orderTone('cancelled')).toBe('cancel');
+    expect(orderTone('delivery_failed')).toBe('ret');
   });
 });

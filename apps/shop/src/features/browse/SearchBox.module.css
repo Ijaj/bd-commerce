@@ -1,9 +1,7 @@
-/* v2 search (shop-v2 bdc.css §10): pill box, popular chips, suggestion panel. */
 .search {
   position: relative;
   flex: 1;
   min-width: 0;
-  width: 100%;
 }
 .box {
   display: flex;
@@ -39,14 +37,8 @@
   outline: none;
   appearance: none;
 }
-.input:focus-visible {
-  outline: none; /* the box shows the focus ring (focus-within) */
-}
 .input::placeholder {
   color: var(--bdc-ink-3);
-}
-.input::-webkit-search-cancel-button {
-  appearance: none;
 }
 .btn {
   display: none;
@@ -63,42 +55,34 @@
   }
 }
 
+/* suggestions panel */
 .panel {
   position: absolute;
   left: 0;
   right: 0;
   top: calc(100% + 8px);
   z-index: 5;
-  max-height: min(70vh, 520px);
+  max-height: min(70vh, 480px);
   overflow-y: auto;
-  padding: var(--bdc-space-4);
+  padding: var(--bdc-space-3);
   border-radius: var(--bdc-r-lg);
   background: var(--bdc-surface);
-  color: var(--bdc-ink);
   border: 1px solid var(--bdc-line);
   box-shadow: var(--bdc-shadow-lg);
+  animation: rise var(--bdc-dur-2) var(--bdc-ease-out);
 }
-.h,
 .sec {
-  margin: 0 0 var(--bdc-space-2);
+  margin-bottom: var(--bdc-space-2);
+  padding: var(--bdc-space-2) var(--bdc-space-2) 0;
   font-size: var(--bdc-fs-xs);
   font-weight: var(--bdc-w-bold);
   color: var(--bdc-ink-3);
   text-transform: uppercase;
   letter-spacing: var(--bdc-track-caps);
 }
-.sec {
-  margin-top: var(--bdc-space-2);
-}
-:global(:root:lang(bn)) .h,
-:global(:root:lang(bn)) .sec {
+:global(html[lang="bn"]) .sec {
   text-transform: none;
   letter-spacing: 0;
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 .opt a {
   display: flex;
@@ -106,7 +90,6 @@
   gap: var(--bdc-space-3);
   min-height: 52px;
   padding: 4px var(--bdc-space-2);
-  margin-inline: calc(-1 * var(--bdc-space-2));
   border-radius: var(--bdc-r-md);
   color: var(--bdc-ink);
   font-size: var(--bdc-fs-sm);
@@ -115,21 +98,14 @@
 .on a {
   background: var(--bdc-surface-2);
 }
-.thumb {
-  display: grid;
-  place-items: center;
+.panel img,
+.noimg {
   width: 44px;
   height: 44px;
-  flex: none;
-  overflow: hidden;
   border-radius: var(--bdc-r-sm);
-  background: var(--bdc-surface-2);
-  color: var(--bdc-ink-3);
-}
-.thumb img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
+  background: var(--bdc-surface-2);
+  flex: none;
 }
 .t {
   flex: 1;
@@ -137,11 +113,6 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.t mark {
-  background: none;
-  color: var(--bdc-primary-ink);
-  font-weight: var(--bdc-w-bold);
 }
 .pr {
   flex: none;
@@ -155,4 +126,11 @@
 .none {
   padding: var(--bdc-space-3);
   color: var(--bdc-ink-3);
+  font-size: var(--bdc-fs-sm);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
 }

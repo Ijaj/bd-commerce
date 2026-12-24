@@ -7,27 +7,22 @@ import { Footer } from '~/components/shell/Footer';
 import { Header } from '~/components/shell/Header';
 import { Maintenance } from '~/components/shell/Maintenance';
 import { UtilityBar } from '~/components/shell/UtilityBar';
-import { Toaster } from '~/components/v2/Toaster';
+import { ToastProvider } from '~/components/ui';
 import { ServiceWorkerRegister } from '~/features/account/ServiceWorkerRegister';
 import { RefCapture } from '~/features/affiliate/RefCapture';
-import { CartDrawer } from '~/features/cart/CartDrawer';
-import { getCategoryTree } from '~/features/home/data';
-import { fetchFooterPages } from '~/features/pages/data';
-import { MobileMenu } from '~/features/shell/MobileMenu';
 import { dict } from '~/i18n';
 import { getSite } from '~/lib/api';
 import { SITE_URL } from '~/lib/env';
 import { type LangProps, routeParams } from '~/lib/lang';
 import '~/styles/tokens.css';
 import '~/styles/base.css';
-import '~/styles/v2/tokens.css';
-import '~/styles/v2/primitives.css';
 
-// Fonts per shop-v2 (C101): Bricolage Grotesque (display) + Inter (body); Bangla: Anek Bangla (display) + Hind Siliguri (body).
-// Self-hosted by next/font at build time. Variables are read by styles/v2/tokens.css (--bdc-font-*).
+// Fonts (storefront v2): Bricolage Grotesque for display, Inter for text, Anek Bangla / Hind Siliguri for Bangla.
+// The CSS variables are consumed by --bdc-font-display / --bdc-font-body in styles/tokens.css.
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
+  weight: 'variable',
+  axes: ['opsz'],
   variable: '--font-bricolage',
   display: 'swap',
 });
@@ -37,21 +32,18 @@ const inter = Inter({
   variable: '--font-inter',
   display: 'swap',
 });
-const anek = Anek_Bangla({
-  subsets: ['bengali', 'latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-anek',
-  display: 'swap',
-  preload: false,
-});
 const hind = Hind_Siliguri({
   subsets: ['bengali', 'latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-hind',
   display: 'swap',
-  preload: false,
 });
-const FONT_VARS = [bricolage, inter, anek, hind].map((f) => f.variable).join(' ');
+const anek = Anek_Bangla({
+  subsets: ['bengali', 'latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-anek',
+  display: 'swap',
+});
 
 // No `dynamicParams = false` here: child segments inherit it and Next 16 then 404s every
 // /p/[slug] not built ahead. Unknown languages 404 via routeParams() instead.
@@ -79,8 +71,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   colorScheme: 'light dark',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#312e81' },
-    { media: '(prefers-color-scheme: dark)', color: '#1e1b4b' },
+    { media: '(prefers-color-scheme: light)', color: '#f6f5fb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d0c1a' },
   ],
 };
 
@@ -96,35 +88,36 @@ export default async function RootLayout({
   params,
 }: LangProps & { children: ReactNode }) {
   const { lang } = await routeParams(params);
-  const [site, tree, pages] = await Promise.all([getSite(), getCategoryTree(), fetchFooterPages()]);
+  const site = await getSite();
   const d = dict(lang);
 
   return (
-    <html lang={lang} className={FONT_VARS} suppressHydrationWarning>
+    <html
+      lang={lang}
+      className={`${bricolage.variable} ${inter.variable} ${hind.variable} ${anek.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* biome-ignore lint/security/noDangerouslySetInnerHtml: static constant, no user input */}
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body className="bdc-root">
+      <body>
         {site?.maintenance.enabled ? (
           <Maintenance lang={lang} site={site} />
         ) : (
-          <>
+          <ToastProvider>
             <a className="skip" href="#main">
               {d.skip}
             </a>
             <AnnouncementBar lang={lang} site={site} />
-            <UtilityBar lang={lang} site={site} hasFaq={pages.some((p) => p.slug === 'faq')} />
-            <Header lang={lang} site={site} />
+            <UtilityBar lang={lang} hotline={site?.contact?.hotline} />
+            <Header lang={lang} hotline={site?.contact?.hotline} />
             <main id="main">{children}</main>
-            <Footer lang={lang} site={site} />
+            <Footer lang={lang} contact={site?.contact} />
             <BottomNav lang={lang} />
-            <CartDrawer lang={lang} />
-            <MobileMenu lang={lang} site={site} tree={tree} />
-            <Toaster lang={lang} />
             <ServiceWorkerRegister />
             <RefCapture />
-          </>
+          </ToastProvider>
         )}
       </body>
     </html>

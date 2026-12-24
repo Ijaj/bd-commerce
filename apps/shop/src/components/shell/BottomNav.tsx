@@ -1,12 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Icon, type IconName } from '~/components/Icon';
 import { useSession } from '~/features/account/session';
 import { CartCount } from '~/features/cart/CartCount';
-import { openMenu } from '~/features/shell/menu';
 import { dict, type Lang } from '~/i18n';
 import { href, stripLang } from '~/i18n/routing';
+import { cx } from '../ui/cx';
+import { Icon, type IconName } from '../ui/Icon';
 import s from './BottomNav.module.css';
 
 const ITEMS: {
@@ -27,36 +27,25 @@ const ITEMS: {
   },
 ];
 
-/**
- * Mobile/tablet bottom nav (visible < 1100 px). "Categories" opens the menu drawer (the link still works without JS).
- * Hidden while a page shows its own sticky bottom bar (`body[data-bdc-sticky]`).
- */
+/** Phone/tablet bottom nav (glass, 5 tabs, cart badge). Hidden from 1100px. */
 export function BottomNav({ lang }: { lang: Lang }) {
   const path = stripLang(usePathname());
   const d = dict(lang);
   const { me } = useSession();
   return (
-    <nav className={`${s.bnav} bdc-mob`} aria-label={d.v2.shell.primary}>
+    <nav className={`${s.bnav} mob`} aria-label={d.shell.mainNav}>
       {ITEMS.map((it) => {
         const on = it.match.test(path);
         return (
           <Link
             key={it.key}
             href={href(lang, it.path)}
-            className={on ? s.on : undefined}
+            className={cx(on && s.isOn)}
             aria-current={on ? 'page' : undefined}
-            onClick={
-              it.key === 'categories'
-                ? (e) => {
-                    e.preventDefault();
-                    openMenu();
-                  }
-                : undefined
-            }
           >
             <Icon name={it.icon} size={22} />
             <span>{it.key === 'account' && !me ? d.shell.login : d.nav[it.key]}</span>
-            {it.key === 'cart' ? <CartCount lang={lang} /> : null}
+            {it.key === 'cart' ? <CartCount lang={lang} className={s.badge} /> : null}
           </Link>
         );
       })}

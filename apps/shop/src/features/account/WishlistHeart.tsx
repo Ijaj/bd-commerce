@@ -1,11 +1,10 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Icon } from '~/components/Icon';
+import { Heart } from '~/components/ui/Heart';
 import { dict, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
 import { ensureSession, useSession } from './session';
-import s from './WishlistHeart.module.css';
 import { ensureWishlistIds, isWishlisted, setWishlisted, useWishlistIds } from './wishlist-store';
 
 /**
@@ -16,14 +15,14 @@ import { ensureWishlistIds, isWishlisted, setWishlisted, useWishlistIds } from '
 export function WishlistHeart({
   productId,
   lang,
+  large = false,
   className,
-  size = 'md',
 }: {
   productId: string;
   lang: Lang;
+  /** 44px product-page variant. */
+  large?: boolean;
   className?: string;
-  /** "lg" = outlined 44px button for the product page. */
-  size?: 'md' | 'lg';
 }) {
   const router = useRouter();
   const { me } = useSession();
@@ -54,17 +53,5 @@ export function WishlistHeart({
     }
   }
 
-  return (
-    <button
-      type="button"
-      className={`${s.heart} ${size === 'lg' ? s.lg : ''} ${on ? s.on : ''} ${className ?? ''}`}
-      aria-pressed={on}
-      aria-label={label}
-      title={label}
-      onClick={toggle}
-      data-on={on ? '' : undefined}
-    >
-      <Icon name="heart" size={size === 'lg' ? 22 : 19} />
-    </button>
-  );
+  return <Heart on={on} onClick={toggle} label={label} large={large} className={className} />;
 }
