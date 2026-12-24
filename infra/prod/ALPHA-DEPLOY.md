@@ -6,13 +6,13 @@ Product photos are not part of a release. The alpha database and Garage media st
 
 ## App build outputs
 
-| Selection | Runtime image | Contents |
-| --- | --- | --- |
-| `api` | `localhost/bdc-api:latest` | NestJS API, Prisma client/schema/migrations, production dependencies |
-| `shop` | `localhost/bdc-shop:latest` | Next.js storefront standalone server and static assets |
-| `admin` | `localhost/bdc-web:latest` | Admin SPA and portal SPA, served by Caddy |
-| `portal` | `localhost/bdc-web:latest` | Portal SPA and admin SPA, served by Caddy |
-| `all` | all three above | Full app release |
+| Selection | Runtime image               | Contents                                                             |
+| --------- | --------------------------- | -------------------------------------------------------------------- |
+| `api`     | `localhost/bdc-api:latest`  | NestJS API, Prisma client/schema/migrations, production dependencies |
+| `shop`    | `localhost/bdc-shop:latest` | Next.js storefront standalone server and static assets               |
+| `admin`   | `localhost/bdc-web:latest`  | Admin SPA and portal SPA, served by Caddy                            |
+| `portal`  | `localhost/bdc-web:latest`  | Portal SPA and admin SPA, served by Caddy                            |
+| `all`     | all three above             | Full app release                                                     |
 
 Admin and portal are compiled as separate Vite apps, then packaged together with Caddy in one `web` image as expected by Compose. Shared workspace packages are included when their app image is built.
 
