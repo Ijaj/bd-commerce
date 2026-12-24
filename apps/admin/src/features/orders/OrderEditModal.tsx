@@ -38,17 +38,20 @@ export function OrderEditModal({
   const changed = hasChanges(body);
   // The reason is not part of the pricing: leave it out so typing it does not re-run the preview.
   const { note: _note, ...pricing } = body;
-  const [debounced] = useDebouncedValue(JSON.stringify(pricing), 400);
+  const current = JSON.stringify(pricing);
+  const [debounced] = useDebouncedValue(current, 400);
+  const settled = debounced === current;
   const preview = useQuery({
     queryKey: ['orders', 'edit-preview', order.id, debounced],
     queryFn: () => ordersApi.editPreview(order.id, JSON.parse(debounced)),
-    enabled: opened && changed,
+    // Wait for the debounce: otherwise the first change prices the old draft before the new one.
+    enabled: opened && changed && settled,
     retry: false,
     gcTime: 0,
     placeholderData: keepPreviousData,
   });
   const empty = draft.lines.every((l) => l.qty === 0);
-  const stale = debounced !== JSON.stringify(pricing) || preview.isFetching;
+  const stale = !settled || preview.isFetching;
 
   async function save() {
     setBusy(true);

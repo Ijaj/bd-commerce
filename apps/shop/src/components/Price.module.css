@@ -1,6 +1,53 @@
-.sm :global(.bdc-price__now) {
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--bdc-space-2);
+  row-gap: 2px;
+}
+.now {
+  font-family: var(--bdc-font-display);
+  font-weight: var(--bdc-w-bold);
+  font-size: var(--bdc-fs-md);
+  color: var(--bdc-ink);
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.now.isSale {
+  color: var(--bdc-sale-ink);
+}
+.was {
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-ink-3);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.off {
+  font-size: var(--bdc-fs-xs);
+  font-weight: var(--bdc-w-bold);
+  color: var(--bdc-sale-ink);
+}
+.save {
+  flex-basis: 100%;
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-accent-ink);
+  font-weight: var(--bdc-w-semibold);
+}
+.sm .now {
   font-size: var(--bdc-fs-sm);
 }
-.sm :global(.bdc-price__was) {
-  font-size: var(--bdc-fs-xs);
+.lg .now {
+  font-size: var(--bdc-fs-2xl);
+}
+.lg .was {
+  font-size: var(--bdc-fs-md);
+}
+.lg .off {
+  font-size: var(--bdc-fs-sm);
+}
+@media (min-width: 768px) {
+  .lg .now {
+    font-size: var(--bdc-fs-3xl);
+  }
 }

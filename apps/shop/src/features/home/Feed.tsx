@@ -1,12 +1,12 @@
 import { connection } from 'next/server';
-import { EmptyState } from '~/components/States';
-import { GridSkeleton } from '~/components/v2/Skeleton';
+import { ProductGrid } from '~/components/ProductGrid';
+import { EmptyState, GridSkeleton } from '~/components/States';
+import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { dict, type Lang } from '~/i18n';
 import { getFeedPage } from './data';
-import s from './Feed.module.css';
 import { FeedMore } from './FeedMore';
-import { HomeGrid } from './HomeGrid';
-import { chunk, FEED_LIMIT } from './logic';
+import { chunk, FEED_LIMIT, rowKind } from './logic';
+import { SpecialRow } from './SpecialRow';
 
 /**
  * "Just for you" feed. A new random seed per request (Q16), so this is the only dynamic part of
@@ -40,8 +40,14 @@ export async function Feed({ lang, every }: { lang: Lang; every: number }) {
   return (
     <>
       {groups.map((g, i) => (
-        <div key={g[0]?.id} className={s.group}>
-          <HomeGrid products={g} lang={lang} priorityCount={i === 0 ? 6 : 0} />
+        <div key={g[0]?.id}>
+          <ProductGrid
+            products={g}
+            lang={lang}
+            priorityCount={i === 0 ? 6 : 0}
+            renderHeart={(p) => <WishlistHeart productId={p.id} lang={lang} />}
+          />
+          <SpecialRow kind={rowKind(i)} lang={lang} recentTitle={labels.recent} />
         </div>
       ))}
       <FeedMore
@@ -61,11 +67,9 @@ export async function Feed({ lang, every }: { lang: Lang; every: number }) {
 /** Shown while the feed streams in. */
 export function FeedSkeleton({ lang }: { lang: Lang }) {
   return (
-    <>
-      <span className="sr-only" role="status">
-        {dict(lang).common.loading}
-      </span>
-      <GridSkeleton count={12} />
-    </>
+    <div role="status">
+      <span className="sr-only">{dict(lang).common.loading}</span>
+      <GridSkeleton count={6} />
+    </div>
   );
 }

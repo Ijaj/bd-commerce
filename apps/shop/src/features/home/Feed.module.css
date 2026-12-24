@@ -3,10 +3,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--bdc-space-3);
-  margin-top: var(--bdc-space-8);
-}
-.more :global(.bdc-btn) {
-  min-width: 220px;
+  margin-top: var(--bdc-space-6);
 }
 .count,
 .err {
@@ -15,7 +12,4 @@
 }
 .err {
   color: var(--bdc-sale-ink);
-}
-.group + .group {
-  margin-top: var(--bdc-space-4);
 }

@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { Tabs } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import s from './affiliate.module.css';
 import { Dashboard } from './Dashboard';
@@ -28,28 +29,27 @@ export function AffiliateView({ lang, initial }: { lang: Lang; initial: Affiliat
       ) : me.programEnabled === false ? (
         <p className={`${s.note} ${s.noteWarn}`}>{t.programOff}</p>
       ) : null}
-      <div className={s.tabs} role="tablist" aria-label={t.tabsLabel}>
-        {TABS.map((id) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            id={`af-tab-${id}`}
-            aria-selected={tab === id}
-            aria-controls="af-panel"
-            className={s.tab}
-            onClick={() => setTab(id)}
-          >
-            {t.tabs[id]}
-          </button>
-        ))}
-      </div>
-      <div id="af-panel" role="tabpanel" aria-labelledby={`af-tab-${tab}`}>
-        {tab === 'dash' ? <Dashboard lang={lang} me={me} /> : null}
-        {tab === 'links' ? <LinksTab lang={lang} me={me} /> : null}
-        {tab === 'pay' ? <PayoutsTab lang={lang} me={me} /> : null}
-        {tab === 'details' ? <DetailsTab lang={lang} me={me} onChange={setMe} /> : null}
-      </div>
+      <Tabs
+        className={s.tabsWrap}
+        variant="line"
+        label={t.tabsLabel}
+        value={tab}
+        onChange={(id) => setTab(id as TabId)}
+        items={TABS.map((id) => ({
+          id,
+          label: t.tabs[id],
+          panel:
+            id === 'dash' ? (
+              <Dashboard lang={lang} me={me} />
+            ) : id === 'links' ? (
+              <LinksTab lang={lang} me={me} />
+            ) : id === 'pay' ? (
+              <PayoutsTab lang={lang} me={me} />
+            ) : (
+              <DetailsTab lang={lang} me={me} onChange={setMe} />
+            ),
+        }))}
+      />
     </div>
   );
 }

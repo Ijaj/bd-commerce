@@ -2,9 +2,6 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--bdc-space-3);
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 .grid > li {
   min-width: 0;
@@ -12,12 +9,14 @@
 }
 .grid > li > * {
   flex: 1;
-  min-width: 0;
 }
 @media (min-width: 768px) {
   .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--bdc-space-4);
+  }
+  .compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 @media (min-width: 1100px) {
@@ -28,12 +27,16 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-.list,
-.list.compact {
+
+/* list view: horizontal cards (CSS only; the card is the direct child of the li) */
+.grid.list {
   grid-template-columns: minmax(0, 1fr);
 }
-@media (min-width: 1100px) {
-  .list {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.list > li > * {
+  flex-direction: row;
+}
+.list > li > * > a:first-child {
+  width: 132px;
+  flex: none;
+  align-self: flex-start;
 }

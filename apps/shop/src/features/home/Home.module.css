@@ -1,0 +1,13 @@
+/* Vertical rhythm of the home sections. */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--bdc-section-gap);
+  padding-block: var(--bdc-space-4) var(--bdc-section-gap);
+}
+.hero {
+  min-width: 0;
+}
+.feed {
+  min-width: 0;
+}

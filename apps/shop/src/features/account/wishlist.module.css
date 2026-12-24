@@ -1,0 +1,40 @@
+.remove {
+  display: grid;
+  place-items: center;
+  width: var(--bdc-tap);
+  height: var(--bdc-tap);
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--bdc-surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--bdc-ink-2);
+  box-shadow: var(--bdc-shadow-sm);
+  cursor: pointer;
+  transition:
+    background var(--bdc-dur-2),
+    color var(--bdc-dur-2),
+    transform var(--bdc-dur-2) var(--bdc-ease-out);
+}
+.remove:hover {
+  background: var(--bdc-sale-soft);
+  color: var(--bdc-sale-ink);
+  transform: scale(1.06);
+}
+.remove:focus-visible {
+  outline: 2px solid var(--bdc-focus-ring);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .remove {
+    transition: none;
+  }
+  .remove:hover {
+    transform: none;
+  }
+}
+.page {
+  display: grid;
+  gap: var(--bdc-space-5);
+  padding-block: var(--bdc-space-4) var(--bdc-space-10);
+}

@@ -1,7 +1,6 @@
 import type { Lang } from '~/i18n';
 import { API_URL, apiGet } from '~/lib/api';
 import type { CategoryNode, ProductCard } from '~/lib/types';
-import { PICKED_QUERY, type TabId } from './logic';
 import type { FeedPage, HomeData } from './types';
 
 /** Slides + featured categories. Cached 60 s; fails soft so the feed can still render. */
@@ -43,13 +42,18 @@ export async function getFeedPage(
   }
 }
 
-/** First "Picked for you" tab, server-rendered (cached 60 s with the page). [] on any error. */
-export async function getPicked(tab: TabId): Promise<ProductCard[]> {
+/** "New arrivals" / "Popular" rails. Fails soft: the home page never breaks for a rail. */
+export async function getSortedProducts(
+  sort: 'newest' | 'popular',
+  limit = 12,
+): Promise<ProductCard[]> {
   try {
-    const res = await apiGet<{ items: ProductCard[] }>('/v1/public/products', PICKED_QUERY[tab], {
-      revalidate: 60,
-    });
-    return res?.items ?? [];
+    const r = await apiGet<{ items: ProductCard[] }>(
+      '/v1/public/products',
+      { sort, limit, page: 1 },
+      { revalidate: 60 },
+    );
+    return r?.items ?? [];
   } catch {
     return [];
   }

@@ -2,12 +2,20 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Breadcrumb } from '~/components/Breadcrumb';
-import { Icon } from '~/components/Icon';
-import { EmptyState } from '~/components/States';
-import { Field, Notice } from '~/features/account/Field';
+import {
+  Button,
+  Checkbox,
+  Crumbs,
+  EmptyPanel,
+  Field,
+  Icon,
+  PageHead,
+  RadioCard,
+  Textarea,
+  TextField,
+} from '~/components/ui';
 import { call, isEmail, normalizePhone } from '~/features/account/lib';
-import u from '~/features/account/ui.module.css';
+import { Alert } from '~/features/cart/Alert';
 import { clearLocalCart, setCart, useCart } from '~/features/cart/store';
 import type { Cart } from '~/features/cart/types';
 import { dict, type Lang } from '~/i18n';
@@ -25,7 +33,9 @@ import {
 } from './address';
 import s from './checkout.module.css';
 import { cartNoticeFor, checkoutError, rememberPlaced } from './errors';
+import { etaText } from './eta';
 import { OtpBlock } from './OtpBlock';
+import { Step } from './Step';
 import { Summary } from './Summary';
 import type { Address, Quote } from './types';
 
@@ -121,19 +131,20 @@ export function CheckoutForm({
   }, [locKey, cartKey]);
 
   if (!cart) return null;
+  const crumbs = [{ label: dict(lang).nav.home, href: href(lang, '/') }, { label: d.title }];
   if (cart.items.length === 0) {
     return (
-      <div className={`bdc-wrap ${s.page}`}>
-        <h1 className={s.h1}>{d.title}</h1>
-        <EmptyState
-          lang={lang}
+      <div className={s.page}>
+        <Crumbs items={crumbs} label={dict(lang).shell.breadcrumb} />
+        <PageHead title={d.title} />
+        <EmptyPanel
           icon="cart"
           title={d.emptyTitle}
           body={d.emptyBody}
           action={
-            <Link className="bdc-btn bdc-btn--primary" href={href(lang, '/')}>
+            <Button variant="primary" href={href(lang, '/')}>
               {d.toShop}
-            </Link>
+            </Button>
           }
         />
       </div>
@@ -233,16 +244,6 @@ export function CheckoutForm({
       etaMinDays: q.zone.etaMinDays,
       etaMaxDays: q.zone.etaMaxDays,
       zoneName: lang === 'bn' && q.zone.nameBn ? q.zone.nameBn : q.zone.nameEn,
-      items: (cart?.items ?? []).map((l) => ({
-        title: l.titleEn,
-        titleBn: l.titleBn,
-        options: l.optionsTextEn,
-        optionsBn: l.optionsTextBn,
-        qty: l.qty,
-        lineTotalP: l.unitPriceP * l.qty,
-        slug: l.slug,
-        image: l.image,
-      })),
       discounts: q.appliedCoupons.map((c) => ({
         name: c.name,
         code: c.code,
@@ -266,31 +267,23 @@ export function CheckoutForm({
     router.replace(href(lang, `/order/${r.data.orderNo}`));
   }
 
-  const total = q?.grandTotalP ?? cart.subtotalP;
+  const loginHref = `${href(lang, '/login')}?next=${encodeURIComponent(href(lang, '/checkout'))}`;
+  let stepNo = 0;
+  const zone = q ? (lang === 'bn' && q.zone.nameBn ? q.zone.nameBn : q.zone.nameEn) : null;
+
   return (
-    <div className={`bdc-wrap ${s.page}`}>
-      <StickyBodyFlag />
-      <Breadcrumb
-        lang={lang}
-        items={[
-          { label: dict(lang).common.home, href: href(lang, '/') },
-          { label: dict(lang).cart.title, href: href(lang, '/cart') },
-          { label: d.title },
-        ]}
-      />
-      <div className={s.head}>
-        <h1 className={s.h1}>{d.title}</h1>
-        <span className={s.secure}>
-          <Icon name="shield" size={16} className="bdc-ic bdc-ic--sm" />
-          {dict(lang).v2.cart.secure}
-        </span>
-      </div>
+    <div className={s.page}>
+      <Crumbs items={crumbs} label={dict(lang).shell.breadcrumb} />
+      <PageHead title={d.title} sub={me ? undefined : d.contactGuestIntro} />
       <form className={s.layout} onSubmit={submit} noValidate>
-        <div className={s.main}>
-          <section className={s.card} aria-labelledby="co-contact">
-            <h2 id="co-contact" className={s.cardTitle}>
-              {d.contact}
-            </h2>
+        <div className={s.flow}>
+          <Step
+            n={++stepNo}
+            id="co-contact"
+            title={d.contact}
+            done={me !== null}
+            aside={me ? <span className={s.verified}>{d.verified}</span> : undefined}
+          >
             {me ? (
               <div className={s.contactUser}>
                 <span className={s.avatar} aria-hidden="true">
@@ -303,83 +296,69 @@ export function CheckoutForm({
             ) : (
               <>
                 <p className={s.muted}>
-                  {d.contactGuestIntro} {d.haveAccount}{' '}
-                  <Link
-                    className={u.link}
-                    href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, '/checkout'))}`}
-                  >
+                  {d.haveAccount}{' '}
+                  <Link className={s.link} href={loginHref}>
                     {d.loginToFill}
                   </Link>
                 </p>
-                <Field
-                  label={d.name}
-                  autoComplete="name"
-                  value={guest.name}
-                  error={guestErrors.name}
-                  onChange={(e) => setGuest((g) => ({ ...g, name: e.target.value }))}
-                />
-                <Field
-                  label={d.phone}
-                  hint={d.phoneHint}
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  value={guest.phone}
-                  error={guestErrors.phone}
-                  onChange={(e) => setGuest((g) => ({ ...g, phone: e.target.value }))}
-                />
-                <Field
-                  label={d.email}
-                  hint={d.emailHint}
-                  type="email"
-                  autoComplete="email"
-                  value={guest.email}
-                  error={guestErrors.email}
-                  onChange={(e) => setGuest((g) => ({ ...g, email: e.target.value }))}
-                />
+                <div className={s.form}>
+                  <TextField
+                    label={d.name}
+                    autoComplete="name"
+                    value={guest.name}
+                    error={guestErrors.name}
+                    onChange={(e) => setGuest((g) => ({ ...g, name: e.target.value }))}
+                  />
+                  <TextField
+                    label={d.phone}
+                    hint={d.phoneHint}
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={guest.phone}
+                    error={guestErrors.phone}
+                    onChange={(e) => setGuest((g) => ({ ...g, phone: e.target.value }))}
+                  />
+                  <TextField
+                    className={s.full}
+                    label={d.email}
+                    hint={d.emailHint}
+                    type="email"
+                    autoComplete="email"
+                    value={guest.email}
+                    error={guestErrors.email}
+                    onChange={(e) => setGuest((g) => ({ ...g, email: e.target.value }))}
+                  />
+                </div>
               </>
             )}
-          </section>
+          </Step>
 
-          <section className={s.card} aria-labelledby="co-ship">
-            <h2 id="co-ship" className={s.cardTitle}>
-              {d.shipTo}
-            </h2>
+          <Step n={++stepNo} id="co-ship" title={d.shipTo} sub={d.shipToSub}>
             {addresses.length > 0 ? (
               <fieldset className={s.choices}>
                 <legend className="sr-only">{d.savedAddresses}</legend>
                 {addresses.map((a) => (
-                  <label key={a.id} className={`${s.choice} ${choice === a.id ? s.on : ''}`}>
-                    <input
-                      type="radio"
-                      name="address"
-                      checked={choice === a.id}
-                      onChange={() => setChoice(a.id)}
-                    />
-                    <span>
-                      <span>
-                        {a.label ? `${a.label}: ` : ''}
-                        {a.name}, {a.phone}
-                      </span>
-                      <span className={s.muted}>
-                        {a.line}, {lang === 'bn' && a.placeTextBn ? a.placeTextBn : a.placeText}
-                      </span>
-                    </span>
-                  </label>
-                ))}
-                <label className={`${s.choice} ${choice === NEW ? s.on : ''}`}>
-                  <input
-                    type="radio"
+                  <RadioCard
+                    key={a.id}
                     name="address"
-                    checked={choice === NEW}
-                    onChange={() => setChoice(NEW)}
-                  />
-                  <span>{d.newAddress}</span>
-                </label>
+                    checked={choice === a.id}
+                    onChange={() => setChoice(a.id)}
+                    title={`${a.label ? `${a.label}: ` : ''}${a.name}, ${a.phone}`}
+                  >
+                    {a.line}, {lang === 'bn' && a.placeTextBn ? a.placeTextBn : a.placeText}
+                  </RadioCard>
+                ))}
+                <RadioCard
+                  name="address"
+                  checked={choice === NEW}
+                  onChange={() => setChoice(NEW)}
+                  title={d.newAddress}
+                />
               </fieldset>
             ) : null}
             {choice === NEW ? (
-              <div className={s.fields}>
+              <div className={s.form}>
                 <AddressFields
                   lang={lang}
                   value={newAddr}
@@ -389,37 +368,57 @@ export function CheckoutForm({
                   withLabel={me !== null}
                 />
                 {me ? (
-                  <label className={s.check}>
-                    <input
-                      type="checkbox"
-                      checked={saveNew}
-                      onChange={(e) => setSaveNew(e.target.checked)}
-                    />
-                    {d.saveAddress}
-                  </label>
+                  <Checkbox
+                    className={s.full}
+                    checked={saveNew}
+                    onChange={(e) => setSaveNew(e.target.checked)}
+                    label={d.saveAddress}
+                  />
                 ) : null}
               </div>
             ) : null}
-            {quote.status === 'error' ? <Notice kind="error">{quote.message}</Notice> : null}
-          </section>
+            {quote.status === 'error' ? <Alert kind="error">{quote.message}</Alert> : null}
+          </Step>
 
-          <section className={s.card} aria-labelledby="co-pay">
-            <h2 id="co-pay" className={s.cardTitle}>
-              {d.payment}
-            </h2>
-            <label className={`${s.choice} ${s.on}`}>
-              <input type="radio" name="payment" checked readOnly />
-              <span>
-                <span>{d.cod}</span>
-                <span className={s.muted}>{d.codBody}</span>
-              </span>
-            </label>
-          </section>
+          <Step n={++stepNo} id="co-delivery" title={d.delivery} sub={d.deliverySub}>
+            {q && zone ? (
+              <div className={s.choices}>
+                <RadioCard
+                  name="delivery"
+                  checked
+                  readOnly
+                  title={zone}
+                  aside={<Icon name="truck" size={20} />}
+                >
+                  {etaText(lang, q.zone.etaMinDays, q.zone.etaMaxDays)}
+                </RadioCard>
+              </div>
+            ) : (
+              <p className={s.muted} aria-live="polite">
+                {quote.status === 'loading' ? d.quoting : d.deliveryPick}
+              </p>
+            )}
+          </Step>
+
+          <Step n={++stepNo} id="co-pay" title={d.payment}>
+            <div className={s.choices}>
+              <RadioCard
+                name="payment"
+                checked
+                readOnly
+                title={d.cod}
+                aside={<Icon name="cash" size={20} />}
+              >
+                {d.codBody}
+              </RadioCard>
+            </div>
+          </Step>
 
           {q?.guestOtpRequired ? (
             <OtpBlock
               key={otpPhone ?? ''}
               lang={lang}
+              n={++stepNo}
               phone={otpPhone}
               code={code}
               onCode={(c) => {
@@ -430,19 +429,18 @@ export function CheckoutForm({
             />
           ) : null}
 
-          <section className={s.card} aria-labelledby="co-note">
-            <h2 id="co-note" className={s.cardTitle}>
-              {d.note}
-            </h2>
-            <Field
-              label={d.note}
-              hideLabel
-              hint={d.noteHint}
-              maxLength={500}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-          </section>
+          <Step n={++stepNo} id="co-note" title={d.stepReview}>
+            <Field label={d.note} hint={d.noteHint} htmlFor="co-note-in">
+              <Textarea
+                id="co-note-in"
+                maxLength={500}
+                rows={2}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+              />
+            </Field>
+            <p className={s.muted}>{d.placeHint}</p>
+          </Step>
         </div>
 
         <div className={s.side}>
@@ -450,50 +448,38 @@ export function CheckoutForm({
             {cartBlocked || quoteProblem ? (
               <p className={s.error} role="alert">
                 {quoteProblem ? d.problems[quoteProblem] : d.problems.CART_CHANGED}{' '}
-                <Link className={u.link} href={href(lang, '/cart')}>
+                <Link className={s.link} href={href(lang, '/cart')}>
                   {d.editCart}
                 </Link>
               </p>
             ) : null}
             <div ref={errorRef} tabIndex={-1} className={s.errorBox}>
-              {formError ? <Notice kind="error">{formError}</Notice> : null}
+              {formError ? <Alert kind="error">{formError}</Alert> : null}
               {limitHit && !me ? (
-                <Link
-                  className={u.link}
-                  href={`${href(lang, '/login')}?next=${encodeURIComponent(href(lang, '/checkout'))}`}
-                >
+                <Link className={s.link} href={loginHref}>
                   {d.loginToOrder}
                 </Link>
               ) : null}
             </div>
+            <div className={s.placeBar}>
+              <span className={s.placeTotal}>
+                <span>{d.placeTotal}</span>
+                <b>{formatPrice(q?.grandTotalP ?? cart.subtotalP, lang)}</b>
+              </span>
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                block
+                loading={submitting}
+                disabled={submitting || blocked}
+              >
+                {submitting ? d.placing : d.place}
+              </Button>
+            </div>
           </Summary>
-          <div className={s.placeBar}>
-            <span className={`${s.placeTotal} bdc-phone-only`}>
-              <span>{dict(lang).v2.cart.totalBar}</span>
-              <b>{formatPrice(total, lang)}</b>
-            </span>
-            <button
-              type="submit"
-              className={`bdc-btn bdc-btn--primary bdc-btn--lg ${s.placeBtn}`}
-              disabled={submitting || blocked}
-            >
-              {submitting ? d.placing : d.place}
-            </button>
-            <p className={s.placeHint}>{d.placeHint}</p>
-          </div>
         </div>
       </form>
     </div>
   );
-}
-
-/** Tells the bottom nav to hide: the place-order bar is sticky on phones (brief 4.9). */
-function StickyBodyFlag() {
-  useEffect(() => {
-    document.body.dataset.bdcSticky = '1';
-    return () => {
-      delete document.body.dataset.bdcSticky;
-    };
-  }, []);
-  return null;
 }

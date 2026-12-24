@@ -1,5 +1,6 @@
 'use client';
 import type { ReactNode } from 'react';
+import { Button } from '~/components/ui';
 import { dict, type Lang } from '~/i18n';
 import s from './affiliate.module.css';
 import type { Loaded } from './useLoad';
@@ -28,9 +29,9 @@ export function LoadBox<T>({
     return (
       <div className={s.stateBox} role="alert">
         <p>{t.loadError}</p>
-        <button type="button" className="bdc-btn bdc-btn--sm" onClick={reload}>
+        <Button variant="outline" size="sm" onClick={reload}>
           {t.retry}
-        </button>
+        </Button>
       </div>
     );
   }

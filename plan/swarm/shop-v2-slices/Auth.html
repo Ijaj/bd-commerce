@@ -1,0 +1,23 @@
+<!-- from shop-v2/Auth-1280.dc.html -->
+<main class="bdc-auth">
+<aside class="bdc-auth__brand"><div><a class="bdc-logo bdc-logo--deep" href="Main.dc.html" aria-label="ShopName home"><span class="bdc-logo__mark"><svg class="bdc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span><span>ShopName<span class="bdc-logo__dot">.</span></span></a></div><div><h2 style="font-family: var(--bdc-font-display); font-weight: 800; font-size: 44px; line-height: 1.05; letter-spacing: -0.03em; max-width: 13ch">Shop genuine. Pay on delivery.</h2>
+<div class="bdc-auth__perks"><span class="bdc-auth__perk"><span><svg class="bdc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3.5 7.5v9L12 21l8.5-4.5v-9z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg></span>Track every order in one place</span><span class="bdc-auth__perk"><span><svg class="bdc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></span>Coupons saved to your wallet</span><span class="bdc-auth__perk"><span><svg class="bdc-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7z"/></svg></span>Refer friends, earn credit</span></div></div>
+<p style="font-size: 13px; color: var(--bdc-on-deep-2)">No password needed. We sign you in with a one-time code by SMS.</p></aside>
+<div class="bdc-auth__form"><div class="bdc-auth__card">
+<sc-if value="{{stepPhone}}" hint-placeholder-val="{{ true }}"><div class="bdc-stack">
+<div class="bdc-tabs" role="tablist" style="width: 100%"><span class="bdc-tabs__ind" style="width: calc((100% - 8px) / 2)"></span><button class="bdc-tab is-active" role="tab" aria-selected="true">Log in</button><button class="bdc-tab" role="tab" aria-selected="false">Sign up</button></div>
+<div class="bdc-pagehead"><h1 class="bdc-pagehead__title">Welcome back</h1><p class="bdc-pagehead__sub">Enter your mobile number and we'll text you a 6-digit code.</p></div>
+<label class="bdc-field"><span class="bdc-label">Mobile number</span><span class="bdc-ingroup" style="border-radius: var(--bdc-r-md)"><span class="bdc-ingroup__pre">+880</span><input class="bdc-input" value="1712 345678" inputmode="numeric" style="font-size: 17px; letter-spacing: 0.04em"></span></label>
+<button class="bdc-btn bdc-btn--primary bdc-btn--lg bdc-btn--block" onClick="{{toOtp}}">Send code<svg class="bdc-ic bdc-ic--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<div class="bdc-or">or</div><a class="bdc-btn bdc-btn--block" href="Checkout-1280.dc.html">Continue as guest</a>
+<p class="bdc-muted" style="text-align: center">By continuing you agree to our <a href="Page-1280.dc.html" style="color: var(--bdc-primary-ink); text-decoration: underline">terms</a>.</p></div></sc-if>
+<sc-if value="{{stepOtp}}" hint-placeholder-val="{{ false }}"><div class="bdc-stack">
+<button class="bdc-linkbtn" style="justify-self: start; text-decoration: none; display: inline-flex; align-items: center; gap: 4px" onClick="{{toPhone}}"><svg class="bdc-ic bdc-ic--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Change number</button>
+<div class="bdc-pagehead"><h1 class="bdc-pagehead__title">Enter the code</h1><p class="bdc-pagehead__sub">Sent to <b style="color: var(--bdc-ink)">+880 1712-345678</b></p></div>
+<div class="bdc-otp" role="group" aria-label="6-digit code"><input class="is-filled" value="4" aria-label="Digit 1" inputmode="numeric"><input class="is-filled" value="8" aria-label="Digit 2" inputmode="numeric"><input class="is-filled" value="2" aria-label="Digit 3" inputmode="numeric"><input aria-label="Digit 4" inputmode="numeric" style="border-color: var(--bdc-primary); box-shadow: 0 0 0 4px var(--bdc-primary-soft)"><input aria-label="Digit 5" inputmode="numeric"><input aria-label="Digit 6" inputmode="numeric"></div>
+<p class="bdc-muted">Didn't get it? <b style="color: var(--bdc-ink)">Resend in 0:{{resend}}</b></p>
+<a class="bdc-btn bdc-btn--primary bdc-btn--lg bdc-btn--block" href="Account-1280.dc.html">Verify &amp; continue</a>
+<div class="bdc-callout"><svg class="bdc-ic bdc-ic--sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>The code fills in automatically on most Android phones.</span></div></div></sc-if>
+</div></div></main>
+<!-- after footer -->
+

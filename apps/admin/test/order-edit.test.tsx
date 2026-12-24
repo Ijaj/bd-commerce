@@ -273,6 +273,9 @@ describe('OrderEditModal', () => {
     const qty = screen.getByLabelText('Quantity of Blue Mug');
     fireEvent.change(qty, { target: { value: '9' } });
     expect(await screen.findByText('Not enough stock.')).toBeInTheDocument();
+    // One request, for the new quantity: pricing the old draft first made the error flash and vanish.
+    expect(mocks.editPreview).toHaveBeenCalledTimes(1);
+    expect(mocks.editPreview.mock.calls[0]?.[1]).toMatchObject({ lines: [{ qty: 9 }] });
     expect(screen.getByRole('button', { name: 'Save changes' })).toBeDisabled();
 
     await userEvent.click(screen.getByRole('button', { name: 'Remove Blue Mug' }));

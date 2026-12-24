@@ -1,17 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { Icon } from '~/components/Icon';
-import { Img, tintFor } from '~/components/Img';
-import { toast } from '~/components/v2/toast';
-import u from '~/features/account/ui.module.css';
+import { Button, CardBox, Icon, useToast } from '~/components/ui';
 import { DiscountList } from '~/features/promotions/DiscountList';
-import { dict, fmt, type Lang, pick } from '~/i18n';
+import { dict, fmt, type Lang } from '~/i18n';
 import { href } from '~/i18n/routing';
-import { formatPrice, localizeDigits } from '~/lib/format';
-import s from './checkout.module.css';
+import { formatPrice } from '~/lib/format';
 import { type PlacedOrder, recallPlaced } from './errors';
 import { etaText } from './eta';
+import s from './Success.module.css';
 
 /**
  * Thank-you page. Logged-in customers get the order from the API (`server`); a guest cannot, so
@@ -30,39 +27,39 @@ export function SuccessView({
   loggedIn: boolean;
 }) {
   const d = dict(lang).checkout.success;
-  const v = dict(lang).v2.cart;
   const [order, setOrder] = useState<PlacedOrder | null>(server);
   const [checked, setChecked] = useState(server !== null);
+  const toast = useToast();
 
   useEffect(() => {
     if (!server) setOrder(recallPlaced(orderNo));
     setChecked(true);
   }, [server, orderNo]);
 
-  if (!checked) return <div className={`bdc-wrap ${s.page}`} aria-busy="true" />;
+  if (!checked) return <div className={s.page} aria-busy="true" />;
 
   if (!order) {
     return (
-      <div className={`bdc-wrap ${s.page}`}>
-        <div className={s.done}>
-          <div className={s.hero}>
-            <h1>{d.unknownTitle}</h1>
-            <p>{d.unknownBody}</p>
+      <div className={s.page}>
+        <CardBox>
+          <div className={s.empty}>
+            <h1 className={s.title}>{d.unknownTitle}</h1>
+            <p className={s.lead}>{d.unknownBody}</p>
             <div className={s.actions}>
-              <Link
-                className="bdc-btn bdc-btn--primary"
+              <Button
+                variant="primary"
                 href={`${href(lang, '/track')}?order=${encodeURIComponent(orderNo)}`}
               >
                 {d.trackLink}
-              </Link>
+              </Button>
               {loggedIn ? (
-                <Link className="bdc-btn" href={href(lang, '/account/orders')}>
+                <Button variant="outline" href={href(lang, '/account/orders')}>
                   {d.myOrders}
-                </Link>
+                </Button>
               ) : null}
             </div>
           </div>
-        </div>
+        </CardBox>
       </div>
     );
   }
@@ -72,183 +69,158 @@ export function SuccessView({
       ? etaText(lang, order.etaMinDays, order.etaMaxDays)
       : null;
 
-  async function copy() {
+  async function copyNo() {
     try {
       await navigator.clipboard.writeText(order?.orderNo ?? '');
-      toast({ tone: 'ok', message: v.copied });
+      toast.show(d.copied, { tone: 'success' });
     } catch {
       // clipboard blocked: the number is on screen anyway
     }
   }
 
+  const timeline: { key: string; state: 'done' | 'now' | 'todo'; title: string; sub: string }[] = [
+    { key: 'placed', state: 'done', title: d.tlPlaced, sub: d.intro },
+    { key: 'confirm', state: 'now', title: d.tlConfirm, sub: d.step1 },
+    { key: 'way', state: 'todo', title: d.tlWay, sub: eta ? `${d.step2} ${eta}` : d.step2 },
+    {
+      key: 'pay',
+      state: 'todo',
+      title: d.codDue,
+      sub: fmt(d.step3, { amt: formatPrice(order.codDueP, lang) }),
+    },
+  ];
+
   return (
-    <div className={`bdc-wrap ${s.page}`}>
-      <div className={s.done}>
-        <section className={s.hero}>
-          <div className={s.confetti} aria-hidden="true">
-            {CONFETTI.map((c) => (
-              <i
-                key={c.left}
-                style={
-                  { left: c.left, animationDelay: c.delay, '--dx': c.dx } as React.CSSProperties
-                }
-              />
-            ))}
-          </div>
-          <svg className={s.okmark} viewBox="0 0 96 96" aria-hidden="true">
-            <circle cx="48" cy="48" r="45" />
-            <path d="M30 49l12 12 24-26" />
-          </svg>
-          <h1 role="status">{d.title}</h1>
-          <p>{d.intro}</p>
-          <span className={s.ordernum}>
-            <span>{order.orderNo}</span>
-            <button type="button" className={s.copy} aria-label={v.copyOrder} onClick={copy}>
-              <Icon name="copy" size={16} className="bdc-ic bdc-ic--sm" />
-            </button>
-          </span>
-          <dl className={s.facts}>
-            <div className={s.fact}>
-              <dt>{d.total}</dt>
-              <dd>{formatPrice(order.grandTotalP, lang)}</dd>
-            </div>
-            <div className={s.fact}>
-              <dt>{d.codDue}</dt>
-              <dd>{formatPrice(order.codDueP, lang)}</dd>
-            </div>
-            {eta ? (
-              <div className={s.fact}>
-                <dt>{d.eta}</dt>
-                <dd>{eta}</dd>
-              </div>
-            ) : null}
-          </dl>
-          {loggedIn ? null : <p>{d.saveNumber}</p>}
-          <div className={s.actions}>
-            <Link
-              className="bdc-btn bdc-btn--primary"
-              href={
-                loggedIn
-                  ? href(lang, `/account/orders/${order.orderNo}`)
-                  : `${href(lang, '/track')}?order=${encodeURIComponent(order.orderNo)}`
+    <div className={s.page}>
+      <CardBox pad={false} className={s.success}>
+        <div className={s.confetti} aria-hidden="true">
+          {CONFETTI.map(([left, delay, dx]) => (
+            <i
+              key={left}
+              style={
+                {
+                  left: `${left}%`,
+                  animationDelay: `${delay}ms`,
+                  '--dx': `${dx}px`,
+                } as React.CSSProperties
               }
-            >
-              <Icon name="package" size={16} className="bdc-ic bdc-ic--sm" />
-              {d.track}
-            </Link>
-            <Link className="bdc-btn" href={href(lang, '/')}>
-              {d.continue}
-            </Link>
-          </div>
-        </section>
+            />
+          ))}
+        </div>
+        <svg className={s.okmark} viewBox="0 0 96 96" aria-hidden="true">
+          <circle cx="48" cy="48" r="45" />
+          <path d="m28 49 14 14 27-30" />
+        </svg>
+        <h1 className={s.title} role="status">
+          {d.title}
+        </h1>
+        <p className={s.lead}>{d.intro}</p>
+        <span className={s.orderNum}>
+          <span className="sr-only">{d.orderNo}: </span>
+          <span>{order.orderNo}</span>
+          <button type="button" className={s.copy} aria-label={d.copyNo} onClick={copyNo}>
+            <Icon name="copy" size={16} />
+          </button>
+        </span>
+        {loggedIn ? null : <p className={s.muted}>{d.saveNumber}</p>}
+        <div className={s.actions}>
+          <Button
+            variant="primary"
+            href={
+              loggedIn
+                ? href(lang, `/account/orders/${order.orderNo}`)
+                : `${href(lang, '/track')}?order=${encodeURIComponent(order.orderNo)}`
+            }
+            iconLeft={<Icon name="pkg" size={18} />}
+          >
+            {d.track}
+          </Button>
+          <Button variant="outline" href={href(lang, '/')}>
+            {d.continue}
+          </Button>
+        </div>
+      </CardBox>
 
-        {order.items && order.items.length > 0 ? (
-          <section className={s.box} aria-labelledby="co-items">
-            <h2 id="co-items" className={s.boxTitle}>
-              {d.items}
-            </h2>
-            <ul className={s.items}>
-              {order.items.map((it) => {
-                const opts = pick(lang, it.options ?? '', it.optionsBn);
-                return (
-                  <li key={`${it.slug}:${it.options ?? ''}`} className={s.item}>
-                    <Link
-                      className={s.itemThumb}
-                      href={href(lang, `/p/${it.slug}`)}
-                      tabIndex={-1}
-                      aria-hidden="true"
-                    >
-                      <Img image={it.image} sizes="64px" alt="" tint={tintFor(it.slug)} />
-                    </Link>
-                    <div className={s.itemInfo}>
-                      <Link className={s.itemName} href={href(lang, `/p/${it.slug}`)}>
-                        {pick(lang, it.title, it.titleBn)}
-                      </Link>
-                      {opts ? <span className={s.itemSub}>{opts}</span> : null}
-                      <span className={s.itemSub}>
-                        {fmt(d.qtyX, { n: localizeDigits(it.qty, lang) })}
-                      </span>
-                    </div>
-                    <b className={s.itemTotal}>{formatPrice(it.lineTotalP, lang)}</b>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-        ) : null}
-
-        <DiscountList rows={order.discounts ?? []} lang={lang} />
-
-        <section className={s.box} aria-labelledby="co-next">
-          <h2 id="co-next" className={s.boxTitle}>
-            {d.next}
-          </h2>
+      <CardBox title={d.next} pad={false}>
+        <div style={{ padding: 'var(--bdc-space-4)' }}>
           <ol className={s.tl}>
-            <li className={`${s.tlItem} ${s.tlDone}`}>
-              <span className={s.tlDot}>
-                <Icon name="check" size={18} className="bdc-ic" />
-              </span>
-              <div>
-                <p className={s.tlT}>{v.tlPlaced}</p>
-                <p className={s.tlS}>{d.step1}</p>
-              </div>
-            </li>
-            <li className={`${s.tlItem} ${s.tlNow}`}>
-              <span className={s.tlDot}>
-                <Icon name="phone-call" size={18} className="bdc-ic" />
-              </span>
-              <div>
-                <p className={s.tlT}>{v.tlConfirm}</p>
-                <p className={s.tlS}>{v.tlConfirmSub}</p>
-              </div>
-            </li>
-            <li className={s.tlItem}>
-              <span className={s.tlDot}>
-                <Icon name="truck" size={18} className="bdc-ic" />
-              </span>
-              <div>
-                <p className={s.tlT}>{v.tlWay}</p>
-                <p className={s.tlS}>{eta ? `${d.eta}: ${eta}` : d.step2}</p>
-              </div>
-            </li>
-            <li className={s.tlItem}>
-              <span className={s.tlDot}>
-                <Icon name="cod" size={18} className="bdc-ic" />
-              </span>
-              <div>
-                <p className={s.tlT}>{v.tlPay}</p>
-                <p className={s.tlS}>
-                  {fmt(v.tlPaySub, { amt: formatPrice(order.codDueP, lang) })}
-                </p>
-              </div>
-            </li>
+            {timeline.map((x) => (
+              <li
+                key={x.key}
+                className={`${s.tlItem} ${x.state === 'done' ? s.tlDone : x.state === 'now' ? s.tlNow : s.tlTodo}`}
+              >
+                <span className={s.dot} aria-hidden="true">
+                  <Icon
+                    name={
+                      x.state === 'done'
+                        ? 'check'
+                        : x.key === 'way'
+                          ? 'truck'
+                          : x.key === 'pay'
+                            ? 'cash'
+                            : 'phone'
+                    }
+                    size={15}
+                  />
+                </span>
+                <div>
+                  <p className={s.tlT}>{x.title}</p>
+                  <p className={s.tlS}>{x.sub}</p>
+                </div>
+              </li>
+            ))}
           </ol>
-        </section>
+        </div>
+      </CardBox>
 
-        {loggedIn ? null : (
-          <p className={s.accCta}>
-            {d.guestHint}{' '}
-            <Link className={u.link} href={href(lang, '/signup')}>
-              {d.signup}
-            </Link>
-          </p>
-        )}
-      </div>
+      <CardBox title={d.summary} aside={<span className={s.muted}>{dict(lang).checkout.cod}</span>}>
+        <dl className={s.facts}>
+          <div className={s.fact}>
+            <dt>{d.total}</dt>
+            <dd>{formatPrice(order.grandTotalP, lang)}</dd>
+          </div>
+          <div className={s.fact}>
+            <dt>{d.codDue}</dt>
+            <dd>{formatPrice(order.codDueP, lang)}</dd>
+          </div>
+          {eta ? (
+            <div className={s.fact}>
+              <dt>{d.eta}</dt>
+              <dd>{eta}</dd>
+            </div>
+          ) : null}
+        </dl>
+        <DiscountList rows={order.discounts ?? []} lang={lang} />
+      </CardBox>
+
+      {loggedIn ? null : (
+        <p className={s.muted}>
+          {d.guestHint}{' '}
+          <Link className={s.link} href={href(lang, '/signup')}>
+            {d.signup}
+          </Link>
+        </p>
+      )}
     </div>
   );
 }
 
-const CONFETTI = [
-  { left: '8%', delay: '0ms', dx: '40px' },
-  { left: '16%', delay: '120ms', dx: '-30px' },
-  { left: '24%', delay: '60ms', dx: '50px' },
-  { left: '32%', delay: '200ms', dx: '-40px' },
-  { left: '40%', delay: '30ms', dx: '30px' },
-  { left: '50%', delay: '160ms', dx: '-50px' },
-  { left: '58%', delay: '90ms', dx: '40px' },
-  { left: '66%', delay: '240ms', dx: '-30px' },
-  { left: '74%', delay: '20ms', dx: '50px' },
-  { left: '82%', delay: '140ms', dx: '-40px' },
-  { left: '90%', delay: '70ms', dx: '30px' },
-  { left: '96%', delay: '180ms', dx: '-20px' },
+/** [left %, delay ms, drift px] of the 16 confetti pieces (static: the burst plays once). */
+const CONFETTI: [number, number, number][] = [
+  [8, 0, 40],
+  [16, 120, -30],
+  [24, 60, 50],
+  [33, 200, -20],
+  [41, 40, 30],
+  [50, 160, -40],
+  [58, 90, 20],
+  [66, 10, -50],
+  [74, 140, 40],
+  [82, 70, -30],
+  [90, 180, 20],
+  [12, 260, 30],
+  [46, 300, -20],
+  [70, 240, 50],
+  [95, 120, -40],
+  [4, 200, 20],
 ];

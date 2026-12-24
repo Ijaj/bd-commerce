@@ -1,0 +1,15 @@
+.alert,
+.ok {
+  padding: var(--bdc-space-3) var(--bdc-space-4);
+  border-radius: var(--bdc-r-md);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-medium);
+}
+.alert {
+  background: var(--bdc-sale-soft);
+  color: var(--bdc-sale-ink);
+}
+.ok {
+  background: var(--bdc-accent-soft);
+  color: var(--bdc-accent-ink);
+}

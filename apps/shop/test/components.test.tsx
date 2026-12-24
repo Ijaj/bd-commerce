@@ -41,7 +41,7 @@ const card: Card = {
 };
 
 describe('ProductCard', () => {
-  it('renders EN with price, old price, discount and sold (no rating)', () => {
+  it('renders EN with price, old price, discount, rating and sold', () => {
     render(<ProductCard product={card} lang="en" />);
     expect(screen.getByRole('link', { name: 'Blue Panjabi' })).toHaveAttribute(
       'href',
@@ -50,7 +50,7 @@ describe('ProductCard', () => {
     expect(screen.getByText('৳1,250')).toBeInTheDocument();
     expect(screen.getByText('৳1,500')).toBeInTheDocument();
     expect(screen.getByText('-17%')).toBeInTheDocument();
-    expect(screen.queryByText('4.5', { exact: false })).not.toBeInTheDocument();
+    expect(screen.getByText('4.5', { exact: false })).toBeInTheDocument();
     expect(screen.getByText('1.2k sold')).toBeInTheDocument();
     expect(screen.getByText('New')).toBeInTheDocument();
   });
@@ -69,6 +69,23 @@ describe('ProductCard', () => {
     );
     expect(screen.getAllByText('Out of stock').length).toBeGreaterThan(0);
     expect(screen.queryByText('New')).not.toBeInTheDocument();
+  });
+});
+
+describe('ProductCard v2', () => {
+  it('hides "sold" without real sales and shows no rating without reviews', () => {
+    render(<ProductCard product={{ ...card, soldCount: 0, ratingCount: 0 }} lang="en" />);
+    expect(screen.queryByText(/sold/)).not.toBeInTheDocument();
+    expect(screen.queryByText('4.5', { exact: false })).not.toBeInTheDocument();
+  });
+  it('shows the discount once, as a badge, and renders the heart slot', () => {
+    render(<ProductCard product={card} lang="en" heart={<button type="button">heart</button>} />);
+    expect(screen.getAllByText('-17%')).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'heart' })).toBeInTheDocument();
+  });
+  it('shows no discount badge when not on sale', () => {
+    render(<ProductCard product={{ ...card, compareAtP: null, discountPct: null }} lang="en" />);
+    expect(screen.queryByText(/^-\d+%$/)).not.toBeInTheDocument();
   });
 });
 

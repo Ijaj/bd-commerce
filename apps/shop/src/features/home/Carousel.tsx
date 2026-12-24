@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { type ReactNode, type TouchEvent, useEffect, useRef, useState } from 'react';
-import { Icon } from '~/components/Icon';
+import { cx, Icon } from '~/components/ui';
 import { fmt, type Lang } from '~/i18n';
 import type { ImageSet } from '~/lib/types';
 import s from './Carousel.module.css';
@@ -20,6 +20,7 @@ export type CarouselLabels = {
   slideOf: string;
 };
 
+/** Matches --bdc-dur-slide: the progress bar fills in exactly this time. */
 const INTERVAL_MS = 6000;
 const SWIPE_PX = 40;
 
@@ -39,12 +40,12 @@ function Slide({ slide, first }: { slide: HomeSlide; first: boolean }) {
         decoding="async"
       />
       <picture>
-        {m ? <source media="(max-width: 767px)" srcSet={set(m)} sizes="100vw" /> : null}
+        {m ? <source media="(max-width: 640px)" srcSet={set(m)} sizes="100vw" /> : null}
         <img
           className={s.img}
           src={d.url1200}
           srcSet={set(d)}
-          sizes="(min-width: 1360px) 940px, (min-width: 1100px) calc(100vw - 360px), 100vw"
+          sizes="(min-width: 1360px) 1050px, (min-width: 1024px) calc(100vw - 310px), 100vw"
           width={d.width}
           height={d.height}
           alt={slide.title}
@@ -58,7 +59,7 @@ function Slide({ slide, first }: { slide: HomeSlide; first: boolean }) {
 }
 
 /**
- * Home carousel (doc 02 "Carousel"): auto-rotates, pauses on hover, focus and touch, swipe on touch,
+ * Home carousel (doc 02 "Carousel"): auto-rotates every 6 s with progress bars, pauses on hover, focus and touch, swipe on touch,
  * arrows + dots + a pause button (WCAG 2.2.2). Starts paused when the visitor prefers reduced motion.
  * Slides come from the API already time-window filtered. First slide is the LCP image.
  */
@@ -88,23 +89,12 @@ export function Carousel({
   }, []);
 
   const running = n > 1 && !userPaused && !hover && !focus && !touch && !hidden;
-  // Remaining time of the current slide survives pauses (hover, focus, hidden tab), so the progress
-  // bar (CSS, paused with it) and the timer stay in step. A slide change resets it.
-  const left = useRef(INTERVAL_MS);
-  const shown = useRef(0);
-  if (shown.current !== idx) {
-    shown.current = idx;
-    left.current = INTERVAL_MS;
-  }
-  // biome-ignore lint/correctness/useExhaustiveDependencies: idx restarts the wait on any slide change
+  // idx is a dependency on purpose: any slide change (auto or manual) restarts the 5 s wait.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: see above
   useEffect(() => {
     if (!running) return;
-    const t0 = Date.now();
-    const t = setTimeout(() => setIdx((i) => (i + 1) % n), left.current);
-    return () => {
-      clearTimeout(t);
-      left.current = Math.max(250, left.current - (Date.now() - t0));
-    };
+    const t = setTimeout(() => setIdx((i) => (i + 1) % n), INTERVAL_MS);
+    return () => clearTimeout(t);
   }, [running, idx, n]);
 
   const go = (i: number) => setIdx(((i % n) + n) % n);
@@ -183,29 +173,21 @@ export function Carousel({
               <button
                 key={sl.id}
                 type="button"
-                className={`${s.bar} ${i === idx ? s.active : ''} ${i < idx ? s.done : ''} ${
-                  running ? '' : s.still
-                }`}
+                className={cx(s.bar, i < idx && s.isDone, i === idx && s.isActive)}
                 aria-label={fmt(labels.goTo, { n: i + 1 })}
                 aria-current={i === idx}
                 onClick={() => go(i)}
               >
-                <i />
+                {/* remounted on pause/resume so the fill and the 6 s timer restart together */}
+                <i
+                  key={i === idx ? `${idx}-${running}` : 'x'}
+                  className={cx(!running && s.isPaused)}
+                />
               </button>
             ))}
-          </div>
-          <div className={s.arrows}>
             <button
               type="button"
-              className={`${s.btn} ${s.arrow}`}
-              aria-label={labels.prev}
-              onClick={() => go(idx - 1)}
-            >
-              <Icon name="chevron-left" size={20} />
-            </button>
-            <button
-              type="button"
-              className={s.btn}
+              className={s.pp}
               aria-label={userPaused ? labels.play : labels.pause}
               onClick={() => setUserPaused((v) => !v)}
             >
@@ -223,13 +205,23 @@ export function Carousel({
                 )}
               </svg>
             </button>
+          </div>
+          <div className={s.arrows}>
             <button
               type="button"
-              className={`${s.btn} ${s.arrow}`}
+              className={s.arrow}
+              aria-label={labels.prev}
+              onClick={() => go(idx - 1)}
+            >
+              <Icon name="chevL" size={20} />
+            </button>
+            <button
+              type="button"
+              className={s.arrow}
               aria-label={labels.next}
               onClick={() => go(idx + 1)}
             >
-              <Icon name="chevron-right" size={20} />
+              <Icon name="chevR" size={20} />
             </button>
           </div>
         </>

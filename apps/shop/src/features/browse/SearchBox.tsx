@@ -1,15 +1,9 @@
 'use client';
 import { useRouter } from 'next/navigation';
-import {
-  type FocusEvent,
-  type KeyboardEvent,
-  type ReactNode,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from 'react';
-import { Icon } from '~/components/Icon';
+import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react';
+import { Button } from '~/components/ui/Button';
+import { cx } from '~/components/ui/cx';
+import { Icon } from '~/components/ui/Icon';
 import { type Lang, pick } from '~/i18n';
 import { formatPrice } from '~/lib/format';
 import s from './SearchBox.module.css';
@@ -24,22 +18,7 @@ type Labels = {
   brands: string;
   none: string;
   all: string; // "See all results for “{q}”"
-  popular: string;
-  chips: string[];
 };
-
-/** Wraps the part of `text` that matches `q` in <mark> (case-insensitive, first match). */
-function highlight(text: string, q: string): ReactNode {
-  const i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
-  if (i < 0) return text;
-  return (
-    <>
-      {text.slice(0, i)}
-      <mark>{text.slice(i, i + q.length)}</mark>
-      {text.slice(i + q.length)}
-    </>
-  );
-}
 
 type Row = { id: string; href: string; node: ReactNode };
 
@@ -48,19 +27,18 @@ const DEBOUNCE_MS = 200;
 
 /**
  * Header search with autocomplete (combobox pattern). Works as a plain GET form without JS.
- * v2: pill box (`bdc-search` look) + panel with popular chips on focus and product/category/brand suggestions.
- * `submitLabel` renders the primary button (visible from 1100 px, where the board shows it).
+ * `button` adds the submit button (desktop only, shown from 1100px by the CSS).
  */
 export function SearchBox({
   lang,
   labels,
-  submitLabel,
   className,
+  button,
 }: {
   lang: Lang;
   labels: Labels;
-  submitLabel?: string;
   className?: string;
+  button?: boolean;
 }) {
   const router = useRouter();
   const id = useId();
@@ -69,7 +47,6 @@ export function SearchBox({
   const [data, setData] = useState<Suggest | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const [focused, setFocused] = useState(false);
   const wrap = useRef<HTMLFormElement>(null);
   const seq = useRef(0);
 
@@ -126,15 +103,13 @@ export function SearchBox({
         href: `${base}/p/${p.slug}`,
         node: (
           <>
-            <span className={s.thumb}>
-              {p.image ? (
-                // biome-ignore lint/performance/noImgElement: tiny imgproxy thumbnail
-                <img src={p.image.url320} alt="" width={44} height={44} loading="lazy" />
-              ) : (
-                <Icon name="package" size={20} />
-              )}
-            </span>
-            <span className={s.t}>{highlight(pick(lang, p.titleEn, p.titleBn), value.trim())}</span>
+            {p.image ? (
+              // biome-ignore lint/performance/noImgElement: tiny imgproxy thumbnail
+              <img src={p.image.url320} alt="" width={40} height={40} loading="lazy" />
+            ) : (
+              <span className={s.noimg} aria-hidden="true" />
+            )}
+            <span className={s.t}>{pick(lang, p.titleEn, p.titleBn)}</span>
             <span className={s.pr}>{formatPrice(p.priceP, lang)}</span>
           </>
         ),
@@ -145,14 +120,7 @@ export function SearchBox({
       data.categories.map((c) => ({
         id: `c-${c.slug}`,
         href: `${base}/c/${c.slug}`,
-        node: (
-          <>
-            <span className={s.thumb}>
-              <Icon name="grid" size={18} />
-            </span>
-            <span className={s.t}>{pick(lang, c.nameEn, c.nameBn)}</span>
-          </>
-        ),
+        node: <span className={s.t}>{pick(lang, c.nameEn, c.nameBn)}</span>,
       })),
     );
     mk(
@@ -160,14 +128,7 @@ export function SearchBox({
       data.brands.map((b) => ({
         id: `b-${b.slug}`,
         href: `${base}/search?brand=${encodeURIComponent(b.slug)}`,
-        node: (
-          <>
-            <span className={s.thumb}>
-              <Icon name="tag" size={18} />
-            </span>
-            <span className={s.t}>{pick(lang, b.nameEn, b.nameBn)}</span>
-          </>
-        ),
+        node: <span className={s.t}>{pick(lang, b.nameEn, b.nameBn)}</span>,
       })),
     );
   }
@@ -203,19 +164,13 @@ export function SearchBox({
   };
 
   const expanded = open && data !== null;
-  const showPopular = focused && value.trim().length < 2 && labels.chips.length > 0;
-  const onBlur = (e: FocusEvent<HTMLFormElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
-  };
   return (
     <form
       ref={wrap}
-      className={`${s.search} ${expanded || showPopular ? s.isOpen : ''} ${className ?? ''}`}
+      className={cx(s.search, expanded && s.isOpen, className)}
       role="search"
       action={`${base}/search`}
       method="get"
-      onFocus={() => setFocused(true)}
-      onBlur={onBlur}
     >
       <div className={s.box}>
         <Icon name="search" size={20} />
@@ -236,30 +191,12 @@ export function SearchBox({
           aria-autocomplete="list"
           aria-activedescendant={expanded && active >= 0 ? `${id}-o${active}` : undefined}
         />
-        {submitLabel ? (
-          <button type="submit" className={`bdc-btn bdc-btn--primary bdc-btn--sm ${s.btn}`}>
-            {submitLabel}
-          </button>
+        {button ? (
+          <Button type="submit" size="sm" className={s.btn}>
+            {labels.search}
+          </Button>
         ) : null}
       </div>
-      {showPopular && !expanded ? (
-        <div className={s.panel}>
-          <p className={s.h}>{labels.popular}</p>
-          <div className={s.chips}>
-            {labels.chips.map((c) => (
-              <a
-                key={c}
-                className="bdc-chip"
-                href={`${base}/search?q=${encodeURIComponent(c)}`}
-                onClick={() => setFocused(false)}
-              >
-                <Icon name="search" size={14} />
-                {c}
-              </a>
-            ))}
-          </div>
-        </div>
-      ) : null}
       {expanded ? (
         <div className={s.panel}>
           <div id={listId} role="listbox" aria-label={labels.suggestions}>
@@ -280,7 +217,7 @@ export function SearchBox({
                         role="option"
                         tabIndex={-1}
                         aria-selected={idx === active}
-                        className={`${s.opt} ${idx === active ? s.on : ''}`}
+                        className={cx(s.opt, idx === active && s.on)}
                       >
                         <a href={r.href} onClick={() => setOpen(false)} tabIndex={-1}>
                           {r.node}
@@ -296,7 +233,7 @@ export function SearchBox({
               role="option"
               tabIndex={-1}
               aria-selected={active === rows.length}
-              className={`${s.opt} ${active === rows.length ? s.on : ''}`}
+              className={cx(s.opt, active === rows.length && s.on)}
             >
               <a href={allRow.href} onClick={() => setOpen(false)} tabIndex={-1}>
                 {allRow.node}

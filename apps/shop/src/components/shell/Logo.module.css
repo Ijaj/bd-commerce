@@ -4,13 +4,12 @@
   gap: 8px;
   flex: none;
   font-family: var(--bdc-font-display);
-  font-weight: var(--bdc-w-black, 800);
+  font-weight: var(--bdc-w-black);
   font-size: 21px;
   letter-spacing: -0.03em;
   color: var(--bdc-ink);
   white-space: nowrap;
   transform-origin: left center;
-  transition: transform var(--bdc-dur-2) var(--bdc-ease-out);
 }
 .mark {
   position: relative;
@@ -38,11 +37,7 @@
   z-index: 1;
   width: 18px;
   height: 18px;
-  fill: none;
-  stroke: currentColor;
   stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
 .dot {
   color: var(--bdc-sale);

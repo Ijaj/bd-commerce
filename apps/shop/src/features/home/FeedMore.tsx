@@ -1,11 +1,14 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ProductGrid } from '~/components/ProductGrid';
+import { Button, Icon } from '~/components/ui';
+import { WishlistHeart } from '~/features/account/WishlistHeart';
 import { fmt, type Lang } from '~/i18n';
 import { formatNumber } from '~/lib/format';
 import type { ProductCard } from '~/lib/types';
 import s from './Feed.module.css';
-import { HomeGrid } from './HomeGrid';
-import { chunk, FEED_LIMIT } from './logic';
+import { chunk, FEED_LIMIT, rowKind } from './logic';
+import { SpecialRow } from './SpecialRow';
 import type { FeedPage } from './types';
 
 export type FeedLabels = {
@@ -51,7 +54,7 @@ export function FeedMore({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const busyRef = useRef(false);
-  const btn = useRef<HTMLButtonElement>(null);
+  const btn = useRef<HTMLDivElement>(null);
   const done = cursor === null;
 
   const load = useCallback(async () => {
@@ -95,22 +98,30 @@ export function FeedMore({
 
   return (
     <>
-      {groups.map((g) => (
-        <div key={g[0]?.id} className={s.group}>
-          <HomeGrid products={g} lang={lang} />
+      {groups.map((g, i) => (
+        <div key={g[0]?.id}>
+          <ProductGrid
+            products={g}
+            lang={lang}
+            renderHeart={(p) => <WishlistHeart productId={p.id} lang={lang} />}
+          />
+          {g.length === every ? (
+            <SpecialRow kind={rowKind(firstSlot + i)} lang={lang} recentTitle={labels.recent} />
+          ) : null}
         </div>
       ))}
       <div className={s.more}>
         {done ? null : (
-          <button
-            type="button"
-            ref={btn}
-            className="bdc-btn bdc-btn--soft bdc-btn--lg"
-            onClick={load}
-            disabled={busy}
-          >
-            {busy ? labels.loading : labels.loadMore}
-          </button>
+          <div ref={btn}>
+            <Button
+              variant="soft"
+              onClick={load}
+              disabled={busy}
+              iconRight={<Icon name="chevD" size={16} />}
+            >
+              {busy ? labels.loading : labels.loadMore}
+            </Button>
+          </div>
         )}
         {failed ? (
           <p className={s.err} role="alert">

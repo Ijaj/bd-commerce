@@ -123,6 +123,12 @@ describe('variant selection', () => {
     expect(selectValue(p, 1, 'blue', ['red', 'm'])).toEqual(['blue', 's']);
   });
 
+  it('a value is pickable when any combination with it can be ordered (picker passes [null, null])', () => {
+    const p = product();
+    expect(valueState(p, 1, 'blue', [null, null])).toBe('ok'); // blue/s orderable, though not blue/m
+    expect(valueState(p, 2, 's', [null, null])).toBe('ok'); // blue/s, though red/s is out
+  });
+
   it('pre-order ignores stock, up-coming is never orderable', () => {
     const out = v('x', null, null, 0);
     expect(canOrder(out, { isPreorder: false, isUpcoming: false })).toBe(false);

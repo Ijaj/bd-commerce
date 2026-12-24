@@ -1,0 +1,133 @@
+.in {
+  position: relative;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 300px;
+}
+.top {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  max-height: min(64vh, 560px);
+  overflow-y: auto;
+  padding: var(--bdc-space-3);
+  border-radius: var(--bdc-r-lg) 0 0 var(--bdc-r-lg);
+  background: var(--bdc-surface-2);
+}
+.root {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 var(--bdc-space-3);
+  border-radius: var(--bdc-r-sm);
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-ink-2);
+}
+.root > svg:last-child {
+  margin-left: auto;
+  color: var(--bdc-ink-3);
+}
+.ico {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--bdc-r-xs);
+  object-fit: cover;
+}
+.name {
+  min-width: 0;
+}
+.top li:hover > .root,
+.top li:focus-within > .root,
+.top:not(:hover):not(:focus-within) li:first-child > .root {
+  background: var(--bdc-surface);
+  color: var(--bdc-ink);
+  font-weight: var(--bdc-w-semibold);
+  box-shadow: var(--bdc-shadow-sm);
+}
+
+/* a root's panel sits in the right column; li is not positioned, so .in is the anchor */
+.panel {
+  position: absolute;
+  inset: 0 0 0 236px;
+  padding: var(--bdc-space-5) var(--bdc-space-6);
+  display: none;
+  overflow-y: auto;
+}
+.top li:hover > .panel,
+.top li:focus-within > .panel,
+.top:not(:hover):not(:focus-within) li:first-child > .panel {
+  display: block;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--bdc-space-4);
+  font-family: var(--bdc-font-display);
+  font-size: var(--bdc-fs-lg);
+  font-weight: var(--bdc-w-bold);
+}
+.all {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  font-family: var(--bdc-font-body);
+  font-size: var(--bdc-fs-sm);
+  font-weight: var(--bdc-w-semibold);
+  color: var(--bdc-primary-ink);
+}
+.cols {
+  columns: 3 170px;
+  column-gap: var(--bdc-space-6);
+}
+.col {
+  break-inside: avoid;
+  margin-bottom: var(--bdc-space-4);
+}
+/* L2 headings: a thick accent underline that grows to the full word on hover */
+.col h4 {
+  margin-bottom: var(--bdc-space-2);
+  font-family: var(--bdc-font-display);
+  font-size: var(--bdc-fs-md);
+  font-weight: var(--bdc-w-bold);
+}
+.col h4 a {
+  padding-bottom: 3px;
+  background:
+    linear-gradient(var(--bdc-accent), var(--bdc-accent)) left bottom / 28px 3px no-repeat;
+  transition:
+    background-size var(--bdc-dur-2) var(--bdc-ease-out),
+    color var(--bdc-dur-2);
+}
+.col h4 a:hover,
+.col h4 a:focus-visible {
+  background-size: 100% 3px;
+}
+.col li a {
+  display: block;
+  padding: 5px 0;
+  font-size: var(--bdc-fs-sm);
+  color: var(--bdc-ink-2);
+}
+.col li a:hover,
+.col h4 a:hover {
+  color: var(--bdc-primary-ink);
+}
+.col li ul {
+  margin: 2px 0 6px 2px;
+  padding-left: var(--bdc-space-3);
+  border-left: 1px solid var(--bdc-line);
+}
+.col li ul a {
+  padding: 3px 0;
+  font-size: var(--bdc-fs-xs);
+  color: var(--bdc-ink-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .col h4 a {
+    transition: none;
+  }
+}

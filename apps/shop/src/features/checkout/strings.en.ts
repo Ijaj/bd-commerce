@@ -4,6 +4,11 @@ export const checkoutEn = {
   emptyBody: 'Add something to your cart before checking out.',
   toShop: 'Start shopping',
   contact: 'Your details',
+  verified: 'Verified',
+  shipToSub: 'Where should we bring it?',
+  deliverySub: 'The fee depends on your delivery area',
+  stepReview: 'Review and place order',
+  placeTotal: 'Total to pay on delivery',
   contactGuestIntro: 'Order without an account. We will text you updates.',
   haveAccount: 'Have an account?',
   loginToFill: 'Log in',
@@ -108,8 +113,6 @@ export const checkoutEn = {
     CUSTOMER_BLOCKED: "We can't take this order. Please contact support.",
   },
   success: {
-    items: 'Your items',
-    qtyX: 'Qty {n}',
     title: 'Thank you for your order',
     intro: 'Your order is placed. We will confirm it by SMS shortly.',
     orderNo: 'Order number',
@@ -130,6 +133,12 @@ export const checkoutEn = {
       'We cannot show this order here. Enter the order number and your phone number to see its status.',
     trackLink: 'Track an order',
     saveNumber: 'Keep your order number: you need it to track the order.',
+    copyNo: 'Copy order number',
+    copied: 'Order number copied',
+    tlPlaced: 'Order placed',
+    tlConfirm: 'Confirmation',
+    tlWay: 'On the way',
+    summary: 'Order summary',
   },
 };
 export type CheckoutDict = typeof checkoutEn;
