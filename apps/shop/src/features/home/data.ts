@@ -3,10 +3,14 @@ import { API_URL, apiGet } from '~/lib/api';
 import type { CategoryNode, ProductCard } from '~/lib/types';
 import type { FeedPage, HomeData } from './types';
 
-/** Slides + featured categories. Cached 60 s; fails soft so the feed can still render. */
+/**
+ * Slides + featured categories. Not cached: the page is rendered per request anyway, and a cached
+ * copy is served once more after it expires, so a new slide seemed missing on a quiet shop.
+ * Fails soft so the feed can still render.
+ */
 export async function getHome(lang: Lang): Promise<HomeData | null> {
   try {
-    return await apiGet<HomeData>('/v1/public/home', { lang }, { tags: ['home'] });
+    return await apiGet<HomeData>('/v1/public/home', { lang }, { revalidate: 0 });
   } catch {
     return null;
   }
