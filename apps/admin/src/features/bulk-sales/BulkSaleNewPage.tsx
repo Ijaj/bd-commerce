@@ -70,120 +70,124 @@ export function BulkSaleNewPage() {
         description="Sets sale prices on many variants at once. Preview first; you can undo it later."
       />
       <div className={classes.form}>
-        <SectionCard title="Discount" bodyClassName={classes.body}>
-          <TextInput
-            label="Name"
-            required
-            maxLength={120}
-            value={form.name}
-            onChange={(e) => set({ name: e.currentTarget.value })}
-          />
-          <div>
-            <Text size="sm" mb={4}>
-              Discount
-            </Text>
-            <Group align="flex-end">
-              <SegmentedControl
-                value={form.mode}
-                onChange={(v) => set({ mode: v as Mode })}
-                data={[
-                  { value: 'percent', label: 'Percent off' },
-                  { value: 'fixed', label: 'Amount off' },
-                ]}
+        <div className={classes.body}>
+          <SectionCard title="Discount" bodyClassName={classes.body}>
+            <TextInput
+              label="Name"
+              required
+              maxLength={120}
+              value={form.name}
+              onChange={(e) => set({ name: e.currentTarget.value })}
+            />
+            <div>
+              <Text size="sm" mb={4}>
+                Discount
+              </Text>
+              <Group align="flex-end">
+                <SegmentedControl
+                  value={form.mode}
+                  onChange={(v) => set({ mode: v as Mode })}
+                  data={[
+                    { value: 'percent', label: 'Percent off' },
+                    { value: 'fixed', label: 'Amount off' },
+                  ]}
+                />
+                {form.mode === 'percent' ? (
+                  <NumberInput
+                    aria-label="Percent off"
+                    suffix="%"
+                    min={0.01}
+                    max={99.99}
+                    decimalScale={2}
+                    hideControls
+                    w={120}
+                    value={form.percent ?? ''}
+                    onChange={(v) => set({ percent: v === '' ? null : Number(v) })}
+                  />
+                ) : (
+                  <MoneyInput
+                    aria-label="Amount off"
+                    w={140}
+                    value={form.valueP}
+                    onChange={(v) => set({ valueP: v })}
+                  />
+                )}
+              </Group>
+            </div>
+          </SectionCard>
+          <SectionCard title="Applies to" bodyClassName={classes.body}>
+            <ScopePicker value={form} onChange={(s) => set(s)} />
+          </SectionCard>
+        </div>
+        <div className={classes.body}>
+          <SectionCard title="Sale window" bodyClassName={classes.body}>
+            <Group grow align="flex-start">
+              <DateTimePicker
+                label="Sale starts"
+                description="Empty = right away"
+                clearable
+                valueFormat="DD MMM YYYY HH:mm"
+                value={form.startsAt}
+                onChange={(v) => set({ startsAt: v })}
               />
-              {form.mode === 'percent' ? (
-                <NumberInput
-                  aria-label="Percent off"
-                  suffix="%"
-                  min={0.01}
-                  max={99.99}
-                  decimalScale={2}
-                  hideControls
-                  w={120}
-                  value={form.percent ?? ''}
-                  onChange={(v) => set({ percent: v === '' ? null : Number(v) })}
-                />
-              ) : (
-                <MoneyInput
-                  aria-label="Amount off"
-                  w={140}
-                  value={form.valueP}
-                  onChange={(v) => set({ valueP: v })}
-                />
+              <DateTimePicker
+                label="Sale ends"
+                description="Empty = until undone or changed"
+                clearable
+                valueFormat="DD MMM YYYY HH:mm"
+                value={form.endsAt}
+                onChange={(v) => set({ endsAt: v })}
+              />
+            </Group>
+            <Switch
+              label="Skip variants that are already on sale"
+              checked={form.skipExistingSales}
+              onChange={(e) => set({ skipExistingSales: e.currentTarget.checked })}
+            />
+            {runPreview.error && (
+              <Alert color="red" role="alert">
+                {bulkErrorMessage(runPreview.error)}
+              </Alert>
+            )}
+            <Group>
+              <Button
+                variant="default"
+                disabled={!!problem}
+                loading={runPreview.isPending}
+                onClick={() => runPreview.mutate()}
+              >
+                Preview
+              </Button>
+              {problem && (
+                <Text size="xs" c="dimmed">
+                  {problem}
+                </Text>
               )}
             </Group>
-          </div>
-        </SectionCard>
-        <SectionCard title="Applies to" bodyClassName={classes.body}>
-          <ScopePicker value={form} onChange={(s) => set(s)} />
-        </SectionCard>
-        <SectionCard title="Sale window" bodyClassName={classes.body}>
-          <Group grow align="flex-start">
-            <DateTimePicker
-              label="Sale starts"
-              description="Empty = right away"
-              clearable
-              valueFormat="DD MMM YYYY HH:mm"
-              value={form.startsAt}
-              onChange={(v) => set({ startsAt: v })}
-            />
-            <DateTimePicker
-              label="Sale ends"
-              description="Empty = until undone or changed"
-              clearable
-              valueFormat="DD MMM YYYY HH:mm"
-              value={form.endsAt}
-              onChange={(v) => set({ endsAt: v })}
-            />
-          </Group>
-          <Switch
-            label="Skip variants that are already on sale"
-            checked={form.skipExistingSales}
-            onChange={(e) => set({ skipExistingSales: e.currentTarget.checked })}
-          />
-          {runPreview.error && (
+          </SectionCard>
+          {preview && (
+            <SectionCard title="Preview" bodyClassName={classes.body}>
+              <PreviewPanel preview={preview} />
+            </SectionCard>
+          )}
+          {apply.error && (
             <Alert color="red" role="alert">
-              {bulkErrorMessage(runPreview.error)}
+              {bulkErrorMessage(apply.error)}
             </Alert>
           )}
-          <Group>
-            <Button
-              variant="default"
-              disabled={!!problem}
-              loading={runPreview.isPending}
-              onClick={() => runPreview.mutate()}
-            >
-              Preview
-            </Button>
-            {problem && (
-              <Text size="xs" c="dimmed">
-                {problem}
-              </Text>
-            )}
-          </Group>
-        </SectionCard>
-        {preview && (
-          <SectionCard title="Preview" bodyClassName={classes.body}>
-            <PreviewPanel preview={preview} />
-          </SectionCard>
-        )}
-        {apply.error && (
-          <Alert color="red" role="alert">
-            {bulkErrorMessage(apply.error)}
-          </Alert>
-        )}
-        {canManage && (
-          <Group>
-            <Button disabled={!canApply} onClick={() => setConfirming(true)}>
-              Apply sale prices
-            </Button>
-            {preview && form.name.trim() === '' && (
-              <Text size="xs" c="dimmed">
-                Enter a name to apply
-              </Text>
-            )}
-          </Group>
-        )}
+          {canManage && (
+            <Group>
+              <Button disabled={!canApply} onClick={() => setConfirming(true)}>
+                Apply sale prices
+              </Button>
+              {preview && form.name.trim() === '' && (
+                <Text size="xs" c="dimmed">
+                  Enter a name to apply
+                </Text>
+              )}
+            </Group>
+          )}
+        </div>
       </div>
       <ConfirmDelete
         opened={confirming}

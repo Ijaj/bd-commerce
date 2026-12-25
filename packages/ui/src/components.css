@@ -428,7 +428,6 @@ textarea {
 }
 .a-page {
   padding: calc(var(--a-top-h) + 16px) 20px 40px;
-  max-width: 1500px;
 }
 .a-ph {
   display: flex;

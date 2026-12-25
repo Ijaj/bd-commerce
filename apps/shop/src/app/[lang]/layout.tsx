@@ -6,6 +6,7 @@ import { BottomNav } from '~/components/shell/BottomNav';
 import { Footer } from '~/components/shell/Footer';
 import { Header } from '~/components/shell/Header';
 import { Maintenance } from '~/components/shell/Maintenance';
+import { ThemeInit } from '~/components/shell/ThemeInit';
 import { UtilityBar } from '~/components/shell/UtilityBar';
 import { ToastProvider } from '~/components/ui';
 import { ServiceWorkerRegister } from '~/features/account/ServiceWorkerRegister';
@@ -102,6 +103,7 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
+        <ThemeInit />
         {site?.maintenance.enabled ? (
           <Maintenance lang={lang} site={site} />
         ) : (

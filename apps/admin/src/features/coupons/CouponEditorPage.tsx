@@ -156,7 +156,7 @@ function EditorBody({ detail }: { detail: CouponDetail | null }) {
   });
 
   const form = (
-    <Stack gap="md" className={classes.form}>
+    <Stack gap="md">
       {issues.length > 0 && (
         <Alert color="red" title="The coupon was not saved">
           {issues.map((i) => (

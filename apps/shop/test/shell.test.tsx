@@ -17,6 +17,7 @@ import { AnnouncementBar } from '~/components/shell/AnnouncementBar';
 import { DrawerTree } from '~/components/shell/DrawerTree';
 import type { DrawerNode } from '~/components/shell/drawer-nodes';
 import { MobileMenu } from '~/components/shell/MobileMenu';
+import { ThemeInit } from '~/components/shell/ThemeInit';
 import { ThemeSwitch } from '~/components/shell/ThemeToggle';
 
 const node = (id: string, children: DrawerNode[] = []): DrawerNode => ({
@@ -88,6 +89,29 @@ describe('ThemeSwitch', () => {
     fireEvent.click(sw);
     expect(document.documentElement.dataset.theme).toBe('dark');
     expect(document.cookie).toContain('bdc_theme=dark');
+  });
+});
+
+describe('ThemeInit', () => {
+  afterEach(() => {
+    // biome-ignore lint/suspicious/noDocumentCookie: test cleanup
+    document.cookie = 'bdc_theme=; path=/; max-age=0';
+  });
+
+  it('applies the saved theme when the inline script did not run (not-found pages)', () => {
+    delete document.documentElement.dataset.theme;
+    // biome-ignore lint/suspicious/noDocumentCookie: same cookie the shop writes
+    document.cookie = 'bdc_theme=dark; path=/';
+    render(<ThemeInit />);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+  });
+
+  it('leaves a theme that is already set alone', () => {
+    document.documentElement.dataset.theme = 'light';
+    // biome-ignore lint/suspicious/noDocumentCookie: same cookie the shop writes
+    document.cookie = 'bdc_theme=dark; path=/';
+    render(<ThemeInit />);
+    expect(document.documentElement.dataset.theme).toBe('light');
   });
 });
 

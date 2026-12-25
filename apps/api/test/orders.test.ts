@@ -128,6 +128,38 @@ describe('customer orders, tracking and addresses', () => {
       expect(miss.body.code).toBe('ORDER_NOT_FOUND');
     });
 
+    it('shows the current product photo once the one it was bought with is deleted', async () => {
+      const a = guest();
+      await signupCustomer(app, a, '01712345678');
+      const { orderNo, variant } = await order(a);
+      const photo = (key: string) =>
+        prisma.media.create({
+          data: { storageKey: key, mime: 'image/jpeg', bytes: 1, width: 10, height: 10 },
+        });
+      const [bought, current] = [await photo('media/bought.jpg'), await photo('media/now.jpg')];
+      await prisma.orderItem.updateMany({
+        where: { order: { orderNo } },
+        data: { imageMediaId: bought.id },
+      });
+      await prisma.productImage.create({
+        data: { productId: variant.productId, mediaId: current.id },
+      });
+      const shown = async () => {
+        const detail = await a.get(`/v1/customer/orders/${orderNo}`).expect(200);
+        const list = await a.get('/v1/customer/orders').expect(200);
+        return [detail.body.items[0].image?.url640, list.body.items[0].firstImage?.url640];
+      };
+
+      const before = await shown();
+      expect(before[0]).toBeTruthy();
+      expect(before[1]).toBe(before[0]);
+      await prisma.media.delete({ where: { id: bought.id } });
+      const after = await shown();
+      expect(after[0]).toBeTruthy();
+      expect(after[1]).toBe(after[0]);
+      expect(after[0]).not.toBe(before[0]);
+    });
+
     it('tracks by order number plus a phone on the order, with no personal data', async () => {
       const g = guest();
       const { orderNo } = await order(g, { guestPhone: '01712345678' });
