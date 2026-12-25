@@ -4,6 +4,18 @@ This workflow builds application images on the development machine, transfers th
 
 Product photos are not part of a release. The alpha database and Garage media store start empty and contain only media uploaded during alpha testing. Releasing application code does not copy, seed, or overwrite database or media data.
 
+## Simplest: build and deploy on the Jetson
+
+From the repo root on the Jetson (Docker only, no Podman or Node needed):
+
+```sh
+cd /home/online/bd-commerce-alpha
+./jetson-deploy.sh            # git pull, build all, migrate, restart all
+./jetson-deploy.sh api        # or shop | web (admin + portal); add --no-pull to skip git pull
+```
+
+Reads `BASE_DOMAIN` and `PUBLIC_SCHEME` from `infra/prod/.env`. Building on the Nano is slow and RAM-hungry: add swap, or use the cross-build flow below.
+
 ## App build outputs
 
 | Selection | Runtime image               | Contents                                                             |

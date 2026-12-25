@@ -52,6 +52,8 @@ if [[ " ${SERVICES[*]} " == *" api "* ]]; then
   "${COMPOSE[@]}" run --rm --no-deps api migrate
 fi
 
+# The image server (imgproxy service) runs from the API image: restart it with the API.
+[[ " ${SERVICES[*]} " == *" api "* ]] && SERVICES+=(imgproxy)
 echo "[deploy] restarting: ${SERVICES[*]}"
 "${COMPOSE[@]}" up -d --no-build --force-recreate "${SERVICES[@]}"
 
