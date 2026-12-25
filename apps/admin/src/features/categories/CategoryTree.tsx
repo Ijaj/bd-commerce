@@ -71,26 +71,28 @@ export function CategoryTree({
 
   return (
     <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
-      <Group
-        wrap="nowrap"
-        px="xs"
-        py={6}
-        gap="xs"
-        c="dimmed"
-        fw={700}
-        tt="uppercase"
-        className={classes.head}
-      >
-        <Box w={56} />
-        <Box className={classes.name}>Category</Box>
-        <Box w={150}>Slug</Box>
-        <Box w={84} pr={16} ta="right">
-          Products
-        </Box>
-        <Box w={170}>Status</Box>
-        <Box w={64} />
-      </Group>
-      <TreeGroup nodes={nodes} actions={actions} />
+      <div className={classes.tree}>
+        <Group
+          wrap="nowrap"
+          px="xs"
+          py={6}
+          gap="xs"
+          c="dimmed"
+          fw={700}
+          tt="uppercase"
+          className={classes.head}
+        >
+          <Box w={56} />
+          <Box className={classes.name}>Category</Box>
+          <Box w={150}>Slug</Box>
+          <Box w={84} pr={16} ta="right">
+            Products
+          </Box>
+          <Box w={170}>Status</Box>
+          <Box w={64} />
+        </Group>
+        <TreeGroup nodes={nodes} actions={actions} />
+      </div>
     </DndContext>
   );
 }
@@ -197,7 +199,10 @@ const Row = memo(function Row({
           </ActionIcon>
         ) : null}
       </Group>
-      <UnstyledButton onClick={() => actions.onEdit(c)} className={classes.name}>
+      <UnstyledButton
+        onClick={() => actions.onEdit(c)}
+        className={`${classes.name} ${classes.main}`}
+      >
         <Group wrap="nowrap" gap="sm" pl={(c.level - 1) * 14}>
           {/* chip colour is user data (a stored hex), so it stays a dynamic inline value */}
           <span
@@ -227,14 +232,15 @@ const Row = memo(function Row({
       </Text>
       <Text size="sm" w={84} pr={16} ta="right" className={classes.count}>
         {c.productCount}
+        <span className={classes.unit}>{c.productCount === 1 ? ' product' : ' products'}</span>
       </Text>
-      <Group gap={4} w={170} wrap="nowrap">
+      <Group gap={4} w={170} wrap="nowrap" className={classes.status}>
         <StatusBadge tone={c.isActive ? 'ok' : 'muted'}>
           {c.isActive ? 'Active' : 'Inactive'}
         </StatusBadge>
         {c.showOnHome && <StatusBadge tone="info">Home</StatusBadge>}
       </Group>
-      <Group gap={2} w={64} justify="flex-end" wrap="nowrap">
+      <Group gap={2} w={64} justify="flex-end" wrap="nowrap" className={classes.menu}>
         <Menu position="bottom-end" withinPortal>
           <Menu.Target>
             <ActionIcon

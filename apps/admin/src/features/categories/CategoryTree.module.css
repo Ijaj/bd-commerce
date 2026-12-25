@@ -44,3 +44,42 @@
 .count {
   font-weight: 700;
 }
+/* The list follows its own width: when narrow (phones), badges and count go under the name. */
+.tree {
+  container-type: inline-size;
+}
+.unit {
+  display: none;
+}
+@container (max-width: 640px) {
+  .head,
+  .slug {
+    display: none;
+  }
+  .row {
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+  .main {
+    flex: 1 1 calc(100% - 120px);
+  }
+  .menu {
+    width: 32px !important;
+  }
+  .status {
+    order: 1;
+    width: auto !important;
+    margin-left: 66px;
+  }
+  .count {
+    order: 2;
+    width: auto !important;
+    padding: 0 !important;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--bdc-muted);
+  }
+  .unit {
+    display: inline;
+  }
+}
