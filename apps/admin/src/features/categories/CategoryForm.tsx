@@ -230,6 +230,7 @@ export function CategoryForm({
                 {level === 1 && canSetHome && (
                   <Switch
                     label="Show on home page"
+                    description="Adds it to the “Shop by category” row. The large slider is set in Marketing → Home & feed."
                     {...form.getInputProps('showOnHome', { type: 'checkbox' })}
                   />
                 )}

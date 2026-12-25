@@ -4,13 +4,16 @@ import { watchErrors } from '../support/fixtures';
 
 test.use({ baseURL: SHOP_URL });
 
-test('home: header, category menu, feed grows on scroll', async ({ page }) => {
+test('home: header, category menu and row, feed grows on scroll', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');
 
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('combobox', { name: 'Search' })).toBeVisible();
-  // Categories are reached from the header menu (the home page has no category row).
+  // Categories flagged "Show on home page" in the admin.
+  const row = page.getByRole('list', { name: 'Shop by category' });
+  await expect(row.getByRole('link').first()).toBeVisible();
+
   const menu = page
     .getByRole('banner')
     .getByRole('button', { name: 'Categories', exact: true })
