@@ -6,6 +6,7 @@
 #   ./jetson-deploy.sh web        only admin + portal
 #   ./jetson-deploy.sh --no-pull  skip git pull (can combine with a target)
 set -euo pipefail
+export DOCKER_BUILDKIT=1 # Containerfiles use RUN --mount (needs BuildKit; off by default on old Docker)
 cd "$(dirname "$0")"
 ROOT=$PWD
 cd infra/prod
