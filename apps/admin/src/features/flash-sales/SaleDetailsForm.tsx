@@ -72,36 +72,38 @@ export function SaleDetailsForm({
   });
 
   return (
-    <form onSubmit={form.onSubmit((v) => save.mutate(v))} className={classes.formWrap}>
+    <form onSubmit={form.onSubmit((v) => save.mutate(v))} className={classes.details}>
       <SectionCard title="Sale" bodyClassName={classes.form}>
-        <BilingualTextInput
-          label="Name"
-          required
-          value={{ en: form.values.nameEn, bn: form.values.nameBn }}
-          onChange={(v) => {
-            form.setFieldValue('nameEn', v.en);
-            form.setFieldValue('nameBn', v.bn);
-          }}
-          error={{ en: form.errors.nameEn as string | undefined }}
-          disabled={!canManage}
-          maxLength={120}
-        />
-        <Group grow align="flex-start">
-          <DateTimePicker
-            label="Starts at"
+        <div className={classes.fields}>
+          <BilingualTextInput
+            label="Name"
             required
-            valueFormat="DD MMM YYYY HH:mm"
+            value={{ en: form.values.nameEn, bn: form.values.nameBn }}
+            onChange={(v) => {
+              form.setFieldValue('nameEn', v.en);
+              form.setFieldValue('nameBn', v.bn);
+            }}
+            error={{ en: form.errors.nameEn as string | undefined }}
             disabled={!canManage}
-            {...form.getInputProps('startsAt')}
+            maxLength={120}
           />
-          <DateTimePicker
-            label="Ends at"
-            required
-            valueFormat="DD MMM YYYY HH:mm"
-            disabled={!canManage}
-            {...form.getInputProps('endsAt')}
-          />
-        </Group>
+          <Group grow align="flex-start">
+            <DateTimePicker
+              label="Starts at"
+              required
+              valueFormat="DD MMM YYYY HH:mm"
+              disabled={!canManage}
+              {...form.getInputProps('startsAt')}
+            />
+            <DateTimePicker
+              label="Ends at"
+              required
+              valueFormat="DD MMM YYYY HH:mm"
+              disabled={!canManage}
+              {...form.getInputProps('endsAt')}
+            />
+          </Group>
+        </div>
         <Switch
           label="Active"
           description="Inactive sales never go live, whatever their dates."

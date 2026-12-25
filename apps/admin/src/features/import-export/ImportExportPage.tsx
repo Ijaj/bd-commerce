@@ -1,4 +1,4 @@
-import { Alert, Stack } from '@mantine/core';
+import { Alert, SimpleGrid } from '@mantine/core';
 import { PageHeader } from '~/components/PageHeader';
 import { useCan } from '~/lib/perm';
 import { ExportCard } from './ExportCard';
@@ -15,13 +15,13 @@ export function ImportExportPage() {
         crumbs={['Catalog', 'Import / Export']}
         description="Bulk-edit products and stock in a spreadsheet."
       />
-      <Stack gap="md" maw={900}>
+      <SimpleGrid cols={{ base: 1, lg: canExport && canImport ? 2 : 1 }} spacing="md">
         {canExport && <ExportCard />}
         {canImport && <ImportCard />}
         {!canExport && !canImport && (
           <Alert color="gray">You do not have permission to import or export products.</Alert>
         )}
-      </Stack>
+      </SimpleGrid>
     </>
   );
 }

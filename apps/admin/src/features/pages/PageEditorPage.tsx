@@ -85,7 +85,7 @@ function PageForm({ page }: { page?: PageFull }) {
   });
 
   return (
-    <form onSubmit={form.onSubmit((values) => save.mutate(values))} className={classes.editor}>
+    <form onSubmit={form.onSubmit((values) => save.mutate(values))}>
       <PageHeader
         title={page ? page.titleEn : 'New page'}
         crumbs={['Marketing', 'Pages', page ? page.titleEn : 'New']}
@@ -99,116 +99,120 @@ function PageForm({ page }: { page?: PageFull }) {
           )
         }
       />
-      <SectionCard title="Content" bodyClassName={classes.form}>
-        <Tabs defaultValue="en" variant="pills">
-          <Tabs.List mb="sm">
-            <Tabs.Tab value="en">English</Tabs.Tab>
-            <Tabs.Tab value="bn">বাংলা</Tabs.Tab>
-          </Tabs.List>
-          <Tabs.Panel value="en">
-            <div className={classes.form}>
+      <div className={classes.editor}>
+        <SectionCard title="Content" bodyClassName={classes.form}>
+          <Tabs defaultValue="en" variant="pills">
+            <Tabs.List mb="sm">
+              <Tabs.Tab value="en">English</Tabs.Tab>
+              <Tabs.Tab value="bn">বাংলা</Tabs.Tab>
+            </Tabs.List>
+            <Tabs.Panel value="en">
+              <div className={classes.form}>
+                <TextInput
+                  label="Title (English)"
+                  required
+                  maxLength={120}
+                  disabled={!canEdit}
+                  {...form.getInputProps('titleEn')}
+                />
+                <HtmlEditor
+                  label="Body (English)"
+                  disabled={!canEdit}
+                  value={v.bodyHtmlEn}
+                  onChange={(html) => form.setFieldValue('bodyHtmlEn', html)}
+                  minHeight={300}
+                />
+              </div>
+            </Tabs.Panel>
+            <Tabs.Panel value="bn">
+              <div className={classes.form}>
+                <TextInput
+                  label="Title (Bangla)"
+                  description="Optional: the shop falls back to English."
+                  maxLength={120}
+                  disabled={!canEdit}
+                  {...form.getInputProps('titleBn')}
+                />
+                <HtmlEditor
+                  label="Body (Bangla)"
+                  disabled={!canEdit}
+                  value={v.bodyHtmlBn}
+                  onChange={(html) => form.setFieldValue('bodyHtmlBn', html)}
+                  minHeight={300}
+                />
+              </div>
+            </Tabs.Panel>
+          </Tabs>
+        </SectionCard>
+
+        <div className={classes.side}>
+          <SectionCard title="Settings" bodyClassName={classes.form}>
+            <div className={classes.row}>
               <TextInput
-                label="Title (English)"
+                label="Slug"
+                description="Shop address: /pages/<slug>"
                 required
-                maxLength={120}
+                maxLength={60}
                 disabled={!canEdit}
-                {...form.getInputProps('titleEn')}
+                {...form.getInputProps('slug')}
               />
-              <HtmlEditor
-                label="Body (English)"
+              <NumberInput
+                label="Sort order"
+                description="Lower numbers come first."
+                min={0}
+                max={9999}
+                allowDecimal={false}
                 disabled={!canEdit}
-                value={v.bodyHtmlEn}
-                onChange={(html) => form.setFieldValue('bodyHtmlEn', html)}
-                minHeight={300}
-              />
-            </div>
-          </Tabs.Panel>
-          <Tabs.Panel value="bn">
-            <div className={classes.form}>
-              <TextInput
-                label="Title (Bangla)"
-                description="Optional: the shop falls back to English."
-                maxLength={120}
-                disabled={!canEdit}
-                {...form.getInputProps('titleBn')}
-              />
-              <HtmlEditor
-                label="Body (Bangla)"
-                disabled={!canEdit}
-                value={v.bodyHtmlBn}
-                onChange={(html) => form.setFieldValue('bodyHtmlBn', html)}
-                minHeight={300}
+                value={v.sortOrder}
+                onChange={(n) => form.setFieldValue('sortOrder', typeof n === 'number' ? n : 0)}
+                error={form.errors.sortOrder}
               />
             </div>
-          </Tabs.Panel>
-        </Tabs>
-      </SectionCard>
+            <Switch
+              label="Published"
+              description="Drafts return 404 on the shop."
+              disabled={!canEdit}
+              {...form.getInputProps('isPublished', { type: 'checkbox' })}
+            />
+            <Switch
+              label="Show in footer"
+              description="Linked from the shop footer while published."
+              disabled={!canEdit}
+              {...form.getInputProps('showInFooter', { type: 'checkbox' })}
+            />
+          </SectionCard>
 
-      <SectionCard title="Settings" bodyClassName={classes.form}>
-        <div className={classes.row}>
-          <TextInput
-            label="Slug"
-            description="Shop address: /pages/<slug>"
-            required
-            maxLength={60}
-            disabled={!canEdit}
-            {...form.getInputProps('slug')}
-          />
-          <NumberInput
-            label="Sort order"
-            description="Lower numbers come first."
-            min={0}
-            max={9999}
-            allowDecimal={false}
-            disabled={!canEdit}
-            value={v.sortOrder}
-            onChange={(n) => form.setFieldValue('sortOrder', typeof n === 'number' ? n : 0)}
-            error={form.errors.sortOrder}
-          />
+          <SectionCard title="Search engines" bodyClassName={classes.form}>
+            <TextInput
+              label="SEO title"
+              description="Optional: defaults to the page title."
+              maxLength={120}
+              disabled={!canEdit}
+              {...form.getInputProps('seoTitle')}
+            />
+            <Textarea
+              label="SEO description"
+              maxLength={300}
+              autosize
+              minRows={2}
+              disabled={!canEdit}
+              {...form.getInputProps('seoDescription')}
+            />
+            {save.error && (
+              <Alert color="red" role="alert">
+                {(save.error as Error).message}
+              </Alert>
+            )}
+            {canEdit && (
+              <div className={classes.foot}>
+                <Button type="submit" loading={save.isPending}>
+                  {page ? 'Save page' : 'Create page'}
+                </Button>
+              </div>
+            )}
+          </SectionCard>
         </div>
-        <Switch
-          label="Published"
-          description="Drafts return 404 on the shop."
-          disabled={!canEdit}
-          {...form.getInputProps('isPublished', { type: 'checkbox' })}
-        />
-        <Switch
-          label="Show in footer"
-          description="Linked from the shop footer while published."
-          disabled={!canEdit}
-          {...form.getInputProps('showInFooter', { type: 'checkbox' })}
-        />
-      </SectionCard>
-
-      <SectionCard title="Search engines" bodyClassName={classes.form}>
-        <TextInput
-          label="SEO title"
-          description="Optional: defaults to the page title."
-          maxLength={120}
-          disabled={!canEdit}
-          {...form.getInputProps('seoTitle')}
-        />
-        <Textarea
-          label="SEO description"
-          maxLength={300}
-          autosize
-          minRows={2}
-          disabled={!canEdit}
-          {...form.getInputProps('seoDescription')}
-        />
-        {save.error && (
-          <Alert color="red" role="alert">
-            {(save.error as Error).message}
-          </Alert>
-        )}
-        {canEdit && (
-          <div className={classes.foot}>
-            <Button type="submit" loading={save.isPending}>
-              {page ? 'Save page' : 'Create page'}
-            </Button>
-          </div>
-        )}
-      </SectionCard>
+      </div>
     </form>
   );
 }
