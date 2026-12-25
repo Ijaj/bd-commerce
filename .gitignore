@@ -28,3 +28,4 @@ apps/shop/AGENTS.md
 /infra/prod/out/
 /infra/prod/releases/
 /cloudflare
+.deploy.env
