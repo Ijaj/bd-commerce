@@ -20,6 +20,13 @@ const TRACK_WINDOW_SEC = 15 * 60;
 const TRACK_LIMIT = 20;
 const TRACK_LIMIT_PER_ORDER = 10;
 
+type LineImageRef = {
+  id: string;
+  productId: string;
+  variantId: string;
+  imageMediaId: string | null;
+};
+
 @Injectable()
 export class OrdersService {
   constructor(
@@ -29,11 +36,33 @@ export class OrdersService {
     private readonly settings: SettingsService,
   ) {}
 
-  private async imageMap(mediaIds: (string | null)[]) {
-    const ids = [...new Set(mediaIds.filter((x): x is string => x !== null))];
-    if (ids.length === 0) return new Map<string, ReturnType<ImageService['set']>>();
-    const media = await this.prisma.media.findMany({ where: { id: { in: ids } } });
-    return new Map(media.map((m) => [m.id, this.images.set(m)]));
+  /**
+   * Image per order line: the photo it was bought with or, when that photo has since been deleted
+   * (the snapshot has no FK), the current photo of the variant or product.
+   */
+  private async lineImages(lines: LineImageRef[]) {
+    const ids = [...new Set(lines.flatMap((l) => l.imageMediaId ?? []))];
+    const media = ids.length
+      ? await this.prisma.media.findMany({ where: { id: { in: ids } } })
+      : [];
+    const bought = new Map(media.map((m) => [m.id, m]));
+    const missing = lines.filter((l) => !l.imageMediaId || !bought.has(l.imageMediaId));
+    const current = missing.length
+      ? await this.prisma.productImage.findMany({
+          where: { productId: { in: [...new Set(missing.map((l) => l.productId))] } },
+          orderBy: [{ sort: 'asc' }, { id: 'asc' }],
+          include: { media: true },
+        })
+      : [];
+    return new Map(
+      lines.map((l) => {
+        const m =
+          (l.imageMediaId && bought.get(l.imageMediaId)) ||
+          current.find((i) => i.variantId === l.variantId)?.media ||
+          current.find((i) => i.productId === l.productId && i.variantId === null)?.media;
+        return [l.id, m ? this.images.set(m) : null];
+      }),
+    );
   }
 
   async list(customerId: string, q: Pick<OrderListQueryDto, 'page' | 'limit'>) {
@@ -48,7 +77,7 @@ export class OrdersService {
         include: { items: { orderBy: { id: 'asc' } } },
       }),
     ]);
-    const images = await this.imageMap(orders.map((o) => o.items[0]?.imageMediaId ?? null));
+    const images = await this.lineImages(orders.flatMap((o) => o.items.slice(0, 1)));
     return {
       items: orders.map((o) => ({
         orderNo: o.orderNo,
@@ -56,7 +85,7 @@ export class OrdersService {
         status: o.status,
         grandTotalP: o.grandTotalP,
         itemCount: itemCountOf(o.status, o.items),
-        firstImage: (o.items[0]?.imageMediaId && images.get(o.items[0].imageMediaId)) || null,
+        firstImage: (o.items[0] && images.get(o.items[0].id)) ?? null,
       })),
       total,
       page: q.page,
@@ -76,7 +105,7 @@ export class OrdersService {
       },
     });
     if (!o) throw new CommerceError(HttpStatus.NOT_FOUND, 'ORDER_NOT_FOUND', 'Order not found.');
-    const images = await this.imageMap(o.items.map((i) => i.imageMediaId));
+    const images = await this.lineImages(o.items);
     const returnable = await returnableQtyByLine(
       this.prisma,
       o,
@@ -100,7 +129,7 @@ export class OrdersService {
         title: i.titleSnapshot,
         sku: i.sku,
         optionsText: i.optionsText,
-        image: (i.imageMediaId && images.get(i.imageMediaId)) || null,
+        image: images.get(i.id) ?? null,
         qty: i.qty,
         qtyCancelled: i.qtyCancelled,
         unitPriceP: i.unitPriceP,
